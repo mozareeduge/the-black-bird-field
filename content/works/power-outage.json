@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "power-outage",
+  "asset_slug": "power-outage",
+  "order": 7,
+  "title": "Power Outage",
+  "title_parts": [
+    "Power Outage"
+  ],
+  "mode": "Watch",
+  "form": "A self-drawing concrete poem",
+  "year": 2026,
+  "summary": "One handwritten sheet draws itself on the browser's paper: a date written twice, clocks creeping toward three and five, a home under a location pin, an address running out to a point, a power outage with uncertain edges, and what is left of the day.",
+  "responsibility": "a sheet can write itself in the reader's time",
+  "meta_description": "Power Outage / برق رفته is a self-drawing concrete poem by Mohammad Zare (Mozare): one manuscript sheet that writes itself in the browser, with clocks that creep in real time toward three and five while the reader stays.",
+  "live_url": "https://mozareeduge.github.io/outage/",
+  "repository_url": "https://github.com/mozareeduge/outage",
+  "poster_caption": "Study 01 · v0.6 · 2026-12-10",
+  "feature_caption": "Study 01 · v0.6 · 2026-12-10",
+  "feature_image": "view-outage",
+  "hero_lead": "Power Outage / برق رفته is one handwritten sheet that draws itself, using only the manuscript's words. The reader's touch sends the drawing along its branches; left alone, it goes on by itself.",
+  "prelude": {
+    "label": "READING CONDITIONS",
+    "items": [
+      {
+        "label": "01 / SHEET",
+        "title": "One manuscript sheet draws itself as the reader stays.",
+        "note": ""
+      },
+      {
+        "label": "02 / TOUCH",
+        "title": "What is drawn warm can be sent that way.",
+        "note": ""
+      },
+      {
+        "label": "03 / LIGHT",
+        "title": "The lamp goes out; the daylight band stays.",
+        "note": ""
+      }
+    ]
+  },
+  "views": {
+    "title": "Three views",
+    "intro": "Three images hold distinct reading conditions without reducing the work to a single representative screen.",
+    "items": [
+      {
+        "number": "01",
+        "title": "The sheet begins",
+        "text": "A date written twice on paired Persian and Gregorian calendars, live clocks creeping toward three and five, and a smiling home under its location pin.",
+        "role": "view-begins",
+        "alt": "Power Outage: paired calendars, creeping clocks and the smiling home drawn on a light sheet"
+      },
+      {
+        "number": "02",
+        "title": "The address",
+        "text": "Touching the pin runs the address out to a point — خیابان شریعتی، تهران، ایران — and a second profile silhouette links the home to mozare.",
+        "role": "view-address",
+        "alt": "Power Outage: the address written across the light sheet with arrows, beside the home circle and mozare"
+      },
+      {
+        "number": "03",
+        "title": "The outage",
+        "text": "The lamp goes out: the paper falls to dusk while the daylight band stays, the clocks keep creeping toward five at dusk, and the interval is written beneath them.",
+        "role": "view-outage",
+        "alt": "Power Outage: the darkened sheet with the outage interval written beneath the two clocks"
+      }
+    ]
+  },
+  "context": {
+    "title": "From a handwritten sheet to a drawing that keeps time",
+    "paragraphs": [
+      "Power Outage / برق رفته begins from two photographed manuscript sheets. In the public edition the page is the sheet: one SVG laid out the way the hand laid it out — two calendar boxes at the top, a smiling home inside a circle under a location pin, an address running out to a point, a power outage with uncertain edges, two sources of light, and the last lines at the bottom.",
+      "Nothing on the page was added to the manuscript's words. The sheet draws itself: words are written in their own direction, Persian from the right and Latin from the left, and at each place where the sketch branches the reader's touch sends the drawing that way. Left alone for eleven seconds, it continues by itself.",
+      "Light is carried by the page rather than by any text. A band of daylight lies across the sheet; at the outage the lamp goes out and the paper falls to dusk while the daylight stays; two arrows run to one warm node, and a single arrow carries their light into the final lines. Real time is part of the composition: analog clocks start at 2:57 and 4:57 and creep toward three and five while the reader remains, and the near-five clock in the top box and the one on the sheet are always the same clock."
+    ],
+    "coda": "Study 01, version 0.6. The witness photographs of the manuscript sheets remain private.",
+    "links": []
+  },
+  "identity": {
+    "edition": "Study 01 · version 0.6 · 2026-12-10",
+    "language": "Persian and English on one sheet",
+    "encounter": "The sheet draws itself; touch sends it along a branch; ?all shows the whole sheet"
+  },
+  "citation": {
+    "author": "Zare, Mohammad (Mozare).",
+    "title": "Power Outage / برق رفته",
+    "rest": "Version 0.6, 2026. https://mozareeduge.github.io/outage/"
+  },
+  "motion": {
+    "enabled": true,
+    "home_preview": true,
+    "project_hero": true,
+    "desktop_file": "motion-loop-desktop.mp4",
+    "mobile_file": "motion-loop-mobile.mp4",
+    "fallback_role": "view-outage",
+    "source_roles": [
+      "view-begins",
+      "view-address",
+      "view-outage"
+    ],
+    "verb": "draw / arrive / go out",
+    "duration_seconds": 10.2,
+    "provenance": "authentic states captured from the live study v0.6 sheet on 2026-12-18; assembled without invented interface states"
+  }
+}

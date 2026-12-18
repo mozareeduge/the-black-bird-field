@@ -1,8 +1,8 @@
 # The Black Bird Field
 
-Portfolio site for six browser-native works by Mohammad Zare (Mozare).
+Portfolio site for eight browser-native works by Mohammad Zare (Mozare).
 
-**Works:** The Black Bird · Winter Road · UNHAPPY Scenario · Grave-Machine · TAROKO REMIXER · Hamlet Pop-Upper
+**Works:** The Black Bird · Winter Road · UNHAPPY Scenario · Grave-Machine · TAROKO REMIXER · Hamlet Pop-Upper · Power Outage · DeadSearch
 
 ## Local development
 
@@ -48,6 +48,8 @@ docs/         design system, architecture, deployment and domain notes
 | Grave-Machine | `mozareeduge/grave-machine` | Canonical public source archive; live runtime remains in the portfolio |
 | TAROKO REMIXER | `mozareeduge/taroko-remixer` | Canonical public source archive; v1.0.4 live at `taroke-remixer.theblackbirdfield.com` |
 | Hamlet Pop-Upper | `mozareeduge/HAMLET-POP-UPPER` | Canonical public source archive |
+| Power Outage / برق رفته | `mozareeduge/outage` | Canonical public source archive; v0.6 live at `mozareeduge.github.io/outage/` |
+| DeadSearch | `mozareeduge/deadsearch` | Canonical public source archive; v0.1 live at `mozareeduge.github.io/deadsearch/` |
 
 ## Domain
 

@@ -56,6 +56,9 @@ Canonical pages are generated as directory indexes:
 | `/works/unhappy-scenario/` | `works/unhappy-scenario/index.html` |
 | `/works/grave-machine/` | `works/grave-machine/index.html` |
 | `/works/taroko-remixer/` | `works/taroko-remixer/index.html` |
+| `/works/hamlet-pop-upper/` | `works/hamlet-pop-upper/index.html` |
+| `/works/power-outage/` | `works/power-outage/index.html` |
+| `/works/deadsearch/` | `works/deadsearch/index.html` |
 | `/works/grave-machine/run/` | `works/grave-machine/run/index.html` (Grave runtime, noindex) |
 | `/practice/` | `practice/index.html` |
 | `/about/` | `about/index.html` |

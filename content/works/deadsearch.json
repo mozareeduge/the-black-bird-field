@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "deadsearch",
+  "asset_slug": "deadsearch",
+  "order": 8,
+  "title": "DeadSearch",
+  "title_parts": [
+    "DeadSearch"
+  ],
+  "mode": "Enter",
+  "form": "A browser-native relational sculpture",
+  "year": 2026,
+  "summary": "The entity–relationship model behind the public grave search of Behesht-e Zahra, Tehran, drawn as ten thin transparent volumes joined by nine relations. Five calculated indices re-form the same object without changing it.",
+  "responsibility": "a found structure can be entered as a place",
+  "meta_description": "DeadSearch is a browser-native relational sculpture by Mohammad Zare (Mozare): the reconstructed entity–relationship model of a public grave search, found rather than written, enterable entity by entity.",
+  "live_url": "https://mozareeduge.github.io/deadsearch/",
+  "repository_url": "https://github.com/mozareeduge/deadsearch",
+  "poster_caption": "Study · first browser edition v0.1 · 2026-12-15",
+  "feature_caption": "Study · first browser edition v0.1 · 2026-12-15",
+  "feature_image": "view-burial",
+  "hero_lead": "DeadSearch is the name of the software module behind the public grave search of Behesht-e Zahra, Tehran. The work passes through that interface to how the machine models real things: its entity–relationship model, ten entities and nine relations, reconstructed from observed code.",
+  "prelude": {
+    "label": "READING CONDITIONS",
+    "items": [
+      {
+        "label": "01 / FIELD",
+        "title": "The whole model is present; nothing is selected.",
+        "note": ""
+      },
+      {
+        "label": "02 / APPROACH",
+        "title": "One volume opens at a time and becomes readable.",
+        "note": ""
+      },
+      {
+        "label": "03 / INDEX",
+        "title": "A calculated index re-forms the same object.",
+        "note": ""
+      }
+    ]
+  },
+  "views": {
+    "title": "Three views",
+    "intro": "Three images hold distinct reading conditions without reducing the work to a single representative screen.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Inside a volume",
+        "text": "Clicking a volume approaches it: identifier and Persian name, the strings found in the code, four computed numbers, and only its direct neighbours around it.",
+        "role": "view-burial",
+        "alt": "DeadSearch: the BURIAL volume opened, with its formula, four centrality numbers and neighbouring entities"
+      },
+      {
+        "number": "02",
+        "title": "routing unfolded",
+        "text": "From SECTION or ROUTE_TARGET, the found procedure routing(part) unfolds into exactly 176 parallel lines, one carrying a coordinate on to window.open, with default: below and empty space.",
+        "role": "view-routing",
+        "alt": "DeadSearch: routing(part) unfolded into 176 parallel lines, with one coordinate line and default: below"
+      },
+      {
+        "number": "03",
+        "title": "BURIAL removed",
+        "text": "An opened structure: the volume disappears and only 23/36 stands where it was, the model falling into three parts of five, three and one entities.",
+        "role": "view-removed",
+        "alt": "DeadSearch: the model with BURIAL removed, only 23/36 standing in the gap between its parts"
+      }
+    ]
+  },
+  "context": {
+    "title": "A diagram found, not written",
+    "paragraphs": [
+      "DeadSearch is the real name of the software module behind the public grave search of Behesht-e Zahra (سامانه بهشت زهرا), Tehran. The work does not illustrate a story about the cemetery: the diagram is the artwork, and its names, identifiers, numbers and structure are found in the observed interface and code, not written for the piece.",
+      "The model has ten entities and nine relations, drawn as transparent volumes and threads on a drafting-film ground. The page opens on the field; dragging, or the arrow keys, orbits the model. The index line — Betweenness, Degree, PageRank, Harmonic, K-core — re-forms the same entities and relations as depth, parallel sheets, height, size and, for K-core, nothing at all; the empty result is kept as the finding. Clicking a volume approaches it and keeps the position in the address bar.",
+      "No personal records are shown: no names, dates or graves of real people, and the single coordinate reproduced is the example string quoted in the source study. The page makes no network call and writes nothing. The artwork itself stays wordless; all explanation lives in the research annex."
+    ],
+    "coda": "Reconstructed from observed code on 13 December 2026; nothing is simulated.",
+    "links": []
+  },
+  "annex": {
+    "label": "RESEARCH ANNEX",
+    "title": "The second half of the experience",
+    "paragraphs": [
+      "The annex opens with the artist's statement — Suppose I am looking for two graves in Behesht-e Zahra, Tehran; a woman's and her father's — and continues into the source register, the reconstructed model, the five indices, what escapes the ERD, and the known unknowns. Every claim carries its status: observed, inferred, or unknown.",
+      "The computed indices reproduce with python centrality.py in research/source/, and the data the work draws from ships beside the script."
+    ],
+    "links": [
+      {
+        "label": "Open the research annex",
+        "url": "https://mozareeduge.github.io/deadsearch/research/"
+      }
+    ]
+  },
+  "identity": {
+    "edition": "Study · first browser edition v0.1 · 2026-12-15",
+    "language": "English and Persian; identifiers in monospace",
+    "encounter": "Orbit the field, enter one volume at a time; the address bar keeps the place"
+  },
+  "citation": {
+    "author": "Zare, Mohammad (Mozare).",
+    "title": "DeadSearch",
+    "rest": "Version 0.1, 2026. https://mozareeduge.github.io/deadsearch/"
+  }
+}

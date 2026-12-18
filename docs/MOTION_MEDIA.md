@@ -36,6 +36,7 @@ Still-only surfaces:
 | UNHAPPY Scenario | fail → reconnect → report → return | `view-reconnecting` |
 | Grave-Machine | tick → accrue → retain trace | `view-midpoint` |
 | TAROKO REMIXER | edit → propagate → inspect evidence | `view-midpoint` |
+| Power Outage | draw → arrive → go out | `view-outage` |
 
 The current package loops are constructed from authentic v07/v08 captured work states with restrained cross-dissolve and minute optical drift. When a corrected live runtime can be captured directly, authentic runtime capture outranks reconstructed interpolation.
 
