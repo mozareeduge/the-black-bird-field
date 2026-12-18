@@ -38,6 +38,8 @@ Still-only surfaces:
 | TAROKO REMIXER | edit → propagate → inspect evidence | `view-midpoint` |
 | Power Outage | draw → arrive → go out | `view-outage` |
 
+Still-only works (no motion block): Hamlet Pop-Upper, DeadSearch. Their Home preview and project hero use the still poster.
+
 The current package loops are constructed from authentic v07/v08 captured work states with restrained cross-dissolve and minute optical drift. When a corrected live runtime can be captured directly, authentic runtime capture outranks reconstructed interpolation.
 
 ## Reproduction

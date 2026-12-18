@@ -15,8 +15,8 @@
   "meta_description": "DeadSearch is a browser-native relational sculpture by Mohammad Zare (Mozare): the reconstructed entity–relationship model of a public grave search, found rather than written, enterable entity by entity.",
   "live_url": "https://mozareeduge.github.io/deadsearch/",
   "repository_url": "https://github.com/mozareeduge/deadsearch",
-  "poster_caption": "Study · first browser edition v0.1 · 2026-12-15",
-  "feature_caption": "Study · first browser edition v0.1 · 2026-12-15",
+  "poster_caption": "Browser edition · v0.1",
+  "feature_caption": "Browser edition · v0.1",
   "feature_image": "view-burial",
   "hero_lead": "DeadSearch is the name of the software module behind the public grave search of Behesht-e Zahra, Tehran. The work passes through that interface to how the machine models real things: its entity–relationship model, ten entities and nine relations, reconstructed from observed code.",
   "prelude": {

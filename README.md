@@ -46,7 +46,7 @@ docs/         design system, architecture, deployment and domain notes
 | Winter Road | `mozareeduge/winter-road` | Canonical public source archive |
 | UNHAPPY Scenario | `mozareeduge/UNHAPPY-scenario` | Canonical public source archive |
 | Grave-Machine | `mozareeduge/grave-machine` | Canonical public source archive; live runtime remains in the portfolio |
-| TAROKO REMIXER | `mozareeduge/taroko-remixer` | Canonical public source archive; v1.0.4 live at `taroke-remixer.theblackbirdfield.com` |
+| TAROKO REMIXER | `mozareeduge/taroko-remixer` | Canonical public source archive; v1.0.4 live at `taroko-remixer.theblackbirdfield.com` |
 | Hamlet Pop-Upper | `mozareeduge/HAMLET-POP-UPPER` | Canonical public source archive |
 | Power Outage / برق رفته | `mozareeduge/outage` | Canonical public source archive; v0.6 live at `mozareeduge.github.io/outage/` |
 | DeadSearch | `mozareeduge/deadsearch` | Canonical public source archive; v0.1 live at `mozareeduge.github.io/deadsearch/` |
