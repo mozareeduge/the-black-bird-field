@@ -10,6 +10,7 @@
   const workPath = w => `works/${w.slug}/index.html`;
   const str = v => (v === null || v === undefined) ? 'None' : (typeof v === 'boolean' ? (v ? 'True' : 'False') : String(v));
   const esc = v => str(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+  const faRuns = html => html.replace(/[\u0600-\u06FF][\u0600-\u06FF\u200c ]*[\u0600-\u06FF]/g, m => `<span lang="fa" dir="rtl">${m}</span>`);
   const get = (o, k, d) => (o && o[k] !== undefined && o[k] !== null) ? o[k] : d;
   const isRoute = u => str(u).startsWith('/') && !str(u).startsWith('//');
   const siteHref = (u, prefix) => { if (!isRoute(u)) return str(u); const p = str(u).replace(/^\/+/, ''); return prefix + (p === '' || p.endsWith('/') ? p + 'index.html' : p); };
@@ -99,9 +100,9 @@
     const views = w.views.items.map(v => {
       const asset = w.asset_slug;
       const img = `<picture><source media="(max-width:760px)" srcset="${p}assets/${esc(asset)}/${esc(v.role)}-mobile.webp"><img alt="${esc(v.alt)}" src="${p}assets/${esc(asset)}/${esc(v.role)}-desktop.webp"></picture>`;
-      return `<article class="view-plate"><div class="view-image">${img}</div><div class="view-copy"><span class="view-no">${esc(v.number)}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div></article>`;
+      return `<article class="view-plate"><div class="view-image">${img}</div><div class="view-copy"><span class="view-no">${esc(v.number)}</span><h3>${esc(v.title)}</h3><p>${faRuns(esc(v.text))}</p></div></article>`;
     }).join('');
-    const context = w.context.paragraphs.map(x => `<p>${esc(x)}</p>`).join('');
+    const context = w.context.paragraphs.map(x => `<p>${faRuns(esc(x))}</p>`).join('');
     const coda = w.context.coda ? `<p class="context-coda">${esc(w.context.coda)}</p>` : '';
     const ctxLinks = get(w.context, 'links', []).map(l => `<a class="action secondary" href="${esc(siteHref(l.url, p))}"${linkAttrs(l.url)}><span>${esc(l.label)}</span><span>${isRoute(l.url) ? '→' : '↗'}</span></a>`).join('');
     const ctxActions = ctxLinks ? `<div class="action-group context-actions">${ctxLinks}</div>` : '';
@@ -114,12 +115,12 @@
       annex = `<section class="project-context project-annex"><div class="context-inner"><span class="section-no">${esc(ax.label)}</span><h2>${esc(ax.title)}</h2><div class="context-prose">${axParas}</div>${axActions}</div></section>`;
     }
     const cite = w.citation;
-    const citation = `${esc(cite.author)} <em>${esc(cite.title)}</em>. ${esc(cite.rest)}`;
+    const citation = `${esc(cite.author)} <em>${faRuns(esc(cite.title))}</em>. ${esc(cite.rest)}`;
     const cells = [
       ['Form', esc(w.form)], ['Artist', esc(site.artistic_name)], ['Citation name', esc(site.formal_name)], ['Edition / build', esc(w.identity.edition)], ['Language', esc(w.identity.language)], ['Encounter', esc(w.identity.encounter)],
       ['Live work', `<a href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer">Open work ↗</a>`], ['Repository', `<a href="${esc(w.repository_url)}" target="_blank" rel="noopener noreferrer">Open source record ↗</a>`], ['Citation', citation]];
     const cellsHtml = cells.map(([label, value]) => `<div class="edition-cell"><span class="meta-label">${esc(label)}</span>${value.startsWith('<a') ? value : `<strong>${value}</strong>`}</div>`).join('');
-    const main = `<section class="project-hero inverse"><div class="project-hero-inner"><div class="project-copy"><p class="project-form">${esc(w.form)} · by ${esc(site.artistic_name)} · ${esc(w.year)}</p><h1>${titleHtml}</h1><p class="lead">${esc(w.hero_lead)}</p><div class="action-group"><a class="action primary" href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer"><span>Enter the work</span><span>↗</span></a><a class="action secondary" href="${esc(w.repository_url)}" target="_blank" rel="noopener noreferrer"><span>Source and rights</span><span>↗</span></a></div></div><div class="project-hero-media">${heroPic}</div></div></section><section class="prelude"><span class="section-no">${esc(w.prelude.label)}</span>${conditions}</section><section class="selected-views"><div class="views-inner"><div class="views-head"><span class="section-no">SELECTED VIEWS</span><h2>${esc(w.views.title)}</h2><p>${esc(w.views.intro)}</p></div>${views}</div></section><section class="project-context"><div class="context-inner"><span class="section-no">CONTEXT</span><h2>${esc(w.context.title)}</h2><div class="context-prose">${context}</div>${coda}${ctxActions}</div></section>${annex}<section class="edition inverse"><div class="edition-inner"><div class="edition-head"><span class="section-no">EDITION AND ACCESS</span><h2>Work identity</h2></div><div class="edition-grid">${cellsHtml}</div></div></section>`;
+    const main = `<section class="project-hero inverse"><div class="project-hero-inner"><div class="project-copy"><p class="project-form">${esc(w.form)} · by ${esc(site.artistic_name)} · ${esc(w.year)}</p><h1>${titleHtml}</h1><p class="lead">${faRuns(esc(w.hero_lead))}</p><div class="action-group"><a class="action primary" href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer"><span>Enter the work</span><span>↗</span></a><a class="action secondary" href="${esc(w.repository_url)}" target="_blank" rel="noopener noreferrer"><span>Source and rights</span><span>↗</span></a></div></div><div class="project-hero-media">${heroPic}</div></div></section><section class="prelude"><span class="section-no">${esc(w.prelude.label)}</span>${conditions}</section><section class="selected-views"><div class="views-inner"><div class="views-head"><span class="section-no">SELECTED VIEWS</span><h2>${esc(w.views.title)}</h2><p>${esc(w.views.intro)}</p></div>${views}</div></section><section class="project-context"><div class="context-inner"><span class="section-no">CONTEXT</span><h2>${esc(w.context.title)}</h2><div class="context-prose">${context}</div>${coda}${ctxActions}</div></section>${annex}<section class="edition inverse"><div class="edition-inner"><div class="edition-head"><span class="section-no">EDITION AND ACCESS</span><h2>Work identity</h2></div><div class="edition-grid">${cellsHtml}</div></div></section>`;
     return { output: `works/${w.slug}/index.html`, bodyClass, current: 'works', main };
   }
 

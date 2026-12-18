@@ -34,6 +34,7 @@
    The sheet takes the designed PDF's own ground (#f5f5dc) and red (#7a2e2a); the site field stays around it.
    Vazirmatn v33.003 (SIL OFL 1.1, fonts/vazirmatn/OFL.txt), self-hosted. Logical properties only. */
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+.project-page [lang="fa"]{font-family:"Vazirmatn",Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif;font-style:normal;unicode-bidi:isolate}
 .writing-page{--trp-ground:#f5f5dc;--trp-red:#7a2e2a;--trp-ink:#1d1b17;--trp-soft:#5a5248;--trp-rule:rgba(122,46,42,.32);--fa:"Vazirmatn",Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif}
 .writing-page main{background:var(--ground)}
 .trp{max-width:1240px;margin:0 auto;background:var(--trp-ground);color:var(--trp-ink);font-family:var(--fa);border-inline:1px solid var(--rule-soft)}
