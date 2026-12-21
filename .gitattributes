@@ -1,3 +1,4 @@
 # Protected byte-identical artifacts must never be line-ending-normalized.
 public/works/** -text
 public/documents/** -text
+tests/static/fixtures/** -text
