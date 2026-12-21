@@ -36,7 +36,8 @@
 
   function pagesFor(collection, slug) {
     const site = [['home', 'Home'], ['works', 'Works list'], ['practice', 'Practice'], ['about', 'About'], ['contact', 'Contact']];
-    if (collection === 'works') return [[`work:${slug}`, 'This work’s page'], ['home', 'Home'], ['works', 'Works list']];
+    // Work pages are the only Flight pages the preview draws; Home and the Works list are drawn by the field lane's build only.
+    if (collection === 'works') return [[`work:${slug}`, 'This work’s page']];
     return site;
   }
 
@@ -226,6 +227,7 @@
       if (moved) body.innerHTML = '';
       base.setAttribute('href', want);
       body.className = r.bodyClass;
+      if (r.paper) body.setAttribute('data-paper', r.paper); else body.removeAttribute('data-paper');
       if (moved || this.fresh) { body.innerHTML = ''; body.appendChild(tpl.content); if (moved) this.fd.defaultView.scrollTo(0, 0); else this.fd.defaultView.scrollTo(0, y); this.fresh = false; }
       else { morphChildren(body, tpl.content); this.fd.defaultView.scrollTo(0, y); }
       this.watchImages(d.typed);

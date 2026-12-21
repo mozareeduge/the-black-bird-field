@@ -3,7 +3,7 @@
   "slug": "taroko-remixer",
   "asset_slug": "taroko-remixer",
   "order": 5,
-  "title": "TAROKO REMIXER",
+  "title": "Taroko Remixer",
   "title_parts": [
     "TAROKO REMIXER"
   ],
@@ -106,5 +106,21 @@
     "verb": "configure / run / unmix",
     "duration_seconds": 10,
     "provenance": "authentic states captured from the live v1.0.4 app on 2026-10-03; assembled without invented interface states"
+  },
+  "flight": {
+    "form": "Procedural poetry tool",
+    "title_lines": [
+      "Taroko",
+      "Remixer"
+    ],
+    "intro": "Change the word lists in a procedural poem. Watch a new landscape form inside the structure of Taroko Gorge.",
+    "description": "Change the word lists in a procedural poem. Watch a new landscape form inside the structure of Taroko Gorge.",
+    "still": "view-midpoint",
+    "image_alt": "An editor for the word lists and rules of a generative poem.",
+    "related": {
+      "label": "Research",
+      "url": "/research/taroko-gorge-ecosystem/"
+    },
+    "share_alt": "Taroko Remixer: An editor for the word lists and rules of a generative poem."
   }
 }

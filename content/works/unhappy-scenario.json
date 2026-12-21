@@ -3,7 +3,7 @@
   "slug": "unhappy-scenario",
   "asset_slug": "unhappy-scenario",
   "order": 3,
-  "title": "UNHAPPY Scenario",
+  "title": "Unhappy Scenario",
   "title_parts": [
     "UNHAPPY",
     "Scenario"
@@ -101,5 +101,17 @@
     "verb": "fail / reconnect / report / return",
     "duration_seconds": 11,
     "provenance": "authentic captured states from the released work; assembled without invented interface states"
+  },
+  "flight": {
+    "form": "Internet blackout poem",
+    "title_lines": [
+      "Unhappy",
+      "Scenario"
+    ],
+    "intro": "Software calls the route away from success an unhappy scenario. Here the reader waits for a connection to return.",
+    "description": "Software calls the route away from success an unhappy scenario. Here the reader waits for a connection to return.",
+    "still": "view-reconnecting",
+    "image_alt": "The poem pauses while the connection tries to return.",
+    "share_alt": "Unhappy Scenario: The poem pauses while the connection tries to return."
   }
 }

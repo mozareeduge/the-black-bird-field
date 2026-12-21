@@ -1030,6 +1030,95 @@
           }
         },
         {
+          "name": "flight",
+          "label": "Work page copy (Flight)",
+          "required": false,
+          "widget": "object",
+          "collapsed": false,
+          "summary": "{{form}}",
+          "fields": [
+            {
+              "name": "form",
+              "label": "Kind of work, shown in the red line (e.g. Hypergraph research poem)",
+              "required": false,
+              "widget": "string"
+            },
+            {
+              "name": "title_lines",
+              "label": "Big title, one or two lines (second line is set in italic)",
+              "required": false,
+              "widget": "list",
+              "min": 1,
+              "max": 2,
+              "field": {
+                "name": "value",
+                "label": "Line",
+                "widget": "string"
+              }
+            },
+            {
+              "name": "intro",
+              "label": "Introduction under the title",
+              "required": false,
+              "widget": "text"
+            },
+            {
+              "name": "description",
+              "label": "Search and sharing description",
+              "required": false,
+              "widget": "text"
+            },
+            {
+              "name": "still",
+              "label": "Image shown on the page (an image role, e.g. view-midpoint or poster)",
+              "required": false,
+              "widget": "string"
+            },
+            {
+              "name": "image_alt",
+              "label": "Description of that image (for screen readers)",
+              "required": false,
+              "widget": "string"
+            },
+            {
+              "name": "related",
+              "label": "Related link (optional; site route like /writing/ten-research-poems/ or https URL)",
+              "required": false,
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Label",
+                  "widget": "string"
+                },
+                {
+                  "name": "url",
+                  "label": "URL",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "name": "persian_line",
+              "label": "Persian line (optional, shown right to left)",
+              "required": false,
+              "widget": "string"
+            },
+            {
+              "name": "share_alt",
+              "label": "Share image description (must contain the work title)",
+              "required": false,
+              "widget": "string"
+            },
+            {
+              "name": "enter_label",
+              "label": "Text of the Enter link (default: Enter the work)",
+              "required": false,
+              "widget": "string"
+            }
+          ]
+        },
+        {
           "name": "mode",
           "label": "Mode",
           "widget": "string"

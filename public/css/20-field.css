@@ -1,9 +1,94 @@
-/* Field (Home) and Works index. STUB from the foundation lane: the field lane replaces this file.
-   Keeps the placeholder lists readable until the flock and red marks land. */
-.screen-home,.screen-works{min-height:0}
-.mark-list{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);padding:0 var(--margin) var(--sp-4)}
-.title-index{padding:0 var(--margin) var(--sp-4)}
-.title-index .label{margin:0 0 var(--sp-1);font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--red)}
-.title-index li{display:flex;align-items:baseline;gap:var(--sp-2);min-height:var(--touch)}
-.title-index a{font:500 var(--t-lede)/1.2 var(--f-serif)}
+/* Field (Home) and Works index.
+   Wide (>=1000px): the field is a 1440x771 stage (design frame minus header and footer). Title and lede sit top-left, the four
+   (Home) or eight (Works) red marks are placed over the flock at the design's positions (percentages of the stage), the flock
+   fills the stage and reaches up behind the header like the design.
+   Narrow (<1000px, 200% zoom): the marks leave the stage and become a staggered vertical list in document flow, so nothing can
+   collide with the title or each other; the flock sits behind the list. The page only grows taller, never clips.
+   Only the birds ever move (20-field.js); with JS off or reduced motion nothing animates. */
+
+.page-field main{display:flex;flex-direction:column}
+.page-field .site-foot{margin-top:auto}
+.page-works .site-foot{margin-top:0}
+
+.field{position:relative;flex:1 0 auto;overflow-x:clip}
+.field-copy{position:relative;z-index:1;padding:0 var(--margin)}
+.field-copy .display{margin-top:clamp(18px,4vh,36px);width:max-content;max-width:100%}
+.field-copy .lede{margin-top:var(--sp-4);max-width:15.5em;font:500 var(--t-lede)/var(--t-lede-lh) var(--f-serif)}
+.field-copy .lede p{margin:0}
+.works-title .l1{font-style:italic}
+.works-title{font-size:calc(var(--t-display) * .83)}
+
+/* ---- the flock (drawn by 20-field.js into two stacked SVGs; empty until then, so the stage never shifts) ---- */
+.flock{position:absolute;z-index:0;pointer-events:none;aspect-ratio:1440 / 940}
+.flock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+
+/* ---- red marks ---- */
+.marks{position:relative;z-index:2}
+.marks .red-mark{background:color-mix(in srgb,var(--paper) 96%,transparent);border-radius:22px}
+.marks .mark-label{overflow-wrap:anywhere}
+
+/* ---- tools: static title index + pause control ---- */
+.field-tools{position:relative;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-2);padding:0 var(--margin)}
+.title-index summary,.motion-toggle{
+  display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--soft);
+  font:400 var(--t-kicker)/1.2 var(--f-mono);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;
+}
+.title-index summary{list-style:none}
+.title-index summary::-webkit-details-marker{display:none}
+.motion-toggle{margin-inline-start:auto;padding:0 2px}
+.title-index summary:hover,.motion-toggle:hover{color:var(--ink)}
+.title-index nav{padding:var(--sp-1) 0 var(--sp-2)}
+.title-index li{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--sp-2);min-height:var(--touch)}
+.title-index a{display:inline-flex;align-items:center;min-height:var(--touch);font:500 var(--t-lede)/1.2 var(--f-serif)}
 .title-index .no,.title-index .form{font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--soft)}
+html:not(.js) .motion-toggle,[data-motion="reduced"] .motion-toggle{display:none}
+
+/* ---- narrow: flow layout ---------------------------------------------------------------------------------- */
+@media (max-width:999.98px){
+  .field{display:flex;flex-direction:column;min-height:calc(100svh - var(--header-h) - var(--foot-h))}
+  .field-copy .display{margin-top:clamp(14px,3.4vh,28px)}
+  .field-copy .lede{margin-top:var(--sp-3)}
+  .works-title{font-size:calc(var(--t-display) * 1.19)}
+  .marks{padding:var(--sp-4) var(--margin) var(--sp-3)}
+  .marks li{margin-bottom:clamp(14px,3.4vh,30px)}
+  .marks-home li{margin-bottom:clamp(22px,4.4vh,40px)}
+  .marks li{margin-left:clamp(0px,calc(var(--ix,0) * 1%),calc(100% - 216px))}
+  .marks-home li:nth-child(1){--ix:1.4}.marks-home li:nth-child(2){--ix:47}.marks-home li:nth-child(3){--ix:37}.marks-home li:nth-child(4){--ix:3.5}
+  .marks-works li:nth-child(1){--ix:0}.marks-works li:nth-child(2){--ix:51}.marks-works li:nth-child(3){--ix:39}.marks-works li:nth-child(4){--ix:0}
+  .marks-works li:nth-child(5){--ix:46}.marks-works li:nth-child(6){--ix:3}.marks-works li:nth-child(7){--ix:50}.marks-works li:nth-child(8){--ix:3.5}
+  .field-tools{margin-top:auto;padding-bottom:var(--sp-2)}
+  .flock{width:261.5%;left:-101.5%;bottom:-62px}
+}
+@media (min-width:600px) and (max-width:999.98px){
+  .flock{width:150%;left:-12%;bottom:-20px}
+}
+
+/* ---- wide: the design's stage ------------------------------------------------------------------------------ */
+@media (min-width:1000px){
+  .field{flex:0 0 auto;width:100%;aspect-ratio:1440 / 771}
+  .field-home .field-copy{padding-top:2.4vw}
+  .field-works .field-copy{padding-top:.8vw}
+  .field-copy .display{margin-top:0}
+  .field-copy .lede{margin-top:clamp(40px,5.7vw,82px)}
+  .flock{left:0;top:-11.673%;width:100%;height:121.918%}
+  .marks{position:absolute;inset:0;pointer-events:none}
+  .marks li{position:absolute}
+  .marks a{pointer-events:auto;white-space:nowrap}
+  .marks-home li:nth-child(1){left:48.40%;top:37.74%}
+  .marks-home li:nth-child(2){left:73.89%;top:11.67%}
+  .marks-home li:nth-child(3){left:66.81%;top:60.96%}
+  .marks-home li:nth-child(4){left:23.12%;top:73.80%}
+  .marks-works li:nth-child(1){left:10.42%;top:42.41%}
+  .marks-works li:nth-child(2){left:33.61%;top:25.16%}
+  .marks-works li:nth-child(3){left:54.86%;top:12.06%}
+  .marks-works li:nth-child(4){left:77.78%;top:25.55%}
+  .marks-works li:nth-child(5){left:72.57%;top:56.68%}
+  .marks-works li:nth-child(6){left:50.28%;top:73.28%}
+  .marks-works li:nth-child(7){left:27.01%;top:80.80%}
+  .marks-works li:nth-child(8){left:7.01%;top:67.83%}
+  .field-tools{position:absolute;left:0;right:0;bottom:6px;align-items:flex-end;pointer-events:none}
+  .field-tools>*{pointer-events:auto}
+  .title-index{position:relative}
+  .title-index[open] nav{position:absolute;left:0;bottom:100%;min-width:min(30rem,70vw);padding:var(--sp-2) var(--sp-3);
+    background:var(--paper);border:1px solid var(--rule)}
+}

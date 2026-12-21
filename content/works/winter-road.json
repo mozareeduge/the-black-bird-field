@@ -99,5 +99,17 @@
     "verb": "approach / condense / recede",
     "duration_seconds": 11,
     "provenance": "authentic captured states from the released work; assembled without invented interface states"
+  },
+  "flight": {
+    "form": "Digital haiga space",
+    "title_lines": [
+      "Winter",
+      "Road"
+    ],
+    "intro": "Nine English haiku inhabit a dark field. Move toward one poem and another begins to surface.",
+    "description": "Nine English haiku inhabit a dark field. Move toward one poem and another begins to surface.",
+    "still": "view-midpoint",
+    "image_alt": "Scattered lines of haiku emerge against a dark background.",
+    "share_alt": "Winter Road: Scattered lines of haiku emerge against a dark background."
   }
 }

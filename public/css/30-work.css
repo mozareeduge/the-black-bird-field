@@ -1,3 +1,95 @@
-/* Work pages. STUB from the foundation lane: the work lane replaces this file.
-   The generic .screen in 10-base.css already lays out kicker, title, lede and the Enter link. */
-.screen-work{min-height:0}
+/* Work pages: the Flight screen (kicker, title, still with its etching, introduction, Enter link) and the quieter
+   record below it. Page colours come from <body data-paper="w1".."w8"> (00-tokens.css).
+   Markup: src/flight/work.py (mirrored by public/admin/preview-render.js).
+
+   Narrow: one column. The etching sits beside the title (a flex row that wraps, so it drops below the title instead of
+   ever crossing it), the still runs edge to edge under it. Wide: copy left, still right with its etching behind it. */
+
+.screen-work{overflow-x:clip;padding-bottom:var(--sp-4)}
+.screen-work .display{margin-top:clamp(16px,3vh,40px)}
+.screen-work .display.is-long{font-size:calc(var(--t-display) * .86)}
+.screen-work .kform{text-transform:uppercase}
+.screen-work .ky{display:inline-flex;white-space:nowrap}
+.screen-work>.kicker{padding-top:var(--sp-1)}
+
+.work-top{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--sp-2)}
+.screen-work .display{flex:1 1 auto;min-width:0}
+.work-art{pointer-events:none}
+.work-art .etch path{stroke-opacity:.55}
+.work-still{display:block;text-decoration:none}
+.work-still img{width:100%;height:auto;background:rgba(127,127,127,.08)}
+.work-fa{margin:0;font:400 clamp(28px,3.75vw,54px)/1.3 var(--f-fa);color:var(--ink)}
+.screen-work .actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:clamp(32px,7vw,100px)}
+
+/* ---- narrow ------------------------------------------------------------------------------------------------ */
+@media (max-width:860px){
+  .screen-work{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-2)}
+  .screen-work>.kicker,.screen-work>.work-top,.screen-work>.lede{grid-column:1 / -1}
+  .screen-work>.actions{grid-column:1}
+  .work-fa{grid-column:2;align-self:center;margin-top:clamp(20px,5vh,56px)}
+  .work-media{display:contents}
+  .work-art{order:2;flex:0 0 clamp(84px,28vw,120px);margin-left:auto}
+  .work-art .etch{width:100%}
+  .work-art .etch path{stroke-width:.6;stroke-opacity:.5}
+  .work-still{order:3;flex:0 0 calc(100% + 2 * var(--margin));margin:var(--sp-4) calc(-1 * var(--margin)) 0}
+  .work-still:focus-visible{outline-offset:-4px}
+  .screen-work>.lede{margin-top:var(--sp-4)}
+}
+
+/* ---- wide -------------------------------------------------------------------------------------------------- */
+@media (min-width:861px){
+  .screen-work{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+  .work-top{display:contents}
+  .screen-work>.kicker{grid-column:1;grid-row:1}
+  .screen-work .display{grid-column:1;grid-row:2;margin-top:clamp(20px,4.4vh,52px)}
+  .screen-work>.lede{grid-column:1;grid-row:3}
+  .screen-work>.actions{grid-column:1;grid-row:4}
+  .screen-work .work-media{position:relative;grid-column:2;grid-row:1 / span 3;align-self:start;margin-top:var(--sp-1)}
+  .work-art{position:absolute;inset:-9% -4%;overflow:hidden;z-index:0}
+  .work-art .etch{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%)}
+  .work-still{position:relative;z-index:1}
+  .work-fa{grid-column:2;grid-row:4;justify-self:end;align-self:end;position:relative;z-index:1;margin-top:var(--sp-3)}
+}
+
+/* ---- the record: everything else in the manifest, quieter ------------------------------------------------- */
+.work-record{margin:var(--sp-4) var(--margin) 0;border-top:1px solid var(--rule)}
+.record-block{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3);padding:var(--sp-5) 0;border-top:1px solid var(--rule)}
+.record-block:first-child{border-top:0}
+.record-block h2{margin:var(--sp-2) 0 0;font:400 clamp(30px,3.2vw,46px)/1.12 var(--f-display);letter-spacing:-.005em;overflow-wrap:break-word}
+.record-block .prose{max-width:34em}
+.record-block .prose p,.views-intro,.record-conditions li>p{margin:0 0 1em;font:500 clamp(19px,1.5vw,22px)/1.45 var(--f-serif)}
+.record-block .prose p:last-child{margin-bottom:0}
+.record-block .coda{margin:var(--sp-3) 0 0;font:400 var(--t-body)/1.5 var(--f-sans);color:var(--soft)}
+.record-links{margin-top:var(--sp-3);display:flex;flex-wrap:wrap;column-gap:var(--sp-5)}
+
+.record-conditions ol{display:grid;gap:var(--sp-3)}
+.record-conditions li{display:grid;gap:4px}
+.record-conditions .step{font:400 var(--t-kicker)/1.4 var(--f-mono);letter-spacing:.02em;color:var(--red)}
+.record-conditions li>p{margin:0}
+.record-conditions .note{font:400 var(--t-body)/1.5 var(--f-sans);color:var(--soft)}
+
+.views-intro{max-width:34em;margin:0}
+.views{display:grid;gap:var(--sp-5) var(--gap);grid-template-columns:minmax(0,1fr);margin-top:var(--sp-3)}
+.record-view figure{margin:0}
+.record-view img{width:100%;height:auto;background:rgba(127,127,127,.08)}
+.record-view figcaption{display:grid;gap:6px;margin-top:var(--sp-2)}
+.record-view .view-no{font:400 var(--t-kicker)/1.4 var(--f-mono);letter-spacing:.02em;color:var(--red)}
+.record-view h3{margin:0;font:500 clamp(22px,1.9vw,28px)/1.2 var(--f-serif)}
+.record-view p{margin:0;font:400 var(--t-body)/1.5 var(--f-sans);color:var(--soft)}
+
+.record-id dl{display:grid;margin:0;max-width:52em}
+.record-id dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0;border-top:1px solid var(--rule)}
+.record-id dl>div:first-child{border-top:0;padding-top:0}
+.record-id dt{font:400 var(--t-kicker)/1.4 var(--f-mono);letter-spacing:.02em;color:var(--red)}
+.record-id dd{margin:0;font:400 var(--t-body)/1.5 var(--f-sans);overflow-wrap:anywhere}
+.record-id dd a{color:var(--red)}
+
+@media (min-width:861px){
+  .record-block{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);column-gap:var(--gap)}
+  .record-block>.rb-head{grid-column:1}
+  .record-block>.rb-body{grid-column:2}
+  .record-views{grid-template-columns:minmax(0,1fr)}
+  .record-views>.rb-head,.record-views>.rb-body{grid-column:1}
+  .record-views .views{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .record-id dl>div{grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:var(--gap)}
+}

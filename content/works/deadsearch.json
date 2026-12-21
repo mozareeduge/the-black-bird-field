@@ -99,5 +99,17 @@
     "author": "Zare, Mohammad (Mozare).",
     "title": "DeadSearch",
     "rest": "Version 0.1, 2026. https://mozareeduge.github.io/deadsearch/"
+  },
+  "flight": {
+    "form": "Relational sculpture",
+    "title_lines": [
+      "Dead",
+      "Search"
+    ],
+    "intro": "A public grave search in Tehran gives this work its name. Follow the relations that gather around a burial record.",
+    "description": "A public grave search in Tehran gives this work its name. Follow the relations that gather around a burial record.",
+    "still": "poster",
+    "image_alt": "A grave-search result places a burial record among related entries.",
+    "share_alt": "DeadSearch: A grave-search result places a burial record among related entries."
   }
 }

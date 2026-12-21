@@ -263,6 +263,72 @@
         }
       }
     },
+    "flight": {
+      "type": "object",
+      "description": "Copy of the work page's first screen. Every key is optional; a missing key falls back to form / title_parts / summary / feature_image.",
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Kind of work for the red line, sentence case."
+        },
+        "title_lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "still": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Image role shown on the screen: poster or one of the view roles."
+        },
+        "image_alt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related": {
+          "type": "object",
+          "required": [
+            "label",
+            "url"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "persian_line": {
+          "type": "string",
+          "minLength": 1
+        },
+        "share_alt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enter_label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "motion": {
       "type": "object",
       "required": [

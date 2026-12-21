@@ -83,5 +83,17 @@
     "author": "Zare, Mohammad (Mozare).",
     "title": "Hamlet Pop-Upper",
     "rest": "Version 1.8, 2026. https://hamlet-popupper.theblackbirdfield.com/"
+  },
+  "flight": {
+    "form": "Browser adaptation",
+    "title_lines": [
+      "Hamlet",
+      "Pop-Upper"
+    ],
+    "intro": "Father is dead before the first question appears. Each choice changes when the next window opens.",
+    "description": "Father is dead before the first question appears. Each choice changes when the next window opens.",
+    "still": "view-encounter",
+    "image_alt": "A question from Hamlet appears in a browser window.",
+    "share_alt": "Hamlet Pop-Upper: A question from Hamlet appears in a browser window."
   }
 }

@@ -101,5 +101,18 @@
     "verb": "draw / arrive / go out",
     "duration_seconds": 10.2,
     "provenance": "authentic states captured from the live study v0.6 sheet on 2026-12-18; assembled without invented interface states"
+  },
+  "flight": {
+    "form": "Self-drawing concrete poem",
+    "title_lines": [
+      "Power",
+      "Outage"
+    ],
+    "intro": "A handwritten sheet draws itself in the dark. Touch a word to send the drawing along another branch.",
+    "description": "A handwritten sheet draws itself in the dark. Touch a word to send the drawing along another branch.",
+    "still": "poster",
+    "image_alt": "Branches of a handwritten Persian poem spread across the dark sheet.",
+    "persian_line": "برق رفته",
+    "share_alt": "Power Outage: Branches of a handwritten Persian poem spread across the dark sheet."
   }
 }

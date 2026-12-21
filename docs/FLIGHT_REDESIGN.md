@@ -66,6 +66,10 @@ design: Figma file `j6VYtsPmCLp640laZtPtO9`, frames "Flight / Desktop / …" (14
 - Grave-Machine still is almost entirely black; replace with a frame showing the poem and the record.
 - Winter Road and The Black Bird stills cut text at the left edge; recapture with a margin.
 - Power Outage still has a small white mark at its left edge on mobile.
+- Editor preview: work pages preview in the Flight design (checked byte-for-byte against the build). Home, Works
+  list, Practice, About and Contact previews still draw the former design; the published pages are Flight.
+- Writing at 390 px: the Persian title "قورباغه‌ی شیشه‌ای" sits over the frog etching's legs; check against the
+  Figma touch frame.
 - Archive counts — checked 22 Dec 2026 against Taroko-Gorge-Ecosystem v2.0.0: `inventory.csv` has 55
   downloaded pages, 47 of them on nickm.com; the README states 48 reconciled work entities. All three match
   the Flight copy. Recheck if the dataset version changes.

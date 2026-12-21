@@ -26,7 +26,17 @@ def main():
       'views':{'title':'Three views','intro':'Three images hold distinct reading conditions without reducing the work to a single representative screen.','items':[{'number':f'{i:02d}','title':'TODO','text':'TODO','role':f'view-{i:02d}','alt':f'{args.title}: TODO'} for i in range(1,4)]},
       'context':{'title':'TODO','paragraphs':['TODO','TODO'],'coda':''},
       'identity':{'edition':'TODO: exact release/build identity','language':'TODO','encounter':'TODO'},
-      'citation':{'author':'Mohammad Zare.','title':args.title,'rest':'TODO: citation remainder.'}
+      'citation':{'author':'Mohammad Zare.','title':args.title,'rest':'TODO: citation remainder.'},
+      # Flight page copy (see docs/ADDING_A_WORK.md). Optional: without it the page falls back to form / summary / feature_image.
+      'flight':{
+        'form':'TODO: kind of work for the red line, sentence case (e.g. Hypergraph research poem)',
+        'title_lines':[args.title],
+        'intro':'TODO: one or two sentences under the title.',
+        'description':'TODO: search and sharing description (usually the same as the introduction).',
+        'still':'view-02',
+        'image_alt':'TODO: one sentence describing the image for screen readers.',
+        'share_alt':f'{args.title}: TODO describe the share image.'
+      }
     }
     out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     ad.mkdir(parents=True,exist_ok=False)

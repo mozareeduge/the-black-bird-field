@@ -3,7 +3,7 @@
 Hooks relied on: [data-field] with data-motion="running|paused|reduced", [data-motion-toggle], a.mark,
 [data-menu-open] + dialog#site-menu, [data-source-open] + dialog#source-01, nav[aria-label="Primary"].
 """
-import http.server, io, os, socketserver, threading
+import http.server, io, os, re, socketserver, threading
 from pathlib import Path
 
 import pytest
@@ -159,7 +159,8 @@ def test_unknown_address_shows_the_missing_page_with_404_status_and_both_exits_w
             assert want in ' '.join(text.split()), f'The 404 page is missing the copy "{want}"'
         sheets = o.page.evaluate("() => [...document.querySelectorAll('link[rel=stylesheet]')].map(l => !!l.sheet)")
         assert sheets and all(sheets), '404 page: the stylesheet did not load from a deep address (asset URLs must be root-absolute)'
-        o.page.get_by_role('link', name='← Field').first.click()
+        # The arrow is aria-hidden, so the link's accessible name is "Field"; its visible text is "← Field".
+        o.page.locator('footer a', has_text='← Field').first.click()
         o.page.wait_for_url(server + '/')
         o.page.goto(server + '/no/such/page/')
         o.page.get_by_role('link', name='All works').first.click()
@@ -225,7 +226,7 @@ def test_mobile_menu_opens_traps_focus_and_restores_it(browser, server, route):
         assert btn.evaluate('el => document.activeElement === el'), 'After "Close", focus must return to the "Menu" button'
         btn.click()
         page.locator('dialog#site-menu a', has_text='← Field').click()
-        page.wait_for_url(server + '/')
+        page.wait_for_url(re.compile(re.escape(server) + r'/(index\.html)?$'))  # relative links land on /index.html (same page)
     finally:
         o.ctx.close()
 

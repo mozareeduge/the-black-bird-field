@@ -106,6 +106,31 @@ def _validate_optional_flight(data: dict, name: str) -> None:
         _nonempty(flight["description"], f"{name}.flight.description")
 
 
+def _validate_work_flight(work: dict, name: str) -> None:
+    """Optional work `flight` block: form, title_lines (1-2), intro, description, still (an existing image role),
+    image_alt, share_alt, related {label,url} and persian_line. Everything is optional; what is present must be well formed."""
+    flight = work.get("flight")
+    if not flight:
+        return
+    where = f"{name}.flight"
+    for key in ("form", "intro", "description", "image_alt", "share_alt", "persian_line", "enter_label"):
+        if key in flight:
+            _nonempty(flight[key], f"{where}.{key}")
+    if "title_lines" in flight:
+        lines = flight["title_lines"]
+        if not isinstance(lines, list) or not 1 <= len(lines) <= 2:
+            raise ValueError(f"{where}.title_lines: expected a list of 1-2 strings")
+        for i, line in enumerate(lines):
+            _nonempty(line, f"{where}.title_lines[{i}]")
+    if "still" in flight:
+        roles = {"poster", work["feature_image"], *(v["role"] for v in work["views"]["items"])}
+        if flight["still"] not in roles:
+            raise ValueError(f"{where}.still: must name an existing image role {sorted(roles)}")
+    if flight.get("related"):
+        _nonempty(flight["related"].get("label"), f"{where}.related.label")
+        _check_flight_url(flight["related"].get("url", ""), f"{where}.related.url")
+
+
 def _nonempty(value, where: str) -> None:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{where}: expected non-empty string")
@@ -187,6 +212,7 @@ def _validate_work(work: dict, path: Path) -> None:
     for key in ("author", "title", "rest"):
         _nonempty(citation.get(key), f"{name}.citation.{key}")
     _validate_optional_flight(work, name)
+    _validate_work_flight(work, name)
 
 
 def load_works() -> list[dict]:

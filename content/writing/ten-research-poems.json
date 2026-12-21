@@ -701,5 +701,76 @@
       }
     ],
     "bibliography_heading": "منابع"
+  },
+  "flight": {
+    "share_alt": "A red drawing of a glass frog beside the title of the poem.",
+    "intro": {
+      "kicker": [
+        "TEN RESEARCH POEMS",
+        "01"
+      ],
+      "title_lines": [
+        "The Glass",
+        "Frog"
+      ],
+      "title_fa": "قورباغه‌ی شیشه‌ای",
+      "read": "Read in Persian",
+      "source": "Source 01",
+      "prev": "Field",
+      "next": "All ten poems"
+    },
+    "reading": {
+      "kicker": [
+        "TEN RESEARCH POEMS",
+        "01"
+      ],
+      "title_fa": "قورباغه‌ی شیشه‌ای",
+      "excerpt": "قورباغه‌های شیشه‌ای هنگام استراحت نزدیک به ۸۹٪ از گلبول‌های قرمز خون را از گردش خارج و در کبد انبار می‌کنند تا شفافیت بدنشان دو تا سه برابر شود.",
+      "poem": [
+        "اگر نور از من عبور کند",
+        "امشب هم باقی خواهم ماند"
+      ],
+      "source": "Source 01",
+      "source_fa": "نمایش منبع",
+      "prev": "Glass Frog",
+      "next": "The Black Bird"
+    },
+    "source": {
+      "kicker": "01 / SCIENCE · DEC 2022",
+      "title": "Glassfrogs Conceal Blood in Their Liver to Maintain Transparency",
+      "authors": "Carlos Taboada et al.",
+      "volume": "378, 1315–1320",
+      "doi": "https://doi.org/10.1126/science.abl6620",
+      "read": "Read paper",
+      "back": "Back to poem",
+      "back_fa": "بازگشت به شعر"
+    },
+    "contents": {
+      "kicker": [
+        "WRITING",
+        "2025–2026"
+      ],
+      "title_lines": [
+        "Ten Research",
+        "Poems"
+      ],
+      "lede": "A glass frog, an elephant’s skull, an empty field. Each poem begins with a question about what might connect one thing to another.",
+      "items": [
+        "قورباغه‌ی شیشه‌ای",
+        "جمجمه‌ی فیل",
+        "سرجوخه وُیتک؛ خون و عسل",
+        "چند تابلو از کلاغ و تاریکی",
+        "پزشکی قانونی",
+        "چنبره",
+        "هستیِ مشعشع",
+        "زهدان",
+        "اشاره",
+        "میدانی خالی"
+      ],
+      "english": "English note",
+      "sources": "Sources",
+      "prev": "Glass Frog",
+      "next": "Full edition"
+    }
   }
 }

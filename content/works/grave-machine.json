@@ -105,5 +105,17 @@
     "verb": "tick / accrue / retain trace",
     "duration_seconds": 10.8,
     "provenance": "authentic captured states from the released work; assembled without invented interface states"
+  },
+  "flight": {
+    "form": "Bilingual generative e-poem",
+    "title_lines": [
+      "Grave-",
+      "Machine"
+    ],
+    "intro": "Burial and paperwork share a screen. A quieter record follows the poem as it takes shape in two languages.",
+    "description": "Burial and paperwork share a screen. A quieter record follows the poem as it takes shape in two languages.",
+    "still": "view-midpoint",
+    "image_alt": "A bilingual poem unfolds alongside a burial record.",
+    "share_alt": "Grave-Machine: A bilingual poem unfolds alongside a burial record."
   }
 }

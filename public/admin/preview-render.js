@@ -1,6 +1,9 @@
-/* JS twin of src/renderers.py for the editor preview.
-   Output must match the Python renderer byte for byte; tests/static/test_preview_parity.py enforces it.
-   When a renderer in src/renderers.py changes, change the same function here. */
+/* JS twin of the Python page renderers, for the editor preview.
+   Output must match the Python renderer byte for byte (tests/static/test_preview_parity.py).
+   Work pages mirror src/flight/work.py (renderWork); the other pages still mirror src/renderers.py.
+   When a renderer changes, change the same function here.
+   Known, intended difference: the Python build adds width/height attributes to work images (read from the files);
+   the preview cannot read files, so it leaves them out. */
 (function (root) {
   'use strict';
   const NUMBERS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
@@ -90,38 +93,118 @@
     return { output: 'works/index.html', bodyClass: 'works-page', current: 'works', main };
   }
 
-  function renderProject(site, works, w) {
-    const p = '../../';
-    const bodyClass = 'project-page' + (get(w, 'body_class', '') ? ' ' + w.body_class : '');
-    const parts = get(w, 'title_parts', [w.title]);
-    const titleHtml = parts.length > 1 ? parts.map(x => `<span>${esc(x)}</span>`).join('') : esc(w.title);
-    const heroPic = motionPicture(p, w, `${w.title} threshold or primary surface`, '', ['Primary surface', w.poster_caption], true, 'project');
-    const conditions = w.prelude.items.map(c => `<article><span class="step">${esc(c.label)}</span><h2>${esc(c.title)}</h2>${c.note ? `<p>${esc(c.note)}</p>` : ''}</article>`).join('');
-    const views = w.views.items.map(v => {
-      const asset = w.asset_slug;
-      const img = `<picture><source media="(max-width:760px)" srcset="${p}assets/${esc(asset)}/${esc(v.role)}-mobile.webp"><img alt="${esc(v.alt)}" src="${p}assets/${esc(asset)}/${esc(v.role)}-desktop.webp"></picture>`;
-      return `<article class="view-plate"><div class="view-image">${img}</div><div class="view-copy"><span class="view-no">${esc(v.number)}</span><h3>${esc(v.title)}</h3><p>${faRuns(esc(v.text))}</p></div></article>`;
-    }).join('');
-    const context = w.context.paragraphs.map(x => `<p>${faRuns(esc(x))}</p>`).join('');
-    const coda = w.context.coda ? `<p class="context-coda">${esc(w.context.coda)}</p>` : '';
-    const ctxLinks = get(w.context, 'links', []).map(l => `<a class="action secondary" href="${esc(siteHref(l.url, p))}"${linkAttrs(l.url)}><span>${esc(l.label)}</span><span>${isRoute(l.url) ? '→' : '↗'}</span></a>`).join('');
-    const ctxActions = ctxLinks ? `<div class="action-group context-actions">${ctxLinks}</div>` : '';
+  /* ---- Flight work page: twin of src/flight/work.py (+ the base.py pieces it uses) --------------------------- */
+  const NEW_TAB = 'Opens in a new tab';
+  const NAV = [['works', 'Works', 'works'], ['writing', 'Writing', 'writing/ten-research-poems'], ['research', 'Research', 'research/taroko-gorge-ecosystem'], ['practice', 'Practice', 'practice'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']];
+  const isExternal = u => /^https?:\/\//.test(str(u));
+  const fHref = (prefix, route) => { route = route.replace(/^\/+|\/+$/g, ''); return prefix + (route ? route + '/index.html' : 'index.html'); };
+  const kernW = t => (t.startsWith('W') && t.length > 1) ? '<span class="kw">W</span>' + esc(t.slice(1)) : esc(t);
+  const workPaper = order => `w${(order - 1) % 8 + 1}`;
+
+  function fLink(url, label, prefix, cls) {
+    const ext = isExternal(url);
+    const klass = cls ? ` class="${esc(cls)}"` : '';
+    const arr = ` <span class="arr" aria-hidden="true">${ext ? '↗' : '→'}</span>`;
+    if (ext) return `<a${klass} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${arr}<span class="sr-only"> (${NEW_TAB})</span></a>`;
+    return `<a${klass} href="${esc(siteHref(url, prefix))}">${esc(label)}${arr}</a>`;
+  }
+
+  function fHeader(prefix, current, site) {
+    const ui = (site.flight && site.flight.ui) || {};
+    const skip = get(ui, 'skip', 'Skip to content'), mOpen = get(ui, 'menu_open', 'Menu'), mClose = get(ui, 'menu_close', 'Close'), mBack = get(ui, 'menu_back', 'Field');
+    const nav = kern => NAV.map(([key, label, route]) => `<li><a href="${esc(fHref(prefix, route))}"${key === current ? ' aria-current="page"' : ''}>${kern ? kernW(label) : esc(label)}</a></li>`).join('');
+    const home = esc(fHref(prefix, '')), name = esc(site.site_title);
+    return `<a class="skip" href="#main">${esc(skip)}</a><header class="site-header"><a class="wordmark" href="${home}">${name}</a><nav class="site-nav" aria-label="Primary"><ul>${nav(false)}</ul></nav><button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu" data-menu-open>${esc(mOpen)} <span aria-hidden="true">+</span></button></header><dialog class="menu" id="site-menu" aria-label="${esc(mOpen)}" data-menu><div class="menu-inner"><div class="menu-head"><a class="wordmark" href="${home}">${name}</a><button class="menu-close" type="button" data-menu-close>${esc(mClose)} <span aria-hidden="true">×</span></button></div><nav class="menu-nav" aria-label="${esc(mOpen)}"><ul>${nav(true)}</ul></nav><div class="menu-foot"><a class="menu-back" href="${home}"><span class="arr" aria-hidden="true">←</span> ${esc(mBack)}</a><button class="menu-close red" type="button" data-menu-close>${esc(mClose)} <span aria-hidden="true">×</span></button></div></div></dialog>`;
+  }
+
+  function fFootItem(item, prefix, side) {
+    if (!item) return `<span class="foot-${side}"></span>`;
+    if (typeof item === 'string') return `<span class="foot-${side} foot-note">${esc(item)}</span>`;
+    const [label, url] = item;
+    const l = side === 'prev' ? '<span class="arr" aria-hidden="true">←</span> ' : '';
+    const r = side === 'next' ? ' <span class="arr" aria-hidden="true">→</span>' : '';
+    return `<a class="foot-${side}" href="${esc(siteHref(url, prefix))}">${l}${esc(label)}${r}</a>`;
+  }
+  const fFooter = (prefix, prev, next) => `<footer class="site-foot"><nav class="foot-nav" aria-label="Page navigation">${fFootItem(prev, prefix, 'prev')}${fFootItem(next, prefix, 'next')}</nav></footer>`;
+
+  // Etchings: port of src/flight/art.py (identical output).
+  function etchPath(j) {
+    const r = Math.sin, c = Math.cos; let p = '';
+    for (let i = 0; i < 78; i++) {
+      const a = i * 0.081, b = 90 + 70 * r(3 * a), x = 300 + 185 * c(a), y = 300 + 185 * r(a);
+      p += [
+        'M300 300L' + x + ' ' + y + 'l' + (b * c(5 * a)) + ' ' + (b * r(5 * a)),
+        'M' + (160 + i * 4) + ' 590 Q' + (70 + i * 5) + ' 390 348 25',
+        'M90 ' + (50 + i * 6) + 'h' + (180 + b) + 'm34 0h' + (175 - b),
+        'M' + x + ' ' + y + 'Q300 ' + (120 + b) + ' ' + (600 - x) + ' ' + (600 - y),
+        'M22 ' + (170 + i * 3) + 'Q' + (150 + b) + ' ' + (i * 5) + ' 300 300T578 ' + (170 + i * 3),
+        'M' + (42 + i * 3) + ' ' + (60 + i * 2) + 'h275v192h-275Z',
+        'M300 20V' + (70 + i * 5) + 'l' + (b * c(a * 8)) + ' ' + (b * r(a * 8)),
+        'M' + x + ' ' + y + 'h' + (b / 2) + 'v' + (b / 3) + 'h-' + (b / 2) + 'Z',
+        'M0 ' + (200 + i * 3) + 'C200 ' + (b - 100) + ' 400 ' + (600 - b) + ' 600 ' + (160 + i * 3),
+      ][j];
+    }
+    return p.replace(/(\.\d)\d+/g, '$1');
+  }
+  const etchSvg = j => `<svg class="etch etch-${j}" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><path fill="none" d="${etchPath(j)}"/></svg>`;
+
+  function flightCopy(w) {
+    const fl = w.flight || {};
+    const still = fl.still || w.feature_image;
+    const hit = w.views.items.find(v => v.role === still);
+    const lines = (fl.title_lines && fl.title_lines.length) ? fl.title_lines : ((w.title_parts && w.title_parts.length) ? w.title_parts : [w.title]);
+    return {
+      form: fl.form || w.form, lines, intro: fl.intro || w.summary, description: fl.description || w.meta_description, still,
+      image_alt: fl.image_alt || (hit ? hit.alt : '') || `${w.title} selected view`, related: fl.related || null,
+      persian: fl.persian_line || null, enter: fl.enter_label || 'Enter the work', share_alt: fl.share_alt || null,
+    };
+  }
+
+  function renderWork(site, works, w) {
+    const p = '../../', c = flightCopy(w), asset = esc(w.asset_slug);
+    const long = Math.max(...c.lines.map(x => x.length)) >= 9 ? ' is-long' : '';
+    let inner = `<span class="l1">${kernW(c.lines[0])}</span>`;
+    if (c.lines.length > 1) {
+      const glue = (c.lines[0].endsWith('-') || c.lines.join('') === w.title) ? '' : ' ';
+      inner += `${glue}<span class="l2">${kernW(c.lines[1])}</span>`;
+    }
+    const sep = ch => `<span class="sep" aria-hidden="true">${ch}</span>`;
+    const kicker = `<p class="kicker"><span>${String(w.order).padStart(2, '0')}</span>${sep('/')}<span class="kform">${esc(c.form)}</span><span class="ky">${sep('·')}<span>${esc(w.year)}</span></span></p>`;
+    const still = `<a class="work-still" href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">Enter ${esc(w.title)} (${NEW_TAB}) </span><img src="${p}assets/${asset}/${esc(c.still)}-desktop.webp" alt="${esc(c.image_alt)}" loading="lazy" decoding="async"></a>`;
+    let actions = fLink(w.live_url, c.enter, p, 'red-link');
+    if (c.related) actions += fLink(c.related.url, c.related.label, p, 'red-link');
+    const persian = c.persian ? `<p class="work-fa" lang="fa" dir="rtl">${esc(c.persian)}</p>` : '';
+    const screen = `<section class="screen screen-work">${kicker}<div class="work-top"><h1 class="display${long}">${inner}</h1><div class="work-media"><div class="work-art" aria-hidden="true">${etchSvg((w.order - 1) % 9)}</div>${still}</div></div><div class="lede"><p>${esc(c.intro)}</p></div><div class="actions">${actions}</div>${persian}</section>`;
+
+    const ctx = w.context;
+    const links = items => { const o = (items || []).map(x => fLink(x.url, x.label, p, 'red-link')).join(''); return o ? `<div class="actions record-links">${o}</div>` : ''; };
+    const block = (cls, kick, h2, body) => `<div class="record-block ${cls}"><div class="rb-head">${kick}${h2}</div><div class="rb-body">${body}</div></div>`;
+    const paras = ctx.paragraphs.map(x => `<p>${faRuns(esc(x))}</p>`).join('');
+    const coda = ctx.coda ? `<p class="coda">${esc(ctx.coda)}</p>` : '';
+    const conds = w.prelude.items.map(x => `<li><span class="step">${esc(x.label)}</span><p>${esc(x.title)}</p>${x.note ? `<p class="note">${esc(x.note)}</p>` : ''}</li>`).join('');
+    const views = w.views.items.map(v => `<li class="record-view"><figure><img src="${p}assets/${asset}/${esc(v.role)}-desktop.webp" alt="${esc(v.alt)}" loading="lazy" decoding="async"><figcaption><span class="view-no">${esc(v.number)}</span><h3>${esc(v.title)}</h3><p>${faRuns(esc(v.text))}</p></figcaption></figure></li>`).join('');
     let annex = '';
     if (w.annex) {
       const ax = w.annex;
-      const axParas = ax.paragraphs.map(x => `<p>${esc(x)}</p>`).join('');
-      const axLinks = get(ax, 'links', []).map(l => `<a class="action secondary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}</span><span>↗</span></a>`).join('');
-      const axActions = axLinks ? `<div class="action-group context-actions">${axLinks}</div>` : '';
-      annex = `<section class="project-context project-annex"><div class="context-inner"><span class="section-no">${esc(ax.label)}</span><h2>${esc(ax.title)}</h2><div class="context-prose">${axParas}</div>${axActions}</div></section>`;
+      annex = block('record-annex', `<p class="kicker"><span>${esc(ax.label)}</span></p>`, `<h2>${esc(ax.title)}</h2>`, `<div class="prose">${ax.paragraphs.map(x => `<p>${esc(x)}</p>`).join('')}</div>${links(ax.links)}`);
     }
     const cite = w.citation;
-    const citation = `${esc(cite.author)} <em>${faRuns(esc(cite.title))}</em>. ${esc(cite.rest)}`;
-    const cells = [
-      ['Form', esc(w.form)], ['Artist', esc(site.artistic_name)], ['Citation name', esc(site.formal_name)], ['Edition / build', esc(w.identity.edition)], ['Language', esc(w.identity.language)], ['Encounter', esc(w.identity.encounter)],
-      ['Live work', `<a href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer">Open work ↗</a>`], ['Repository', `<a href="${esc(w.repository_url)}" target="_blank" rel="noopener noreferrer">Open source record ↗</a>`], ['Citation', citation]];
-    const cellsHtml = cells.map(([label, value]) => `<div class="edition-cell"><span class="meta-label">${esc(label)}</span>${value.startsWith('<a') ? value : `<strong>${value}</strong>`}</div>`).join('');
-    const main = `<section class="project-hero inverse"><div class="project-hero-inner"><div class="project-copy"><p class="project-form">${esc(w.form)} · by ${esc(site.artistic_name)} · ${esc(w.year)}</p><h1>${titleHtml}</h1><p class="lead">${faRuns(esc(w.hero_lead))}</p><div class="action-group"><a class="action primary" href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer"><span>Enter the work</span><span>↗</span></a><a class="action secondary" href="${esc(w.repository_url)}" target="_blank" rel="noopener noreferrer"><span>Source and rights</span><span>↗</span></a></div></div><div class="project-hero-media">${heroPic}</div></div></section><section class="prelude"><span class="section-no">${esc(w.prelude.label)}</span>${conditions}</section><section class="selected-views"><div class="views-inner"><div class="views-head"><span class="section-no">SELECTED VIEWS</span><h2>${esc(w.views.title)}</h2><p>${esc(w.views.intro)}</p></div>${views}</div></section><section class="project-context"><div class="context-inner"><span class="section-no">CONTEXT</span><h2>${esc(w.context.title)}</h2><div class="context-prose">${context}</div>${coda}${ctxActions}</div></section>${annex}<section class="edition inverse"><div class="edition-inner"><div class="edition-head"><span class="section-no">EDITION AND ACCESS</span><h2>Work identity</h2></div><div class="edition-grid">${cellsHtml}</div></div></section>`;
-    return { output: `works/${w.slug}/index.html`, bodyClass, current: 'works', main };
+    const rows = [
+      ['Form', esc(w.form)], ['Artist', esc(site.artistic_name)], ['Citation name', esc(site.formal_name)], ['Edition / build', esc(w.identity.edition)],
+      ['Language', esc(w.identity.language)], ['Encounter', esc(w.identity.encounter)], ['Live work', fLink(w.live_url, 'Open work', p, '')],
+      ['Repository', fLink(w.repository_url, 'Open source record', p, '')], ['Citation', `${esc(cite.author)} <em>${faRuns(esc(cite.title))}</em>. ${esc(cite.rest)}`],
+    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    const parts = [
+      block('record-context', `<p class="kicker"><span>Record</span>${sep('/')}<span>Context</span></p>`, `<h2 id="record-title">${esc(ctx.title)}</h2>`, `<div class="prose">${paras}</div>${coda}${links(ctx.links)}`),
+      block('record-conditions', `<p class="kicker"><span>${esc(w.prelude.label)}</span></p>`, '', `<ol>${conds}</ol>`),
+      `<div class="record-block record-views"><div class="rb-head"><p class="kicker"><span>Selected views</span></p><h2>${esc(w.views.title)}</h2></div><div class="rb-body"><p class="views-intro">${esc(w.views.intro)}</p><ol class="views">${views}</ol></div></div>`,
+      annex,
+      block('record-id', '<p class="kicker"><span>Edition and access</span></p>', '<h2>Work identity</h2>', `<dl>${rows}</dl>`),
+    ];
+    const main = screen + `<section class="work-record" aria-labelledby="record-title">${parts.join('')}</section>`;
+    const nxt = w.order < works.length ? works[w.order] : null;
+    const foot = fFooter(p, ['Works', '/works/'], nxt ? [nxt.title, `/works/${nxt.slug}/`] : ['Field', '/']);
+    return { output: `works/${w.slug}/index.html`, bodyClass: 'page-work', paper: workPaper(w.order), current: 'works', main, foot, flight: true };
   }
 
   function moduleLinks(m, prefix) {
@@ -170,10 +253,12 @@
     else if (page.startsWith('work:')) {
       const w = works.find(x => x.slug === page.slice(5));
       if (!w) throw new Error(`No work with slug ${page.slice(5)}`);
-      r = renderProject(site, works, w);
+      r = renderWork(site, works, w);
     } else throw new Error(`Unknown page ${page}`);
     const prefix = pathPrefix(r.output);
-    r.body = header(prefix, r.current, site) + `<main id="main">${r.main}</main>` + footer(prefix, site, works);
+    // Flight pages: same shell as src/flight/base.py document(); the older pages still use the legacy shell.
+    r.body = r.flight ? fHeader(prefix, r.current, site) + `<main id="main" tabindex="-1">${r.main}</main>${r.foot}`
+      : header(prefix, r.current, site) + `<main id="main">${r.main}</main>` + footer(prefix, site, works);
     r.folder = r.output.replace(/index\.html$/, '');
     return r;
   }

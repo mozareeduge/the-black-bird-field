@@ -27,5 +27,59 @@
       "term": "Cite as",
       "text": "Zare, Mohammad (Mozare). *Taroko Gorge Ecosystem*. Version 2.0.0, 2026. https://github.com/mozareeduge/Taroko-Gorge-Ecosystem"
     }
-  ]
+  ],
+  "flight": {
+    "share_alt": "A lattice of thin red lines beside the title Taroko Gorge Ecosystem.",
+    "intro": {
+      "kicker": [
+        "RESEARCH",
+        "V2.0.0"
+      ],
+      "title_lines": [
+        "Taroko Gorge",
+        "Ecosystem"
+      ],
+      "lede": "In 2009 Nick Montfort published a short program that writes an endless nature poem. Other writers copied the page and changed its word lists. How does a procedure move into another language?",
+      "link": "Read a finding",
+      "prev": "Field",
+      "next": "Taroko Remixer"
+    },
+    "archive": {
+      "kicker": [
+        "ARCHIVE",
+        "HOSTING"
+      ],
+      "title_lines": [
+        "Whose",
+        "index?"
+      ],
+      "lede": "Of 55 downloaded pages, 47 sit on Montfort’s site. The collection tells us as much about what he chose to host and link as it does about how other writers remixed the poem.",
+      "link": "How the archive was built",
+      "prev": "Research",
+      "next": "Taroko Remixer"
+    },
+    "method": {
+      "kicker": [
+        "TAROKO GORGE ECOSYSTEM",
+        "V2.0.0"
+      ],
+      "title_lines": [
+        "What counts",
+        "as a work?"
+      ],
+      "counts": [
+        "55 pages",
+        "48 entries"
+      ],
+      "paragraphs": [
+        "A poem can live at two addresses. J. R. Carpenter’s GORGE appears twice in the archive and counts once. Change the word lists in the same program and a different poem begins.",
+        "Two entries are collections. The public tables describe the word lists by name, size and hash. The words stay with their authors."
+      ],
+      "repo": "Repository",
+      "repo_url": "https://github.com/mozareeduge/Taroko-Gorge-Ecosystem",
+      "study": "Full study",
+      "prev": "Finding",
+      "next": "Grave-Machine"
+    }
+  }
 }

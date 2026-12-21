@@ -117,5 +117,21 @@
     "verb": "focus travel / afterglow",
     "duration_seconds": 10,
     "provenance": "authentic captured states from the released work; assembled without invented interface states"
+  },
+  "flight": {
+    "form": "Hypergraph research poem",
+    "title_lines": [
+      "The Black",
+      "Bird"
+    ],
+    "intro": "A black bird appears beside a body. Follow a name or an object into the network of sources that gathers around them.",
+    "description": "A black bird appears beside a body. Follow a name or an object into the network of sources that gathers around them.",
+    "still": "view-midpoint",
+    "image_alt": "A network of names and objects beside a reading pane on a black screen.",
+    "related": {
+      "label": "Poems",
+      "url": "/writing/ten-research-poems/"
+    },
+    "share_alt": "The Black Bird: A network of names and objects beside a reading pane on a black screen."
   }
 }
