@@ -1,0 +1,10 @@
+/* Self-hosted fonts (SIL OFL 1.1; licences beside the files). The four Flight families are subset to Latin + punctuation +
+   arrows by scripts/fetch_flight_fonts.py. font-display:swap keeps every title readable while fonts load or if they are blocked;
+   the fallback stacks are in 00-tokens.css. Vazirmatn (Persian) stays the full file. */
+@font-face{font-family:"Bodoni Moda";src:url("fonts/flight/BodoniModa-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("fonts/flight/BodoniModa-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/flight/CormorantGaramond-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/flight/DMSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/flight/DMSans-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/flight/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}

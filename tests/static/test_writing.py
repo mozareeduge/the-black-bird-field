@@ -1,20 +1,15 @@
 """Writing edition: Ten Research Poems (ده شعر پژوهشی), Persian RTL at /writing/ten-research-poems/."""
-import hashlib, json, re, subprocess, sys, unicodedata
+import hashlib, json, re, sys, unicodedata
 from pathlib import Path
 from bs4 import BeautifulSoup
+from support import DIST, ROOT, norm_href
 
-ROOT = Path(__file__).resolve().parents[2]
-DIST = ROOT / 'dist'
 SLUG = 'ten-research-poems'
 PAGE = DIST / 'writing' / SLUG / 'index.html'
 DATA = json.loads((ROOT / f'content/writing/{SLUG}.json').read_text(encoding='utf8'))
 ORIGIN = json.loads((ROOT / 'content/site.json').read_text(encoding='utf8'))['site_origin']
 DOCX = Path(r'C:/Users/Zarinpal/Documents/Personal Formal Documents/Artworks/ده_شعر_پژوهشی_محمد_زارع.docx')
 BLOCK = 'h1,h2,h3,p,li,span.trp-line,span.trp-poem-label,span.trp-xref'
-
-
-def setup_module():
-    subprocess.run([sys.executable, 'src/build.py', '--package-preview'], cwd=ROOT, check=True)
 
 
 def soup(p=PAGE):
@@ -50,14 +45,15 @@ def test_page_is_persian_rtl_with_metadata():
     assert s.html['lang'] == 'fa' and s.html['dir'] == 'rtl'
     assert s.find('link', rel='canonical')['href'] == f'{ORIGIN}/writing/{SLUG}/'
     assert s.find('meta', property='og:url')['content'] == f'{ORIGIN}/writing/{SLUG}/'
-    assert s.find('meta', property='og:image')['content'] == f'{ORIGIN}/writing-assets/ten-research-poems-share.webp'
-    assert 'ده شعر پژوهشی' in s.title.string and 'Ten Research Poems' in s.title.string
+    # Flight: the share image only has to live on this site (size and file are checked in test_flight_contract.py)
+    assert s.find('meta', property='og:image')['content'].startswith(ORIGIN + '/')
+    assert s.title.string == 'Ten Research Poems · The Black Bird Field'  # Flight title rule (Persian title is checked via the h1)
     assert s.h1.get_text() == 'ده شعر پژوهشی' and len(s.find_all('h1')) == 1
-    ld = json.loads(s.find('script', type='application/ld+json').string)
+    ld = next(json.loads(x.string) for x in s.find_all('script', type='application/ld+json') if json.loads(x.string).get('@type') == 'Book')
     assert ld['@type'] == 'Book' and ld['inLanguage'] == 'fa' and ld['datePublished'] == '2026-10-03'
     assert ld['author']['name'] == 'Mohammad Zare' and ld['license'] and len(ld['hasPart']) == 10
     # English site chrome stays LTR inside the RTL document
-    assert s.select_one('header.site-header')['dir'] == 'ltr' and s.select_one('footer.site-footer')['dir'] == 'ltr'
+    assert s.find('header')['dir'] == 'ltr' and s.find('footer')['dir'] == 'ltr'  # Flight: plain header/footer elements (no .site-header class)
     assert s.select_one('#english')['dir'] == 'ltr' and s.select_one('#english')['lang'] == 'en'
 
 
@@ -98,7 +94,7 @@ def test_publication_essentials():
     pdf = DIST / DATA['pdf']['path']
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == DATA['pdf']['sha256']
     assert DATA['pdf']['sha256'] in text
-    assert all(a['href'] == '../../' + DATA['pdf']['path'] for a in s.select('a[download]'))
+    assert all(a['href'] == '../../' + DATA['pdf']['path'] for a in s.select('#edition a[download]'))
     assert (DIST / 'fonts/vazirmatn/OFL.txt').is_file() and (DIST / 'fonts/vazirmatn/Vazirmatn-wght.woff2').is_file()
 
 
@@ -113,13 +109,14 @@ def test_owner_wording_rules():
     assert 'published here in full in Persian' in text.replace('Published', 'published')
 
 
-def test_in_sitemap_and_linked_from_about_and_practice():
+def test_in_sitemap_and_linked_from_practice():
     assert f'<loc>{ORIGIN}/writing/{SLUG}/</loc>' in (DIST / 'sitemap.xml').read_text(encoding='utf8')
-    for rel in ('about/index.html', 'practice/index.html'):
-        hrefs = [a['href'] for a in soup(DIST / rel).find('main').find_all('a')]
-        assert f'../writing/{SLUG}/index.html' in hrefs, rel
+    # Flight: About's only onward link is Practice; Practice links the writing.
+    hrefs = [norm_href('/practice/', a['href']) for a in soup(DIST / 'practice/index.html').find('main').find_all('a')]
+    assert f'/writing/{SLUG}/' in hrefs
 
 
 def test_not_a_work():
     assert SLUG not in [p.stem for p in (ROOT / 'content/works').glob('*.json')]
-    assert 'ten-research-poems' not in (DIST / 'works/index.html').read_text(encoding='utf8')
+    # Flight: the shared nav links Writing on every page, so only the Works page's own <main> is checked.
+    assert 'ten-research-poems' not in str(soup(DIST / 'works/index.html').find('main'))

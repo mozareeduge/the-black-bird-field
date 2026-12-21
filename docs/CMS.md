@@ -29,3 +29,11 @@ The Asset Library can browse work subfolders and upload images. A work image rol
 Creating and deleting work entries is disabled in the browser editor because a partial new entry would make the production build fail. Use `scripts/add_work.py` and `docs/ADDING_A_WORK.md` to prepare a complete new work with its paired media before adding it to `main`. Once present, its copy is editable in the CMS.
 
 The editor commits directly to `main` after token sign-in. Save finished edits only. The local publisher rebuilds and publishes a valid change; an invalid one is reported in `publish-status.txt` and the live site keeps the last good version. The admin page is publicly reachable, while writing requires repository access. `noindex` controls search indexing, not access.
+
+## Flight copy (site.json -> `flight`)
+
+The editor's "Shared copy and pages" file has a **Flight design copy** group: the interface strings (skip link, menu, "Opens in a new tab", motion toggle, recovery messages) and one entry per screen (Home, Works, Practice, About, Contact, Missing page, Writing page, Research page). Each screen holds its search and sharing description, the share-image description, and where it applies the title lines (one or two), the small label (e.g. PRACTICE / 01), the introduction and the red link and footer links. Links are `https://` addresses or site routes such as `/works/` (a route may also be `/`). Page titles are not edited: they are built as "<Page> · The Black Bird Field" (Home: "The Black Bird Field · Mozare").
+
+Work, writing and research records may also carry a `flight` block (added by the work and reading screens); the existing fields are unchanged, and a record without a `flight` block still builds. The Ten Research Poems `text` is never edited in the editor.
+
+The editor's Preview draws pages with the markup of `public/admin/preview-render.js` and the live `site.css`. Flight pages are built by Python (`src/flight/`), so the preview shows the pre-Flight page layouts in the Flight styles until the preview renderer is rewritten; the saved copy is what the real build uses.

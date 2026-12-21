@@ -1,21 +1,22 @@
-# Technical architecture — The Black Bird Field v08.1
+# Technical architecture - The Black Bird Field (Flight)
 
 ## Runtime shape
 
 The portfolio is a generated static site. There is no application backend, database, login, analytics dependency, or client-side semantic data store.
 
 ```text
-content/site.json + content/works/*.json
-              ↓
-       src/content.py
-              ↓
-       src/renderers.py
-              ↓
-         src/build.py
-              ↓
-             dist/
-              ↓
-        GitHub Pages
+content/site.json + content/works/*.json + content/{research,writing}/*.json
+                         |
+                   src/content.py            (load + validate)
+                         |
+   src/flight/{base,art,pages,field,work,reading}.py     src/renderers.py
+   (Flight screens, header, menu, footer)               (frozen edition/study markup only)
+                         |
+                    src/build.py  <-  public/css/*.css, public/js/*.js, public/fonts/**
+                         |
+                       dist/        (TBBF_DIST overrides the folder)
+                         |
+                   GitHub Pages
 ```
 
 `dist/` is generated output, never a second semantic implementation.
@@ -25,9 +26,11 @@ content/site.json + content/works/*.json
 - Shared visitor copy, identity and site links: `content/site.json`.
 - One work = one manifest: `content/works/<slug>.json`.
 - Work schema: `content/work.schema.json`.
-- HTML structure and route derivation: `src/renderers.py` + `src/build.py`.
-- Visual system and responsive transformations: `public/site.css`.
-- Menu, Home preview selection and progressive motion: `public/site.js`.
+- Flight screen copy (UI strings, descriptions, Practice/About/Contact/404 text): `content/site.json` -> `flight`. Per-work and reading copy: the `flight` block of the work, writing or research record.
+- HTML structure and route derivation: `src/flight/*.py` + `src/build.py`. `src/renderers.py` keeps only the helpers and the frozen Ten Research Poems edition and Taroko study renderers, whose output must not change (`tests/static/fixtures/pre_flight_*.main.html`).
+- Visual system and responsive transformations: `public/css/NN-*.css`, concatenated in filename order into `dist/site.css` (see `docs/DESIGN_SYSTEM.md`).
+- Menu, field and reading behaviour: `public/js/NN-*.js` (each an IIFE), concatenated into `dist/site.js`.
+- Fonts: `public/fonts/flight/` (subset OFL WOFF2, made by `scripts/fetch_flight_fonts.py`; licences in `public/fonts/licences/`) and `public/fonts/vazirmatn/`; copied to `dist/fonts/`.
 - Still/video source media: `public/assets/<asset_slug>/`.
 - Protected inherited runtime/CV identities: `content/protected_artifacts.json`.
 
@@ -65,3 +68,13 @@ Old production is archived by exact annotated Git tag, not by keeping a duplicat
 ## Work-count scaling
 
 Work count is derived from manifests across Home, Works, project routes, sitemap, metadata/count copy, browser QA routes and motion checks. A 12-work disposable build guards against hidden five-work assumptions. Visual curation of a very long Home index remains an experience decision, not a data/build limitation.
+
+## Flight build (what `src/build.py` does)
+
+- `DIST` is the environment variable `TBBF_DIST` when set, else `dist/`. Tests and parallel agents build into their own folder.
+- Every `render_*` in `src/flight/` returns `(output_path, html)`; `build.py` writes them. Pages: Home, Works, one per work, Practice, About, Contact, `404.html`, the research and writing pages. `src/flight/base.py` owns the document shell (CSP meta, canonical, Open Graph and Twitter tags including `og:image:alt`, JSON-LD, `data-paper`), the header with the mobile menu dialog, the footer navigation, links, red marks, the display title and the generic `.screen`; `art.py` the nine decorative etchings.
+- Titles are `<Page> · The Black Bird Field`; Home is `The Black Bird Field · Mozare`. Descriptions come from the `flight` copy.
+- Redirects: `/writing/` and `/research/` are noindex refresh stubs pointing at their only title (GitHub Pages cannot send a 301); the legacy `.html` stubs stay. None is in `sitemap.xml`, which lists the 15 canonical paths.
+- `404.html` is served by GitHub Pages with status 404 for any unknown path, at any depth, so every link, stylesheet, script and font in it is root-absolute.
+- Fonts are copied unconditionally; protected artifacts (Grave-Machine runtime, CV) and the writing PDF are copied and checksum-verified as before.
+- No inline script, style or handler anywhere (CSP `script-src 'self'; style-src 'self'`); JSON-LD blocks are data. Pages are navigable with JavaScript off: the header nav stays visible until `html.js` swaps it for the Menu button.

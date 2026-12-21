@@ -39,7 +39,71 @@ def load_site() -> dict:
         for i, link in enumerate(m.get("links") or []):
             _nonempty(link.get("label"), f"site.json practice.modules[{m.get('id')}].links[{i}].label")
             _check_link_url(link.get("url", ""), f"site.json practice.modules[{m.get('id')}].links[{i}].url")
+    if "flight" in site:
+        _validate_site_flight(site["flight"])
     return site
+
+
+FLIGHT_SCREENS = ("home", "works", "practice", "about", "contact", "missing", "writing", "research")
+
+
+def _validate_site_flight(flight) -> None:
+    """Optional site.json `flight` block: Flight UI strings and the copy of the simple screens.
+
+    ui: flat {key: non-empty string}. pages.<screen>.description is required for every screen;
+    title_lines (1-2 strings), kicker (list of strings), text, link/prev/next ({label,url}) and
+    marks (list of {label,url}) are checked when present. Links are HTTPS URLs or site routes.
+    """
+    where = "site.json flight"
+    if not isinstance(flight, dict):
+        raise ValueError(f"{where}: expected an object")
+    for key, value in (flight.get("ui") or {}).items():
+        _nonempty(value, f"{where}.ui.{key}")
+    pages = flight.get("pages")
+    if not isinstance(pages, dict):
+        raise ValueError(f"{where}.pages: expected an object")
+    for screen in FLIGHT_SCREENS:
+        if screen not in pages:
+            raise ValueError(f"{where}.pages: missing screen {screen!r}")
+    for screen, page in pages.items():
+        loc = f"{where}.pages.{screen}"
+        _nonempty(page.get("description"), f"{loc}.description")
+        if "share_alt" in page:
+            _nonempty(page["share_alt"], f"{loc}.share_alt")
+        for key in ("title_lines", "kicker"):
+            if key in page:
+                lines = page[key]
+                limit = 2 if key == "title_lines" else 3
+                if not isinstance(lines, list) or not 1 <= len(lines) <= limit:
+                    raise ValueError(f"{loc}.{key}: expected a list of 1-{limit} strings")
+                for i, line in enumerate(lines):
+                    _nonempty(line, f"{loc}.{key}[{i}]")
+        if "text" in page:
+            _nonempty(page["text"], f"{loc}.text")
+        for key in ("link", "prev", "next"):
+            if key in page:
+                _nonempty(page[key].get("label"), f"{loc}.{key}.label")
+                _check_flight_url(page[key].get("url", ""), f"{loc}.{key}.url")
+        for i, mark in enumerate(page.get("marks", [])):
+            _nonempty(mark.get("label"), f"{loc}.marks[{i}].label")
+            _check_flight_url(mark.get("url", ""), f"{loc}.marks[{i}].url")
+
+
+def _check_flight_url(url, where: str) -> None:
+    """Flight links also allow the home route "/"."""
+    if url != "/":
+        _check_link_url(url, where)
+
+
+def _validate_optional_flight(data: dict, name: str) -> None:
+    """Optional `flight` block on a work, writing or research record: an object; description, if given, non-empty."""
+    flight = data.get("flight")
+    if flight is None:
+        return
+    if not isinstance(flight, dict):
+        raise ValueError(f"{name}.flight: expected an object")
+    if "description" in flight:
+        _nonempty(flight["description"], f"{name}.flight.description")
 
 
 def _nonempty(value, where: str) -> None:
@@ -122,6 +186,7 @@ def _validate_work(work: dict, path: Path) -> None:
     citation = work["citation"]
     for key in ("author", "title", "rest"):
         _nonempty(citation.get(key), f"{name}.citation.{key}")
+    _validate_optional_flight(work, name)
 
 
 def load_works() -> list[dict]:
@@ -169,6 +234,7 @@ def load_research() -> list[dict]:
         for i, row in enumerate(page.get("record", [])):
             _nonempty(row.get("term"), f"{name}.record[{i}].term")
             _nonempty(row.get("text"), f"{name}.record[{i}].text")
+        _validate_optional_flight(page, name)
         pages.append(page)
     return pages
 
@@ -205,6 +271,7 @@ def load_writing() -> list[dict]:
         for s in seqs:
             if s.get("anchor") != f"poem-{s['number']}" or not s.get("poem") or not (s.get("bibliography") or {}).get("entries"):
                 raise ValueError(f"{name}.text.sequences[{s['number']}]: anchor, poem and bibliography required")
+        _validate_optional_flight(page, name)
         pages.append(page)
     return pages
 

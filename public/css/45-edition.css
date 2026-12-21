@@ -1,0 +1,113 @@
+/* The frozen Ten Research Poems edition and the Taroko Gorge study keep their pre-Flight look.
+   Their markup (src/renderers.py render_writing / render_research) is unchanged, so every rule it needs lives here under the
+   --ed-* variable set (the pre-Flight palette), scoped to .writing-page / .research-page so nothing leaks into Flight screens.
+   Persian type: Vazirmatn (05-fonts.css). The reading lane restyles the Flight parts around it in 40-reading.css. */
+.writing-page,.research-page{
+  --ed-ground:#c7bfb2;--ed-paper:#ddd6ca;--ed-paper2:#d2cabd;--ed-ink:#0b0c0b;--ed-dark:#080908;--ed-bone:#eee8de;
+  --ed-muted:#665f56;--ed-muted-dark:#aaa094;--ed-rule:rgba(11,12,11,.46);--ed-rule-soft:rgba(11,12,11,.2);--ed-rule-dark:rgba(238,232,222,.22);
+  --ed-signal:#a86d2b;--ed-oxide:#85594f;
+  --ed-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --ed-sans:"Helvetica Neue",Arial,sans-serif;
+  --ed-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --ed-pad:clamp(20px,4.1vw,72px);--ed-max:1640px;--ed-header:64px;--ed-micro:12px;--ed-micro-tight:11px;
+  --ed-micro-muted:#514b43;--ed-micro-signal:#684216;--ed-micro-muted-dark:#b9afa2;--ed-ease:cubic-bezier(.2,.75,.25,1);
+  font-family:var(--ed-sans);color:var(--ed-ink);
+}
+.writing-page main,.research-page main{background:var(--ed-ground);color:var(--ed-ink)}
+.writing-page em,.research-page em{font-family:var(--ed-serif)}
+.writing-page a:focus-visible,.research-page a:focus-visible{outline-color:currentColor}
+/* shared pieces of the old chrome that the edition and the study markup still use */
+.writing-page .action-group,.research-page .action-group{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.writing-page .action,.research-page .action{min-height:48px;min-width:205px;display:inline-grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:13px 15px;border:1px solid currentColor;font:11px/1.1 var(--ed-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:.16s var(--ed-ease)}
+.writing-page .action:hover,.writing-page .action:focus-visible,.research-page .action:hover,.research-page .action:focus-visible{transform:translateY(-2px)}
+.writing-page .primary,.research-page .primary{background:var(--ed-ink);color:var(--ed-bone)}
+.writing-page .section-no,.research-page .section-no{font:var(--ed-micro) var(--ed-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ed-micro-signal)}
+.writing-page .meta-label,.research-page .meta-label{font-family:var(--ed-mono)}
+.page-mast{max-width:var(--ed-max);margin:auto;min-height:27svh;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-content:end;padding:54px var(--ed-pad) 48px;border-bottom:1px solid var(--ed-rule)}
+.page-mast h1{grid-column:1/6;margin:0;font:clamp(38px,4.2vw,58px)/1 var(--ed-serif)}
+.page-mast p{grid-column:7/13;max-width:45ch;margin:0;font:clamp(16px,1.35vw,20px)/1.55 var(--ed-serif)}
+.about-layout{max-width:var(--ed-max);margin:auto;padding:76px var(--ed-pad) 92px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.about-copy{grid-column:1/9;font:18px/1.75 var(--ed-serif)}
+.about-facts{grid-column:9/13}
+.fact{padding:15px 0;border-top:1px solid var(--ed-rule)}
+.fact:last-child{border-bottom:1px solid var(--ed-rule)}
+.fact dt{font:var(--ed-micro) var(--ed-mono);text-transform:uppercase;color:var(--ed-micro-muted)}
+.fact dd{margin:5px 0 0}
+.fact dd a,.about-copy p a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){.about-layout{grid-template-columns:repeat(8,1fr)}.about-copy{grid-column:1/6}.about-facts{grid-column:6/9}}
+@media(max-width:760px){.page-mast{display:block;min-height:auto;padding:34px var(--ed-pad) 38px}.page-mast p{margin-top:18px}.about-layout{display:block;padding:52px var(--ed-pad)}.about-facts{margin-top:42px}
+  .writing-page .action-group,.research-page .action-group{display:grid;grid-template-columns:1fr}.writing-page .action,.research-page .action{width:100%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.writing-page .action,.research-page .action{transition:none}}
+
+/* ---- the frozen Writing edition (Ten Research Poems), moved unchanged from the pre-Flight site.css; variables renamed --ed-* ---- */
+/* Writing edition: Ten Research Poems (ده شعر پژوهشی). Persian RTL reading edition.
+   The sheet takes the designed PDF's own ground (#f5f5dc) and red (#7a2e2a); the site field stays around it.
+   Vazirmatn v33.003 (SIL OFL 1.1, fonts/vazirmatn/OFL.txt), self-hosted. Logical properties only. */
+.writing-page{--trp-ground:#f5f5dc;--trp-red:#7a2e2a;--trp-ink:#1d1b17;--trp-soft:#5a5248;--trp-rule:rgba(122,46,42,.32);--fa:"Vazirmatn",Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif}
+.writing-page main{background:var(--ed-ground)}
+.trp{max-width:1240px;margin:0 auto;background:var(--trp-ground);color:var(--trp-ink);font-family:var(--fa);border-inline:1px solid var(--ed-rule-soft)}
+.trp em{font-family:var(--ed-serif)}
+.trp-cover{min-height:min(78svh,760px);display:grid;align-content:center;justify-items:center;text-align:center;padding:72px var(--ed-pad) 64px;border-block-end:1px solid var(--trp-rule)}
+.trp-kicker{margin:0 0 42px;font:500 14px/1.6 var(--fa);color:var(--trp-red)}
+.trp-title{margin:0;font:800 clamp(46px,8.4vw,112px)/1.15 var(--fa);letter-spacing:0;color:var(--trp-ink)}
+.trp-author{margin:22px 0 0;font:400 clamp(20px,2.2vw,28px)/1.5 var(--fa)}
+.trp-mark{margin:26px 0 0;font:400 28px/1 var(--fa);color:var(--trp-red)}
+.trp-cover-meta{margin-top:48px;display:grid;justify-items:center;gap:6px}
+.trp-en-line{margin:0;max-width:52ch;font:15px/1.6 var(--ed-serif);color:var(--trp-soft)}
+.trp-en-line a,.trp-seq-foot a,.trp-toc-more a,.trp-note-links a,.trp-colophon dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.trp-actions{justify-content:center}.trp-actions .action{font-family:var(--fa);letter-spacing:0;text-transform:none;font-size:15px}
+.trp-actions .action.primary{background:var(--trp-red);border-color:var(--trp-red);color:var(--trp-ground)}
+.trp-body{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:64px clamp(20px,5vw,72px) 96px}
+.trp-toc{align-self:start;position:sticky;top:calc(var(--ed-header) + 24px);font-size:15px}
+.trp-toc-head{margin:0 0 10px;font:700 14px/1 var(--fa);color:var(--trp-red)}
+.trp-toc ol{list-style:none;margin:0;padding:0;border-block-start:1px solid var(--trp-rule)}
+.trp-toc li a{display:grid;grid-template-columns:2.2em 1fr;gap:4px;padding:8px 0;border-block-end:1px solid var(--trp-rule);line-height:1.5}
+.trp-toc li a:hover,.trp-toc li a:focus-visible{color:var(--trp-red)}
+.trp-toc-no{color:var(--trp-red);font-weight:600}
+.trp-toc-more{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:14px}
+.trp-text{max-width:40rem;font-size:clamp(17px,1.25vw,19px);line-height:2.05}
+.trp-text p{margin:0 0 1em}
+.trp-text h2{margin:0 0 30px;font:700 clamp(25px,2.3vw,32px)/1.5 var(--fa);color:var(--trp-red)}
+.trp-num{display:inline-block;min-width:1.6em;font-weight:800}
+.trp-intro{padding-block-end:56px;margin-block-end:72px;border-block-end:1px solid var(--trp-rule)}
+.trp-intro p{text-align:justify;text-justify:inter-word}
+.trp-seq{padding-block:16px 88px}
+.trp-seq+.trp-seq{padding-block-start:72px;border-block-start:1px solid var(--trp-rule)}
+.trp-source{font-size:.94em;line-height:2.05;color:var(--trp-ink);text-align:justify}
+.trp-label{margin:28px 0 6px;font:700 1em/1.6 var(--fa);color:var(--trp-red)}
+.trp-source>.trp-label:first-child{margin-block-start:0}
+.trp-sep{margin:clamp(48px,7vw,84px) 0 30px;font:400 24px/1 var(--fa);letter-spacing:0;color:var(--trp-red);text-align:start}
+.trp-poem{font-size:1.12em;line-height:1.75}
+.trp-line{display:block;white-space:pre-wrap;padding-inline-start:1.4em;text-indent:-1.4em;margin-block-end:.5em}
+.trp-gap{display:block;height:1.2em}
+.trp-poem-label{display:block;margin-block-end:1.1em;font-weight:700;color:var(--trp-red)}
+.trp-xref{display:block;font-size:.8em;color:var(--trp-soft)}
+.trp-seq-foot{margin:44px 0 0;font-size:14px;color:var(--trp-soft)}
+.trp-bib{padding-block-start:72px;border-block-start:2px solid var(--trp-red)}
+.trp-bib-group{padding-block:18px 10px;border-block-end:1px solid var(--trp-rule)}
+.trp-bib-group h3{margin:0 0 10px;font:700 17px/1.6 var(--fa);color:var(--trp-red)}
+.trp-bib-group ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.85}
+.trp-bib-group li{margin:0 0 10px;overflow-wrap:anywhere}
+.trp-bib-group li[dir=ltr]{font:15px/1.7 var(--ed-serif);text-align:left;padding-left:1.6em;text-indent:-1.6em}
+.trp-colophon{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);padding:72px clamp(20px,5vw,72px);background:var(--ed-paper);border-inline:1px solid var(--ed-rule-soft);border-block-start:1px solid var(--ed-rule)}
+.trp-colophon h2{margin:0 0 22px;font:clamp(26px,2.4vw,34px)/1.3 var(--ed-serif)}
+.trp-col-fa{font-family:var(--fa)}.trp-col-fa h2{font-family:var(--fa);font-weight:700}
+.trp-col-fa .fact dt{font:600 13px/1.6 var(--fa);letter-spacing:0;text-transform:none}
+.trp-colophon dd{line-height:1.75;overflow-wrap:anywhere}
+.trp-col-en dd{font:16px/1.65 var(--ed-serif)}
+.trp-sha-label{font:var(--ed-micro) var(--ed-mono);letter-spacing:.08em;color:var(--ed-micro-muted)}
+.trp-sha{display:inline-block;font:12px/1.5 var(--ed-mono);word-break:break-all;unicode-bidi:isolate}
+.trp-url{unicode-bidi:isolate;overflow-wrap:anywhere}
+.trp-note [lang=fa],.trp-colophon [lang=fa]{font-family:var(--fa);font-style:normal;unicode-bidi:isolate}
+.trp-note{background:var(--ed-ground);padding:88px var(--ed-pad)}
+.trp-note-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.trp-note .section-no{grid-column:1/4}
+.trp-note h2{grid-column:4/11;margin:0;font:clamp(36px,3.8vw,56px)/1 var(--ed-serif)}
+.trp-note-deck{grid-column:4/11;margin:0 0 12px;font:italic 18px/1.5 var(--ed-serif);color:var(--ed-muted)}
+.trp-note-prose{grid-column:4/11;font:clamp(17px,1.3vw,20px)/1.72 var(--ed-serif)}
+.trp-note-prose p{margin:0 0 1.2em;max-width:62ch}
+.trp-note-titles{margin:0 0 1.4em;padding-left:1.6em;columns:2;column-gap:40px}
+.trp-note-titles li{break-inside:avoid;margin-bottom:4px}
+.trp-note-links{font:var(--ed-micro)/1.6 var(--ed-mono);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:1100px){.trp-body{grid-template-columns:minmax(0,1fr);gap:40px}.trp-toc{position:static}.trp-toc ol{columns:2;column-gap:28px}.trp-toc li{break-inside:avoid}.trp-text{margin-inline:auto}.trp-note-inner{display:block}.trp-note h2{margin:20px 0 14px}}
+@media(max-width:760px){.trp{border-inline:0}.trp-cover{min-height:auto;padding:56px var(--ed-pad) 48px}.trp-kicker{margin-bottom:28px}.trp-cover-meta{margin-top:34px}.trp-actions{width:100%}.trp-body{padding:40px var(--ed-pad) 64px}.trp-toc ol{columns:1}.trp-text{font-size:17px;line-height:2}.trp-intro p,.trp-source{text-align:start}.trp-seq{padding-block-end:64px}.trp-seq+.trp-seq{padding-block-start:56px}.trp-sep{margin:44px 0 24px}.trp-colophon{grid-template-columns:minmax(0,1fr);padding:52px var(--ed-pad)}.trp-note{padding:56px var(--ed-pad)}.trp-note-titles{columns:1}}

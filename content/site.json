@@ -144,5 +144,93 @@
       "path": "documents/Mohammad_Zare_AcademicCV.pdf",
       "label": "Download CV"
     }
+  },
+  "flight": {
+    "ui": {
+      "skip": "Skip to content",
+      "menu_open": "Menu",
+      "menu_close": "Close",
+      "menu_back": "Field",
+      "new_tab": "Opens in a new tab",
+      "browse_by_title": "Browse works by title",
+      "pause_birds": "Pause birds",
+      "resume_birds": "Resume birds",
+      "work_loading": "Opening the work…",
+      "work_unavailable": "The work didn’t open. Try the direct link or return to Works.",
+      "citation_error": "The source couldn’t load. Read the paper directly or return to the poem.",
+      "email_fallback": "If your mail app didn’t open, copy mozare1997@gmail.com.",
+      "clipboard_ok": "Email address copied.",
+      "clipboard_fail": "Select the address to copy it."
+    },
+    "pages": {
+      "home": {
+        "description": "Explore writing, digital artworks and research by Mohammad Zare, who writes as Mozare.",
+        "share_alt": "A flock of black birds drifting across the field beside the title The Black Bird Field.",
+        "title_lines": ["The Black", "Bird Field"],
+        "lede": "Writing, digital artworks, and research by Mozare.",
+        "select_hint": "Select a red mark",
+        "all_works": "All works",
+        "marks": [
+          { "label": "The Black Bird", "url": "/works/the-black-bird/" },
+          { "label": "Power Outage", "url": "/works/power-outage/" },
+          { "label": "Ten Research Poems", "url": "/writing/ten-research-poems/" },
+          { "label": "Taroko Gorge Ecosystem", "url": "/research/taroko-gorge-ecosystem/" }
+        ]
+      },
+      "works": {
+        "description": "Choose a work by Mozare, from a handwritten poem that draws itself to a grave search in Tehran.",
+        "share_alt": "A flock of black birds above the list of eight works.",
+        "title_lines": ["Works"],
+        "prev": { "label": "Field", "url": "/" },
+        "next": { "label": "Practice", "url": "/practice/" }
+      },
+      "practice": {
+        "description": "How a source becomes part of a poem in Ten Research Poems and The Black Bird.",
+        "share_alt": "Thin red lines radiating from a centre beside the title Research can return.",
+        "kicker": ["PRACTICE", "01"],
+        "title_lines": ["Research", "can return"],
+        "text": "A source grows too charged for a footnote. In Ten Research Poems it sits beside a poem, separated by a red line. In The Black Bird, the reader can follow it out of the scene and back again.",
+        "link": { "label": "Ten Research Poems", "url": "/writing/ten-research-poems/" },
+        "prev": { "label": "Field", "url": "/" },
+        "next": { "label": "The Black Bird", "url": "/works/the-black-bird/" },
+        "record_title": "The practice in full"
+      },
+      "about": {
+        "description": "Meet Mohammad Zare, the Iranian poet and researcher who writes as Mozare.",
+        "share_alt": "A thin red etching of a leaf-shaped form beside the name Mohammad Zare.",
+        "kicker": ["ABOUT", "MOZARE"],
+        "title_lines": ["Mohammad", "Zare"],
+        "text": "Mohammad Zare is an Iranian poet and researcher. He writes as Mozare. His work brings dramatic literature into the browser, where a reader’s actions can change the course of a poem.",
+        "link": { "label": "Practice", "url": "/practice/" },
+        "prev": { "label": "Field", "url": "/" },
+        "next": { "label": "Contact", "url": "/contact/" },
+        "record_title": "Biography and records"
+      },
+      "contact": {
+        "description": "Contact Mozare about readings, exhibitions, publications, collaborations or research.",
+        "share_alt": "A ring of thin red rectangles beside the title Write to Mozare.",
+        "kicker": ["CONTACT"],
+        "title_lines": ["Write to", "Mozare"],
+        "text": "For a reading, exhibition or publication, please include the title of the work, the venue and any dates you have in mind. Questions about the research are welcome.",
+        "prev": { "label": "Field", "url": "/" },
+        "next": { "label": "Works", "url": "/works/" }
+      },
+      "missing": {
+        "description": "This address may have changed. Look for the title in Works or return to the field.",
+        "kicker": ["404", "THE BLACK BIRD FIELD"],
+        "title_lines": ["The page", "is missing."],
+        "text": "This address may have changed. Look for the title in Works or return to the field.",
+        "prev": { "label": "Field", "url": "/" },
+        "next": { "label": "All works", "url": "/works/" }
+      },
+      "writing": {
+        "description": "Read ten research poems by Mohammad Zare in Persian, with sources and an introductory note in English.",
+        "share_alt": "A red drawing of a glass frog beside the title of the poem."
+      },
+      "research": {
+        "description": "How writers remade Nick Montfort’s Taroko Gorge, and what the surviving archive can tell us about their choices.",
+        "share_alt": "A lattice of thin red lines beside the title Taroko Gorge Ecosystem."
+      }
+    }
   }
 }

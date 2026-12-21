@@ -317,6 +317,629 @@
               ]
             },
             {
+              "name": "flight",
+              "label": "Flight design copy (screens, interface strings)",
+              "required": false,
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "ui",
+                  "label": "Interface strings",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "skip",
+                      "label": "Skip link",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "menu_open",
+                      "label": "Menu button",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "menu_close",
+                      "label": "Close button",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "menu_back",
+                      "label": "Menu: back to the field",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "new_tab",
+                      "label": "External link announcement",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "browse_by_title",
+                      "label": "Static index heading",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "pause_birds",
+                      "label": "Pause birds",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "resume_birds",
+                      "label": "Resume birds",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "work_loading",
+                      "label": "Work loading",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "work_unavailable",
+                      "label": "Work unavailable",
+                      "widget": "text"
+                    },
+                    {
+                      "name": "citation_error",
+                      "label": "Citation loading error",
+                      "widget": "text"
+                    },
+                    {
+                      "name": "email_fallback",
+                      "label": "Email fallback",
+                      "widget": "text"
+                    },
+                    {
+                      "name": "clipboard_ok",
+                      "label": "Clipboard confirmation",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "clipboard_fail",
+                      "label": "Clipboard failure",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "pages",
+                  "label": "Screens",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "home",
+                      "label": "Home (the field)",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "title_lines",
+                          "label": "Title (two lines)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 2,
+                          "field": {
+                            "name": "value",
+                            "label": "Line",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "lede",
+                          "label": "Line under the title",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "select_hint",
+                          "label": "Hint beside the footer",
+                          "widget": "string"
+                        },
+                        {
+                          "name": "all_works",
+                          "label": "Footer link",
+                          "widget": "string"
+                        },
+                        {
+                          "name": "marks",
+                          "label": "Red marks (the four titles)",
+                          "widget": "list",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (site route)",
+                              "widget": "string"
+                            }
+                          ],
+                          "summary": "{{label}}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "works",
+                      "label": "Works",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "title_lines",
+                          "label": "Title (one line)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 2,
+                          "field": {
+                            "name": "value",
+                            "label": "Line",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "prev",
+                          "label": "Footer, left",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "next",
+                          "label": "Footer, right",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "practice",
+                      "label": "Practice",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "kicker",
+                          "label": "Small label (parts are joined with a slash, e.g. PRACTICE / 01)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 3,
+                          "field": {
+                            "name": "value",
+                            "label": "Part",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "title_lines",
+                          "label": "Title (two lines)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 2,
+                          "field": {
+                            "name": "value",
+                            "label": "Line",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "text",
+                          "label": "Introduction",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "link",
+                          "label": "Red link",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "prev",
+                          "label": "Footer, left",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "next",
+                          "label": "Footer, right",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "record_title",
+                          "label": "Heading of the longer section below",
+                          "widget": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "about",
+                      "label": "About",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "kicker",
+                          "label": "Small label (parts are joined with a slash, e.g. PRACTICE / 01)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 3,
+                          "field": {
+                            "name": "value",
+                            "label": "Part",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "title_lines",
+                          "label": "Title (two lines)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 2,
+                          "field": {
+                            "name": "value",
+                            "label": "Line",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "text",
+                          "label": "Introduction",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "link",
+                          "label": "Red link",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "prev",
+                          "label": "Footer, left",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "next",
+                          "label": "Footer, right",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "record_title",
+                          "label": "Heading of the longer section below",
+                          "widget": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "contact",
+                      "label": "Contact",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "kicker",
+                          "label": "Small label (parts are joined with a slash, e.g. PRACTICE / 01)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 3,
+                          "field": {
+                            "name": "value",
+                            "label": "Part",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "title_lines",
+                          "label": "Title (two lines)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 2,
+                          "field": {
+                            "name": "value",
+                            "label": "Line",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "text",
+                          "label": "Message",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "prev",
+                          "label": "Footer, left",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "next",
+                          "label": "Footer, right",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "missing",
+                      "label": "Missing page (404)",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "kicker",
+                          "label": "Small label (parts are joined with a slash, e.g. PRACTICE / 01)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 3,
+                          "field": {
+                            "name": "value",
+                            "label": "Part",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "title_lines",
+                          "label": "Title (two lines)",
+                          "widget": "list",
+                          "min": 1,
+                          "max": 2,
+                          "field": {
+                            "name": "value",
+                            "label": "Line",
+                            "widget": "string"
+                          }
+                        },
+                        {
+                          "name": "text",
+                          "label": "Message",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "prev",
+                          "label": "Footer, left",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "next",
+                          "label": "Footer, right",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Label",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "url",
+                              "label": "URL (https address or site route like /works/)",
+                              "widget": "string"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "writing",
+                      "label": "Writing page",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        }
+                      ]
+                    },
+                    {
+                      "name": "research",
+                      "label": "Research page",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "description",
+                          "label": "Search and sharing description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "share_alt",
+                          "label": "Share image description",
+                          "widget": "text",
+                          "required": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "documents",
               "label": "Documents",
               "widget": "object",

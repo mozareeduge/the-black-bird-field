@@ -1,8 +1,7 @@
 """CMS field coverage protects JSON content from silent loss on editor saves."""
 import json
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
+from support import DIST, ROOT
 CONFIG = json.loads((ROOT / 'public/admin/config.json').read_text(encoding='utf-8'))
 
 
@@ -43,5 +42,5 @@ def test_admin_uses_token_auth_and_existing_asset_folder():
     assert (ROOT / 'public/admin/login/index.html').is_file()
     assert CONFIG['media_folder'] == '/public/assets'
     assert CONFIG['public_folder'] == '/assets'
-    assert (ROOT / 'dist/admin/index.html').is_file()
-    assert (ROOT / 'dist/admin/config.json').read_bytes() == (ROOT / 'public/admin/config.json').read_bytes()
+    assert (DIST / 'admin/index.html').is_file()
+    assert (DIST / 'admin/config.json').read_bytes() == (ROOT / 'public/admin/config.json').read_bytes()

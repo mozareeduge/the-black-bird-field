@@ -1,0 +1,9 @@
+/* Field (Home) and Works index. STUB from the foundation lane: the field lane replaces this file.
+   Keeps the placeholder lists readable until the flock and red marks land. */
+.screen-home,.screen-works{min-height:0}
+.mark-list{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);padding:0 var(--margin) var(--sp-4)}
+.title-index{padding:0 var(--margin) var(--sp-4)}
+.title-index .label{margin:0 0 var(--sp-1);font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--red)}
+.title-index li{display:flex;align-items:baseline;gap:var(--sp-2);min-height:var(--touch)}
+.title-index a{font:500 var(--t-lede)/1.2 var(--f-serif)}
+.title-index .no,.title-index .form{font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--soft)}

@@ -1,0 +1,47 @@
+/* Practice, About, Contact and the Missing page. The Flight screen itself is the generic .screen in 10-base.css;
+   this file adds Contact's link rows and the quieter "record" section under Practice and About
+   (the pre-Flight page content: practice modules; about paragraphs, facts and CV download). */
+
+/* ---- Contact: email first, then GitHub and LinkedIn on one line ------------------------------------------- */
+.screen-contact>.actions{display:grid;gap:var(--sp-2)}
+.screen-contact .email{overflow-wrap:anywhere;user-select:text}
+.profiles{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(48px,7vw,100px)}
+.profiles .red-link{margin-top:var(--sp-1)}
+
+/* ---- Missing page ------------------------------------------------------------------------------------------ */
+.screen-missing>.lede{max-width:min(100%,19em)}
+
+/* ---- the record section ------------------------------------------------------------------------------------ */
+.record{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4) var(--gap);
+  margin:0;padding:var(--sp-6) var(--margin);border-top:1px solid var(--rule);
+}
+.record-title{margin:0;font:400 var(--t-kicker)/1.4 var(--f-mono);letter-spacing:.02em;color:var(--red)}
+.record-lede{max-width:34em;font:500 clamp(19px,1.5vw,22px)/1.55 var(--f-serif)}
+.record-lede p{margin:0 0 1em}
+.record-links{margin:var(--sp-2) 0 0}
+.record a:not(.red-link){text-decoration:underline}
+
+.module{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2) var(--gap);padding-top:var(--sp-4);border-top:1px solid var(--rule)}
+.module header{display:flex;align-items:baseline;gap:var(--sp-2)}
+.module-no{font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--red)}
+.module h3{margin:0;font:400 clamp(26px,2.4vw,36px)/1.1 var(--f-display)}
+.module-text p{margin:0;font:500 clamp(18px,1.4vw,20px)/1.6 var(--f-serif)}
+.module figure{margin:0}
+.module img{width:100%;background:#000}
+.module figcaption{margin-top:var(--sp-1);font:400 13px/1.5 var(--f-mono);color:var(--soft)}
+
+.facts{margin:0;display:grid;align-content:start}
+.fact{padding:14px 0;border-top:1px solid var(--rule)}
+.fact:last-child{border-bottom:1px solid var(--rule)}
+.fact dt{font:400 12px/1.4 var(--f-mono);letter-spacing:.02em;color:var(--soft)}
+.fact dd{margin:4px 0 0;overflow-wrap:anywhere}
+
+@media (min-width:861px){
+  .record{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .record-title{grid-column:1/-1}
+  .module{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  .module header{grid-column:1;align-self:start}
+  .module-text{grid-column:2}
+  .module figure{grid-column:2}
+}

@@ -1,140 +1,73 @@
-# The Black Bird Field — enduring design system
+# The Black Bird Field: design system (Flight)
 
-**Revision:** v8.1 · 2026-08-15
+**Revision:** Flight · December 2026. Replaces v8.1 (kept in git history: tag `pre-flight-main`). The decision record is `docs/FLIGHT_REDESIGN.md`; the owner's copy and screen plan is `Website-plan-and-copy.md`; the designs are the Figma file `j6VYtsPmCLp640laZtPtO9` ("Flight · Desktop", "Flight · Mobile").
 
-The system is a curatorial grammar, not a component library pasted over the works. Its job is to hold different works in one field while keeping their visual, temporal and procedural differences active.
+Flight is a quiet field of paper, one ink, one red and four typefaces. Each screen is a short composition: a small mono label, one large two-line title, a few lines of text, a red link, and at the foot "← previous" and "next →".
 
-## 1. Ontology of surfaces
+## 1. Where the code lives
 
-### FIELD — warm ground
+| What | File |
+|---|---|
+| Tokens: colour, papers, type scale, spacing | `public/css/00-tokens.css` |
+| Fonts (`@font-face`, fallbacks named in the tokens) | `public/css/05-fonts.css`, files in `public/fonts/flight/` (WOFF2 only), licences in `public/fonts/licences/`, and `public/fonts/vazirmatn/` |
+| Reset, header, nav, mobile menu, footer navigation, kicker, display title, red link, red mark, etchings, the generic `.screen` | `public/css/10-base.css` |
+| Home / Works, work pages, reading screens | `20-field.css`, `30-work.css`, `40-reading.css` |
+| The frozen Ten Research Poems edition and Taroko study (their pre-Flight look, `--ed-*` variables) | `45-edition.css` |
+| Practice, About, Contact, 404, the quieter "record" section | `50-pages.css` |
+| Menu behaviour | `public/js/10-menu.js` (field and reading scripts: `20-field.js`, `40-reading.js`) |
 
-The site-wide ground (`#c7bfb2`) behaves as an archival/exhibition field: quiet, dry, non-luxury, neither white gallery neutrality nor dark-artwork imitation.
+`src/build.py` concatenates `public/css/*.css` into `dist/site.css` and `public/js/*.js` into `dist/site.js` in filename order. Each JS file is an IIFE.
 
-### PAPER — reading/document surface
+## 2. Colour
 
-`#ddd6ca` and `#d2cabd` support documentary/contextual reading, metadata and footer material. Paper surfaces belong to the portfolio apparatus.
+| Token | Value | Use |
+|---|---|---|
+| `--paper` | `#F3F0E7` | page ground |
+| `--ink` | `#1B1C17` | text |
+| `--red` | `#A63320` | labels, links, marks, etchings, "next →" |
+| `--focus` | `#ef6435` | focus ring (2px, offset 3px), never removed |
 
-### THRESHOLD — dark work-facing surface
+A page picks its paper with `document(paper=...)`, which sets `<body data-paper="...">`; `00-tokens.css` maps it to the three variables:
 
-`#080908` introduces work encounters, feature sequences and project heroes. Dark is not a generic "dark mode"; it marks proximity to the autonomous works.
+- light screens: `cream` (default), `practice #F2EADC`, `about #F3F0E7`, `contact #F8EBD6`, `research #E3E9DF`, `reading #F7F1D9`
+- work pages `w1`…`w8` (work order): `#11110F #14191C #F0DFCF #201F24 #EFF1D5 #E5DCC9 #1F2024 #E4E8E8`. Works 1, 2, 4 and 7 are dark: ink becomes `#F6F2E7`, red becomes `#FF9175`, `color-scheme: dark`. A ninth and later work cycle through the eight.
 
-### SIGNAL — relational notation
+Nothing else hard-codes a colour. Hairlines are `--rule`, secondary text `--soft`.
 
-Warm brown/orange marks numbering, section addresses and procedural notation. In v08.1 small light-field notation uses the darker optical variant `--micro-signal` so it remains readable without becoming loud.
+## 3. Type
 
-## 2. Typography as roles
+| Role | Family | Used for |
+|---|---|---|
+| Display | Bodoni Moda 400, roman and italic (optical size pinned at 96) | the title: line 1 roman, line 2 italic, one `<h1>`; menu links alternate |
+| Body serif | Cormorant Garamond 500 | introductions and ledes |
+| UI | DM Sans 400 / 600 | wordmark, nav, links, footer |
+| Mono | IBM Plex Mono 400 | kickers (`PRACTICE / 01`), red-mark labels |
+| Persian | Vazirmatn (full variable file) | everything with `lang="fa"` |
 
-### Serif — reading / identity / display
+Fallbacks: Didot / "Bodoni 72" / Georgia; Garamond / Georgia; system sans; `ui-monospace`. All Flight fonts are self-hosted WOFF2 with `font-display: swap`, subset to Basic Latin, Latin-1, general punctuation, typographic quotes and the arrows `← ↑ → ↓ ↗ ↖ ↘ ↙` (`scripts/fetch_flight_fonts.py` fetches, pins and subsets them from the OFL sources and keeps each licence in `public/fonts/licences/`). Titles stay readable with web fonts blocked.
 
-System stack: `Iowan Old Style → Palatino Linotype → Book Antiqua → Palatino → Georgia → serif`.
+Scale (desktop value → narrow value, both `clamp()` so they glide): display 115px → 57px at 390; ledes 29px → 22px; links 21px → 17px; kicker 14px → 12px; wordmark 19px → 15px. Display titles tighten the capital W that Bodoni leaves open (`<span class="kw">`, letter-spacing −0.16em, as in the design files).
 
-It carries work titles, major statements, contextual prose and contact values. Display size indicates curatorial hierarchy, never apparatus.
+## 4. Layout rules
 
-### Sans — direct explanatory voice
+- Side margin 58px (desktop), 22px (≤860px). One breakpoint: 860px.
+- Narrow screens are one column. Etchings sit beside or below the title, small and right-aligned; they never cross it.
+- No fixed heights around text. Screens use `min-height` only, so large text sizes and 200% zoom (which becomes the narrow layout) let the page grow. Labels move into document flow before they could collide. Works from 320px.
+- Touch targets are at least 44px. The header nav, footer links, red links and red marks all reserve that.
+- Header: wordmark "The Black Bird Field" (links to Home, on every page, Home included) left; nav Works · Writing · Research · Practice · About · Contact right. The current section is red with `aria-current="page"` (works pages mark Works; the writing page Writing; the research page Research; Home and 404 mark nothing).
+- Narrow: with JS on, `html.js` hides the nav and shows "Menu +", which opens a full-screen `<dialog id="site-menu">` ("Close ×", the six links, "← Field"). With JS off the nav stays visible, wrapped under the wordmark.
+- Footer navigation: hairline rule, "← previous" in ink on the left, "next →" in red on the right.
 
-Helvetica Neue / Arial system stack. It carries body explanation and operational language where the portfolio should sound neutral rather than literary.
+## 5. Parts (`src/flight/base.py`)
 
-### Mono — apparatus / address / evidence
+`display_title(line1, line2)`; `kicker('PRACTICE', '01')`; `link(url, label)` (internal arrow `→`; external `↗`, opens in a new tab, `rel="noopener noreferrer"`, with a visually hidden "(Opens in a new tab)"); `red_mark(label, url)` (a ringed square plus mono label, class `mark`); `footer_nav(prefix, prev, next)`; `screen(...)` (the generic composition); `etch_svg(j)` in `art.py` (nine thin red etchings, decorative, `aria-hidden`).
 
-System mono stack. It carries things that locate, qualify or index rather than narrate: work numbers, section numbers, versions, captions, states, keys, navigation apparatus.
+## 6. Accessibility and motion
 
-v08.1 has exactly two small optical tiers:
+- Skip link "Skip to content" is the first focusable element; `<main id="main">`.
+- Decorative SVG (flock, etchings, marks) is `aria-hidden="true"`. Persian passages carry `lang="fa"` and `dir="rtl"`; citations and English labels stay left to right (on the Persian writing page the header, menu and footer keep `lang="en" dir="ltr"`).
+- Motion is added only after reading and navigation work: reduced motion respected from first paint, nothing animates in a hidden tab, the field has a "Pause birds / Resume birds" control. The menu needs no animation.
 
-- `micro = 12px`: semantically consequential apparatus;
-- `micro-tight = 11px`: peripheral captions/subline where space is genuinely constrained.
+## 7. What Flight does not carry over
 
-Do not introduce a third smaller tier. Do not solve density by shrinking apparatus below 11px.
-
-Tracking remains approximately `.1em` and uppercase where already authored. This spacing is part of the archival/indexical voice; it is also why the optical floor must be higher than v07's 8–9px values.
-
-## 3. Hierarchy rule
-
-Every major surface distinguishes:
-
-1. **dominant encounter/content** — work image/video, title or primary reading;
-2. **supporting statement** — explanatory prose;
-3. **apparatus** — number, form, version, caption, state;
-4. **action** — bounded, explicit, not mistaken for prose.
-
-Apparatus may be small; it must not become incidental. Actions may be visually restrained; their target area must remain generous.
-
-## 4. Grid and spacing
-
-Wide surfaces use a 12-column grid inside `max-width:1640px` with responsive side padding. Columns define relations rather than equal card slots. Empty columns are legitimate when they produce measure or separation; accidental holes left by removed content are not.
-
-Major vertical intervals typically use 52–96px depending on whether a section is a threshold, reading block, or terminal strip. Rules articulate boundaries; they should never double merely because adjacent components both drew their own beginning/end.
-
-### Terminal About strip
-
-`03 / ABOUT` → existing identity statement → action. No redundant display heading.
-
-### Contact rows
-
-Key (apparatus) → value (serif) → directional mark, followed by flexible remainder. The action mark belongs optically to the value, not to the far edge of the page.
-
-## 5. Lines
-
-Rules are structural evidence: page boundary, row boundary, selected-view plate, metadata cell. A line is not decoration. If an adjacent component already states the boundary, do not duplicate it.
-
-This is why `/works/` no longer adds a first-row top rule below the page-mast rule.
-
-## 6. Motion
-
-Motion is evidence that a work is temporal, not ambient portfolio decoration.
-
-Authorized moving surfaces:
-
-- Home active work preview;
-- project hero.
-
-Still surfaces:
-
-- Home feature sequence;
-- Works index thumbnails;
-- selected views;
-- Practice figures.
-
-Each loop is made from authentic captured states, with minute optical drift/cross-dissolve only. It returns to its first state so the loop seam does not become the event. Reduced Motion, Save Data, no-JS and unavailable media preserve the authored still fallback.
-
-Current fallback authority:
-
-- The Black Bird — `view-midpoint`;
-- Winter Road — `view-midpoint`;
-- UNHAPPY Scenario — `view-reconnecting`;
-- Grave-Machine — `view-midpoint`;
-- TAROKO REMIXER — `view-midpoint`.
-
-## 7. Responsive transformation
-
-Desktop preserves the 12-column field. Tablet/compact modes reduce simultaneous lateral relationships but do not remove product-defining content. Mobile becomes a vertical sequence.
-
-At ≤760px:
-
-- Home/feature/project media use mobile proportions;
-- work index and project contexts stack;
-- Contact key occupies a full first line, while value + arrow remain adjacent;
-- Home About stacks label → statement → full-width action;
-- no capability is removed solely to make the layout fit.
-
-At 320px all non-exempt content must remain within one-dimensional reading flow without document-level horizontal scrolling.
-
-## 8. Accessibility / interaction invariants
-
-- One H1 per canonical page.
-- Visible `:focus-visible` outline.
-- Mobile menu: focus enters Close, Escape closes, focus returns to Menu.
-- Whole Contact row is the link target.
-- Action components retain 48px minimum height.
-- Reduced Motion removes temporal enhancement, not information.
-- Small light-field apparatus uses dedicated higher-contrast tonal variants rather than depending on size alone.
-
-## 9. Adding future works
-
-A future work inherits the vitrine grammar, not the visual identity of another work. It receives:
-
-- one manifest;
-- authentic responsive stills;
-- optional motion capability if temporality is materially lost in a still;
-- generated Home/Works/project/sitemap/count integration.
-
-Do not shrink typography, add another microtier, duplicate shared geometry, or redesign existing works to accommodate a new record.
+The v8.1 grammar (field/paper/threshold surfaces, signal brown, helvetica/iowan stacks, carousel Home, long-form work pages) is gone from the styles. The frozen edition and study keep their own palette in `45-edition.css` because their markup is byte-frozen.

@@ -1,0 +1,85 @@
+/* Flight design tokens. Every later file reads these; nothing else hard-codes a colour, size or font.
+   Papers: <body data-paper="..."> (set by flight.base.document(paper=...)) swaps --paper/--ink/--red.
+   Sizes: desktop values use clamp() so the screen scales from 861px to 1440px+; the narrow block (<=860px)
+   replaces them with the mobile scale. Text sizes never have fixed heights around them (use min-height only). */
+:root{
+  /* colour */
+  --paper:#F3F0E7;
+  --ink:#1B1C17;
+  --red:#A63320;
+  --focus:#ef6435;
+  --rule:rgba(27,28,23,.27);
+  --soft:rgba(27,28,23,.68);
+  color-scheme:light;
+
+  /* type families (web fonts are self-hosted, see 05-fonts.css; the fallbacks are metric-reasonable system faces) */
+  --f-display:"Bodoni Moda","Bodoni 72",Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --f-serif:"Cormorant Garamond",Garamond,"EB Garamond","Iowan Old Style",Georgia,serif;
+  --f-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --f-fa:"Vazirmatn",Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif;
+
+  /* type scale, desktop */
+  --t-display:clamp(56px,7.95vw,115px);
+  --t-display-lh:1.03;
+  --t-lede:clamp(21px,1.95vw,29px);
+  --t-lede-lh:1.3;
+  --t-body:clamp(16px,1.15vw,18px);
+  --t-link:clamp(17px,1.46vw,21px);
+  --t-nav:clamp(16px,1.18vw,17px);
+  --t-wordmark:19px;
+  --t-foot:clamp(16px,1.25vw,18px);
+  --t-kicker:clamp(12px,.97vw,14px);
+
+  /* space and grid */
+  --margin:58px;
+  --header-h:90px;
+  --foot-h:80px;
+  --gap:40px;
+  --sp-1:8px;
+  --sp-2:16px;
+  --sp-3:24px;
+  --sp-4:40px;
+  --sp-5:64px;
+  --sp-6:96px;
+  --touch:44px;
+  --measure:21em;
+  --focus-ring:2px solid var(--focus);
+}
+
+@media (max-width:860px){
+  :root{
+    --margin:22px;
+    --header-h:70px;
+    --foot-h:72px;
+    --gap:24px;
+    --t-display:clamp(44px,14.6vw,72px);
+    --t-lede:clamp(20px,5.7vw,26px);
+    --t-lede-lh:1.22;
+    --t-body:16px;
+    --t-link:clamp(17px,4.6vw,20px);
+    --t-nav:16px;
+    --t-wordmark:15px;
+    --t-foot:15px;
+    --t-kicker:12px;
+    --sp-5:48px;
+    --sp-6:64px;
+  }
+}
+
+/* paper themes (ink and red flip on the dark ones) */
+[data-paper="practice"]{--paper:#F2EADC}
+[data-paper="about"]{--paper:#F3F0E7}
+[data-paper="contact"]{--paper:#F8EBD6}
+[data-paper="research"]{--paper:#E3E9DF}
+[data-paper="reading"]{--paper:#F7F1D9}
+[data-paper="w1"],[data-paper="w2"],[data-paper="w4"],[data-paper="w7"]{
+  --ink:#F6F2E7;--red:#FF9175;--rule:rgba(246,242,231,.27);--soft:rgba(246,242,231,.7);color-scheme:dark}
+[data-paper="w1"]{--paper:#11110F}
+[data-paper="w2"]{--paper:#14191C}
+[data-paper="w3"]{--paper:#F0DFCF}
+[data-paper="w4"]{--paper:#201F24}
+[data-paper="w5"]{--paper:#EFF1D5}
+[data-paper="w6"]{--paper:#E5DCC9}
+[data-paper="w7"]{--paper:#1F2024}
+[data-paper="w8"]{--paper:#E4E8E8}
