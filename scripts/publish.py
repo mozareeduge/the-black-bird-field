@@ -25,13 +25,17 @@ WORKS = ROOT / 'content' / 'works'
 STATUS = ROOT / 'publish-status.txt'
 LOCK = ROOT / '.publish.lock'
 PY = sys.executable
+NOT_UPLOADS = {'share'}   # public/assets/<folder> whose images are final files (scripts/make_share_images.py)
 IMAGE_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.bmp', '.heic'}
 SIZES = {'desktop': (1600, 1000), 'mobile': (750, 1334)}
 
 
 def log(msg: str):
     line = f'[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}'
-    print(line, flush=True)
+    try:
+        print(line, flush=True)
+    except UnicodeEncodeError:  # a cp1252 console cannot show some test output; publish.log keeps the full line
+        print(line.encode('ascii', 'replace').decode('ascii'), flush=True)
     with open(ROOT / 'publish.log', 'a', encoding='utf-8') as f:
         f.write(line + '\n')
 
@@ -70,6 +74,8 @@ def convert_uploads() -> list[str]:
     done = []
     for f in sorted(ASSETS.glob('*/*')):
         if not f.is_file() or f.suffix.lower() not in IMAGE_EXT:
+            continue
+        if f.parent.name in NOT_UPLOADS:  # finished 1200x630 share images, not editor uploads
             continue
         if re.search(r'-(desktop|mobile)\.webp$', f.name):
             continue
