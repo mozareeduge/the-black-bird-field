@@ -158,7 +158,8 @@
                     {
                       "name": "home_title",
                       "label": "Home title",
-                      "widget": "string"
+                      "widget": "string",
+                      "hint": "Not shown on any page now."
                     },
                     {
                       "name": "home_text",
@@ -173,17 +174,20 @@
                     {
                       "name": "image",
                       "label": "Image",
-                      "widget": "string"
+                      "widget": "string",
+                      "hint": "Not shown while this practice has a worked example: the picture appears only for a practice without one."
                     },
                     {
                       "name": "alt",
                       "label": "Image description",
-                      "widget": "string"
+                      "widget": "string",
+                      "hint": "Not shown while this practice has a worked example: the picture description appears only for a practice without one."
                     },
                     {
                       "name": "caption",
                       "label": "Caption",
-                      "widget": "string"
+                      "widget": "string",
+                      "hint": "Not shown while this practice has a worked example: the picture caption appears only for a practice without one."
                     },
                     {
                       "name": "links",
@@ -222,7 +226,8 @@
                       "label": "Text",
                       "widget": "text"
                     }
-                  ]
+                  ],
+                  "hint": "Not shown on any page now."
                 }
               ]
             },
@@ -234,7 +239,8 @@
                 {
                   "name": "mast",
                   "label": "Mast",
-                  "widget": "text"
+                  "widget": "text",
+                  "hint": "Shown on the About page only if 0 is listed in “Which biography paragraphs show” (Ink design copy, About). With the current choice it is not shown."
                 },
                 {
                   "name": "paragraphs",
@@ -244,7 +250,8 @@
                     "name": "value",
                     "label": "Text",
                     "widget": "text"
-                  }
+                  },
+                  "hint": "The About page shows only the paragraphs chosen in “Which biography paragraphs show” (Ink design copy, About)."
                 },
                 {
                   "name": "facts",
@@ -355,6 +362,11 @@
                     {
                       "name": "browse_by_title",
                       "label": "Static index heading",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "index",
+                      "label": "Works page: title list button (Index)",
                       "widget": "string"
                     },
                     {
@@ -631,6 +643,229 @@
                           "name": "record_title",
                           "label": "Heading of the longer section below",
                           "widget": "string"
+                        },
+                        {
+                          "name": "work_links",
+                          "label": "Work link beside each practice on the first screen",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "research",
+                              "label": "Research practice",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "label",
+                                  "label": "Label",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "url",
+                                  "label": "URL (https address or site route like /works/)",
+                                  "widget": "string"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "generation",
+                              "label": "Generation practice",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "label",
+                                  "label": "Label",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "url",
+                                  "label": "URL (https address or site route like /works/)",
+                                  "widget": "string"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "interface",
+                              "label": "Interface practice",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "label",
+                                  "label": "Label",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "url",
+                                  "label": "URL (https address or site route like /works/)",
+                                  "widget": "string"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "examples",
+                          "label": "Worked example under each practice",
+                          "widget": "object",
+                          "hint": "Each example shows what goes in on the left and what comes of it on the right. It replaces the picture of that practice.",
+                          "fields": [
+                            {
+                              "name": "research",
+                              "label": "Research example: a source beside a poem",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "kind",
+                                  "label": "Example type",
+                                  "widget": "hidden",
+                                  "default": "source"
+                                },
+                                {
+                                  "name": "writing",
+                                  "label": "Which writing the passage and lines come from (file name, e.g. ten-research-poems)",
+                                  "widget": "string",
+                                  "hint": "The Persian text is read from that writing. It is not typed here."
+                                },
+                                {
+                                  "name": "labels",
+                                  "label": "Two column headings (left, then right)",
+                                  "widget": "list",
+                                  "field": {
+                                    "name": "value",
+                                    "label": "Heading",
+                                    "widget": "string"
+                                  },
+                                  "min": 2,
+                                  "max": 2
+                                },
+                                {
+                                  "name": "note",
+                                  "label": "Note under the example",
+                                  "widget": "text"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "generation",
+                              "label": "Generation example: a rule and its output",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "kind",
+                                  "label": "Example type",
+                                  "widget": "hidden",
+                                  "default": "rule"
+                                },
+                                {
+                                  "name": "labels",
+                                  "label": "Two column headings (left, then right)",
+                                  "widget": "list",
+                                  "field": {
+                                    "name": "value",
+                                    "label": "Heading",
+                                    "widget": "string"
+                                  },
+                                  "min": 2,
+                                  "max": 2
+                                },
+                                {
+                                  "name": "rule",
+                                  "label": "Rule lines (each has exactly two parts: name, then value)",
+                                  "widget": "list",
+                                  "field": {
+                                    "name": "pair",
+                                    "label": "Rule line",
+                                    "widget": "list",
+                                    "min": 2,
+                                    "max": 2,
+                                    "field": {
+                                      "name": "value",
+                                      "label": "Part",
+                                      "widget": "string"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "output",
+                                  "label": "Line the rule produces",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "link",
+                                  "label": "Link under the example",
+                                  "widget": "object",
+                                  "fields": [
+                                    {
+                                      "name": "label",
+                                      "label": "Label",
+                                      "widget": "string"
+                                    },
+                                    {
+                                      "name": "url",
+                                      "label": "URL (https address or site route like /works/)",
+                                      "widget": "string"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "interface",
+                              "label": "Interface example: a notice and what follows",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "kind",
+                                  "label": "Example type",
+                                  "widget": "hidden",
+                                  "default": "notice"
+                                },
+                                {
+                                  "name": "labels",
+                                  "label": "Two column headings (left, then right)",
+                                  "widget": "list",
+                                  "field": {
+                                    "name": "value",
+                                    "label": "Heading",
+                                    "widget": "string"
+                                  },
+                                  "min": 2,
+                                  "max": 2
+                                },
+                                {
+                                  "name": "notice",
+                                  "label": "Notice shown to the reader",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "consequence",
+                                  "label": "What follows, one line each",
+                                  "widget": "list",
+                                  "field": {
+                                    "name": "value",
+                                    "label": "Line",
+                                    "widget": "string"
+                                  }
+                                },
+                                {
+                                  "name": "link",
+                                  "label": "Link under the example",
+                                  "widget": "object",
+                                  "fields": [
+                                    {
+                                      "name": "label",
+                                      "label": "Label",
+                                      "widget": "string"
+                                    },
+                                    {
+                                      "name": "url",
+                                      "label": "URL (https address or site route like /works/)",
+                                      "widget": "string"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     },
@@ -734,6 +969,26 @@
                           "name": "record_title",
                           "label": "Heading of the longer section below",
                           "widget": "string"
+                        },
+                        {
+                          "name": "byline",
+                          "label": "Line under the name (leave empty for none)",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "record_paragraphs",
+                          "label": "Which biography paragraphs show on the page (numbers)",
+                          "widget": "list",
+                          "required": false,
+                          "hint": "0 is the About “Mast” text, 1 is the first About paragraph, 2 the second, and so on. Leave empty to show all.",
+                          "field": {
+                            "name": "value",
+                            "label": "Paragraph number",
+                            "widget": "number",
+                            "value_type": "int",
+                            "min": 0
+                          }
                         }
                       ]
                     },
@@ -932,6 +1187,97 @@
                           "label": "Share image description",
                           "widget": "text",
                           "required": false
+                        },
+                        {
+                          "name": "reading_key",
+                          "label": "Key figures on the first screen",
+                          "widget": "list",
+                          "fields": [
+                            {
+                              "name": "n",
+                              "label": "Number",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "label",
+                              "label": "What it counts",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "note",
+                              "label": "Small note (optional)",
+                              "widget": "string",
+                              "required": false
+                            }
+                          ],
+                          "summary": "{{n}} {{label}}",
+                          "required": false
+                        },
+                        {
+                          "name": "finding",
+                          "label": "One finding on the first screen",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "finding_works",
+                          "label": "Works named under the finding (Polish titles)",
+                          "widget": "list",
+                          "field": {
+                            "name": "value",
+                            "label": "Title",
+                            "widget": "string"
+                          },
+                          "required": false
+                        },
+                        {
+                          "name": "caveat_title",
+                          "label": "Caveat heading",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "caveat",
+                          "label": "Caveat",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "name": "measured_title",
+                          "label": "Heading over the measured figures",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "measured",
+                          "label": "Measured figures",
+                          "widget": "list",
+                          "fields": [
+                            {
+                              "name": "n",
+                              "label": "Number",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "label",
+                              "label": "What it counts",
+                              "widget": "string"
+                            }
+                          ],
+                          "summary": "{{n}} {{label}}",
+                          "required": false
+                        },
+                        {
+                          "name": "provisional_title",
+                          "label": "Heading of the provisional reading",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "provisional",
+                          "label": "Provisional reading",
+                          "widget": "text",
+                          "required": false
                         }
                       ]
                     }
@@ -1063,6 +1409,12 @@
               "widget": "text"
             },
             {
+              "name": "before_entry",
+              "label": "Before entry: one line above the Enter link",
+              "widget": "string",
+              "required": false
+            },
+            {
               "name": "description",
               "label": "Search and sharing description",
               "required": false,
@@ -1115,6 +1467,137 @@
               "label": "Text of the Enter link (default: Enter the work)",
               "required": false,
               "widget": "string"
+            }
+          ]
+        },
+        {
+          "name": "see_inside",
+          "label": "See inside (large images below the first screen; replaces the three views on the page)",
+          "widget": "object",
+          "required": false,
+          "collapsed": true,
+          "fields": [
+            {
+              "name": "intro",
+              "label": "One sentence that introduces the images",
+              "widget": "text",
+              "required": false
+            },
+            {
+              "name": "frames",
+              "label": "Images, in order",
+              "widget": "list",
+              "required": false,
+              "summary": "{{fields.title}}",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "widget": "string"
+                },
+                {
+                  "name": "caption",
+                  "label": "Caption",
+                  "widget": "text"
+                },
+                {
+                  "name": "alt",
+                  "label": "Description of the image (for screen readers)",
+                  "widget": "text"
+                },
+                {
+                  "name": "image",
+                  "label": "Image file in this work’s image folder (e.g. see-1-desktop.webp)",
+                  "widget": "string"
+                },
+                {
+                  "name": "mobile_image",
+                  "label": "Image file for phones",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "mobile_alt",
+                  "label": "Description of the phone image",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "name": "mobile_caption",
+                  "label": "Caption on phones",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "name": "full",
+                  "label": "File opened by “Full image”",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "mobile_full",
+                  "label": "File opened by “Full image” on phones",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "note",
+                  "label": "Small note under the title (e.g. Phone rendering)",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "width",
+                  "label": "Image width on wide screens (per cent)",
+                  "widget": "select",
+                  "required": false,
+                  "options": [
+                    "100",
+                    "83",
+                    "69",
+                    "65",
+                    "62",
+                    "57",
+                    "54",
+                    "48"
+                  ]
+                },
+                {
+                  "name": "place",
+                  "label": "Where the caption sits",
+                  "widget": "select",
+                  "required": false,
+                  "options": [
+                    "below",
+                    "below-in",
+                    "below-mid",
+                    "below-end",
+                    "right",
+                    "left"
+                  ]
+                },
+                {
+                  "name": "ground",
+                  "label": "Ground colour behind the image (empty: the page paper)",
+                  "widget": "select",
+                  "required": false,
+                  "options": [
+                    "night",
+                    "stage",
+                    "moss",
+                    "dusk",
+                    "sheet",
+                    "mist"
+                  ]
+                },
+                {
+                  "name": "reveal",
+                  "label": "Keep closed behind “Show the ending”",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false
+                }
+              ]
             }
           ]
         },

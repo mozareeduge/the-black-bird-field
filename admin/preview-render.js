@@ -2,10 +2,17 @@
    Output must match the Python renderer byte for byte (tests/static/test_preview_parity.py).
    Work pages mirror src/flight/work.py (renderWork); the other pages still mirror src/renderers.py.
    When a renderer changes, change the same function here.
+   The red ink drawings come from drawings.json beside this file (written by src/build.py from src/flight/ink/).
    Known, intended difference: the Python build adds width/height attributes to work images (read from the files);
    the preview cannot read files, so it leaves them out. */
 (function (root) {
   'use strict';
+  let DRAWINGS = {};
+  if (typeof require === 'function' && typeof __dirname === 'string') {
+    try { DRAWINGS = require('./drawings.json'); } catch (e) { /* not built yet: the etching fallback is drawn */ }
+  } else if (typeof fetch === 'function') {
+    fetch('./drawings.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(d => { DRAWINGS = d; }).catch(() => {});
+  }
   const NUMBERS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
   const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
   const numWord = (n, cap) => { const s = NUMBERS[n] !== undefined ? NUMBERS[n] : String(n); return cap ? cap1(s) : s; };
@@ -101,10 +108,10 @@
   const kernW = t => (t.startsWith('W') && t.length > 1) ? '<span class="kw">W</span>' + esc(t.slice(1)) : esc(t);
   const workPaper = order => `w${(order - 1) % 8 + 1}`;
 
-  function fLink(url, label, prefix, cls) {
+  function fLink(url, label, prefix, cls, arrow) {
     const ext = isExternal(url);
     const klass = cls ? ` class="${esc(cls)}"` : '';
-    const arr = ` <span class="arr" aria-hidden="true">${ext ? '↗' : '→'}</span>`;
+    const arr = ` <span class="arr" aria-hidden="true">${arrow || (ext ? '↗' : '→')}</span>`;
     if (ext) return `<a${klass} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${arr}<span class="sr-only"> (${NEW_TAB})</span></a>`;
     return `<a${klass} href="${esc(siteHref(url, prefix))}">${esc(label)}${arr}</a>`;
   }
@@ -156,8 +163,42 @@
     return {
       form: fl.form || w.form, lines, intro: fl.intro || w.summary, description: fl.description || w.meta_description, still,
       image_alt: fl.image_alt || (hit ? hit.alt : '') || `${w.title} selected view`, related: fl.related || null,
-      persian: fl.persian_line || null, enter: fl.enter_label || 'Enter the work', share_alt: fl.share_alt || null,
+      persian: fl.persian_line || null, enter: fl.enter_label || 'Enter the work', before: fl.before_entry || null,
+      share_alt: fl.share_alt || null,
     };
+  }
+
+  function fFrame(w, f, p) {
+    const base = `${p}assets/${w.asset_slug}/`;
+    const image = f.image, mobile = f.mobile_image || f.image;
+    const source = mobile !== image ? `<source media="(max-width:860px)" srcset="${esc(base + mobile)}">` : '';
+    const narrowAlt = f.mobile_alt ? ` data-alt-narrow="${esc(f.mobile_alt)}"` : '';
+    const img = `<img src="${esc(base + image)}" alt="${esc(f.alt)}"${narrowAlt} loading="lazy" decoding="async">`;
+    const note = f.note ? `<p class="see-note">${esc(f.note)}</p>` : '';
+    const caption = f.mobile_caption
+      ? `<p class="cap-wide">${faRuns(esc(f.caption))}</p><p class="cap-narrow">${faRuns(esc(f.mobile_caption))}</p>`
+      : `<p>${faRuns(esc(f.caption))}</p>`;
+    const full = f.full || image, mobileFull = f.mobile_full || full;
+    const narrowFull = mobileFull !== full ? ` data-zoom-narrow="${esc(base + mobileFull)}"` : '';
+    const zoom = `<a class="see-full" href="${esc(base + full)}" data-zoom${narrowFull} data-zoom-title="${esc(f.title)}">Full image<span class="sr-only">: ${esc(f.title)}</span></a>`;
+    return `<figure><picture>${source}${img}</picture><figcaption><h3>${esc(f.title)}</h3>${note}${caption}${zoom}</figcaption></figure>`;
+  }
+
+  function fSeeInside(w, p) {
+    const si = w.see_inside || {};
+    const frames = si.frames || [];
+    if (!frames.length) return '';
+    const rows = frames.map(f => {
+      const ground = f.ground ? ` g-${f.ground}` : '';
+      const layout = `see-item w${f.width || '100'} p-${f.place || 'below'}`;
+      const figure = fFrame(w, f, p);
+      const item = f.reveal
+        ? `<details class="${esc(layout)}"><summary><span class="see-show">Show the ending</span> <span class="see-reveal-title">${esc(f.title)}</span></summary>${figure}</details>`
+        : `<div class="${esc(layout)}">${figure}</div>`;
+      return `<div class="see-row${esc(ground)}">${item}</div>`;
+    }).join('');
+    const intro = si.intro ? `<p class="see-intro">${esc(si.intro)}</p>` : '';
+    return `<section class="see" id="see-inside" aria-labelledby="see-title"><div class="see-head"><h2 class="kicker" id="see-title">See inside</h2>${intro}</div>${rows}</section>`;
   }
 
   function renderWork(site, works, w) {
@@ -170,11 +211,15 @@
     }
     const sep = ch => `<span class="sep" aria-hidden="true">${ch}</span>`;
     const kicker = `<p class="kicker"><span>${String(w.order).padStart(2, '0')}</span>${sep('/')}<span class="kform">${esc(c.form)}</span><span class="ky">${sep('·')}<span>${esc(w.year)}</span></span></p>`;
-    const still = `<a class="work-still" href="${esc(w.live_url)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">Enter ${esc(w.title)} (${NEW_TAB}) </span><img src="${p}assets/${asset}/${esc(c.still)}-desktop.webp" alt="${esc(c.image_alt)}" loading="lazy" decoding="async"></a>`;
-    let actions = fLink(w.live_url, c.enter, p, 'red-link');
-    if (c.related) actions += fLink(c.related.url, c.related.label, p, 'red-link');
+    let actions = fLink(w.live_url, c.enter, p, 'red-link work-enter');
+    const see = fSeeInside(w, p);
+    let more = see ? fLink('#see-inside', 'See inside', p, 'work-jump', '↓') : '';
+    more += fLink('#record-title', 'Record', p, 'work-jump', '↓');
+    if (c.related) more += fLink(c.related.url, c.related.label, p, 'red-link');
     const persian = c.persian ? `<p class="work-fa" lang="fa" dir="rtl">${esc(c.persian)}</p>` : '';
-    const screen = `<section class="screen screen-work">${kicker}<div class="work-top"><h1 class="display${long}">${inner}</h1><div class="work-media"><div class="work-art" aria-hidden="true">${etchSvg((w.order - 1) % 9)}</div>${still}</div></div><div class="lede"><p>${esc(c.intro)}</p></div><div class="actions">${actions}</div>${persian}</section>`;
+    const before = c.before ? `<p class="work-before">${esc(c.before)}</p>` : '';
+    const art = DRAWINGS[w.slug] || etchSvg((w.order - 1) % 9);
+    const screen = `<section class="screen screen-work">${kicker}<div class="work-head"><h1 class="display${long}">${inner}</h1>${persian}</div><div class="work-media" aria-hidden="true">${art}</div><div class="lede"><p>${esc(c.intro)}</p></div>${before}<div class="actions">${actions}</div><div class="work-more">${more}</div></section>`;
 
     const ctx = w.context;
     const links = items => { const o = (items || []).map(x => fLink(x.url, x.label, p, 'red-link')).join(''); return o ? `<div class="actions record-links">${o}</div>` : ''; };
@@ -197,11 +242,11 @@
     const parts = [
       block('record-context', `<p class="kicker"><span>Record</span>${sep('/')}<span>Context</span></p>`, `<h2 id="record-title">${esc(ctx.title)}</h2>`, `<div class="prose">${paras}</div>${coda}${links(ctx.links)}`),
       block('record-conditions', `<p class="kicker"><span>${esc(w.prelude.label)}</span></p>`, '', `<ol>${conds}</ol>`),
-      `<div class="record-block record-views"><div class="rb-head"><p class="kicker"><span>Selected views</span></p><h2>${esc(w.views.title)}</h2></div><div class="rb-body"><p class="views-intro">${esc(w.views.intro)}</p><ol class="views">${views}</ol></div></div>`,
+      (w.see_inside && w.see_inside.frames && w.see_inside.frames.length) ? '' : `<div class="record-block record-views"><div class="rb-head"><p class="kicker"><span>Selected views</span></p><h2>${esc(w.views.title)}</h2></div><div class="rb-body"><p class="views-intro">${esc(w.views.intro)}</p><ol class="views">${views}</ol></div></div>`,
       annex,
       block('record-id', '<p class="kicker"><span>Edition and access</span></p>', '<h2>Work identity</h2>', `<dl>${rows}</dl>`),
     ];
-    const main = screen + `<section class="work-record" aria-labelledby="record-title">${parts.join('')}</section>`;
+    const main = screen + see + `<section class="work-record" aria-labelledby="record-title">${parts.join('')}</section>`;
     const nxt = w.order < works.length ? works[w.order] : null;
     const foot = fFooter(p, ['Works', '/works/'], nxt ? [nxt.title, `/works/${nxt.slug}/`] : ['Field', '/']);
     return { output: `works/${w.slug}/index.html`, bodyClass: 'page-work', paper: workPaper(w.order), current: 'works', main, foot, flight: true };
