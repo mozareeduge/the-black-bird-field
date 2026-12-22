@@ -5,11 +5,11 @@
     "grave_machine_runtime": {
       "source_path": "public/works/grave-machine/index.html",
       "output_path": "works/grave-machine/run/index.html",
-      "sha256": "ea58b790953fc0da90523b7d7384486e069bd1b16f8983ba4543b9ef7aa89a4c",
+      "sha256": "ed01609894db951560ec6fc696ee3e9591fd2647b6d1e3ec5997998a9b426c6f",
       "required_for_production": true,
       "policy": "byte-identical inherited artifact; portfolio work must never rewrite it",
-      "git_blob_sha1": "0836779e8b5eafb86411cc28d47b70892242c48f",
-      "size_bytes": 359741
+      "git_blob_sha1": "933396880c1c75c95502c992c68747821728a29e",
+      "size_bytes": 359983
     },
     "academic_cv": {
       "source_path": "public/documents/Mohammad_Zare_AcademicCV.pdf",

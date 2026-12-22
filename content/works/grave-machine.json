@@ -15,8 +15,8 @@
   "meta_description": "Grave-Machine is a bilingual generative e-poem by Mozare that carries material from the play Grave into the remix lineage of Taroko Gorge.",
   "live_url": "https://theblackbirdfield.com/works/grave-machine/run/",
   "repository_url": "https://github.com/mozareeduge/grave-machine",
-  "poster_caption": "Release v1.1.1 · English / Persian",
-  "feature_caption": "Release v1.1.1 · English / Persian",
+  "poster_caption": "Release v1.1.2 · English / Persian",
+  "feature_caption": "Release v1.1.2 · English / Persian",
   "feature_image": "view-midpoint",
   "hero_lead": "Grave-Machine carries burial, paperwork, and unfinished return into a bilingual generative surface. The poem continues beside a quieter record of how each line arrived.",
   "prelude": {
@@ -81,14 +81,14 @@
     ]
   },
   "identity": {
-    "edition": "Bilingual release v1.1.1 · release commit 6940d2e",
+    "edition": "Bilingual release v1.1.2 · release commit ca194dd",
     "language": "English / Persian",
     "encounter": "Continuous poem beside a runtime trace"
   },
   "citation": {
     "author": "Zare, Mohammad (Mozare).",
     "title": "Grave-Machine: An Iranian Remix of Taroko Gorge",
-    "rest": "Version 1.1.1, 2026. https://theblackbirdfield.com/works/grave-machine/run/"
+    "rest": "Version 1.1.2, 2026. https://theblackbirdfield.com/works/grave-machine/run/"
   },
   "motion": {
     "enabled": true,

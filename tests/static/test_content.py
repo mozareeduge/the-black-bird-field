@@ -31,7 +31,7 @@ def test_upstream_identity_facts_locked():
     assert '5972b2b' in by['the-black-bird']['identity']['edition']
     assert 'v1.0.1' in by['winter-road']['identity']['edition']
     assert 'v2.6.0' in by['unhappy-scenario']['identity']['edition'] and '9f013ba' in by['unhappy-scenario']['identity']['edition']
-    assert 'v1.1.1' in by['grave-machine']['identity']['edition'] and '6940d2e' in by['grave-machine']['identity']['edition']
+    assert 'v1.1.2' in by['grave-machine']['identity']['edition'] and 'ca194dd' in by['grave-machine']['identity']['edition']
     assert 'v1.0.4' in fifth['identity']['edition']
 
 def test_citations_follow_one_pattern():
