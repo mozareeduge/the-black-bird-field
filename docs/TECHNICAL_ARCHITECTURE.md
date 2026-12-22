@@ -1,4 +1,4 @@
-# Technical architecture - The Black Bird Field (Flight)
+# Technical architecture - The Black Bird Field (Ink)
 
 ## Runtime shape
 
@@ -9,7 +9,7 @@ content/site.json + content/works/*.json + content/{research,writing}/*.json
                          |
                    src/content.py            (load + validate)
                          |
-   src/flight/{base,art,pages,field,work,reading}.py     src/renderers.py
+   src/flight/{base,pages,field,work,reading,frog,art}.py + ink/     src/renderers.py
    (Flight screens, header, menu, footer)               (frozen edition/study markup only)
                          |
                     src/build.py  <-  public/css/*.css, public/js/*.js, public/fonts/**
@@ -27,6 +27,7 @@ content/site.json + content/works/*.json + content/{research,writing}/*.json
 - One work = one manifest: `content/works/<slug>.json`.
 - Work schema: `content/work.schema.json`.
 - Flight screen copy (UI strings, descriptions, Practice/About/Contact/404 text): `content/site.json` -> `flight`. Per-work and reading copy: the `flight` block of the work, writing or research record.
+- Drawings: seeded Python generators in `src/flight/ink/` (no image model), inlined as SVG at build time.
 - HTML structure and route derivation: `src/flight/*.py` + `src/build.py`. `src/renderers.py` keeps only the helpers and the frozen Ten Research Poems edition and Taroko study renderers, whose output must not change (`tests/static/fixtures/pre_flight_*.main.html`).
 - Visual system and responsive transformations: `public/css/NN-*.css`, concatenated in filename order into `dist/site.css` (see `docs/DESIGN_SYSTEM.md`).
 - Menu, field and reading behaviour: `public/js/NN-*.js` (each an IIFE), concatenated into `dist/site.js`.
@@ -44,9 +45,7 @@ The Grave-Machine live runtime and academic CV are protected current-production 
 
 ## Motion architecture
 
-Motion is manifest capability data, not a site-wide mode. Current works opt into `home_preview` and `project_hero` only. Home owns one selected video source at a time. Selection unloads the previous source. Project video pauses off viewport. `prefers-reduced-motion`, Save Data, no-JS and failed/unloaded video expose the manifest-declared still poster.
-
-Motion never becomes a second source of work identity, copy, route order, or state.
+No page plays video. Motion is in the inline ink drawings only: one arrival, a small response of the near strokes to pointer, focus or touch, and a short page crossfade. `public/js/05-motion.js` keeps one state, `<html data-motion="on|paused|reduced">`, with the pause remembered in `localStorage`. `15-ink.js` and `20-field.js` follow it; nothing loops. The `motion` blocks and loop files remain in the records and the build still checks them (`docs/MOTION_MEDIA.md`).
 
 ## Extension rule
 
@@ -54,8 +53,9 @@ Adding a future work is normally:
 
 1. one new work manifest with unique slug/order;
 2. required responsive still assets;
-3. optional motion block + desktop/mobile loop files;
-4. build/tests.
+3. a drawing in `src/flight/ink/` and a label position on the Works field (`docs/ADDING_A_WORK.md`, 4a);
+4. optional `see_inside` images;
+5. build/tests.
 
 Shared layout, existing manifests and design tokens do not change merely because work count changes. `tests/static/test_add_work_scaling.py` guards this property.
 
@@ -72,7 +72,9 @@ Work count is derived from manifests across Home, Works, project routes, sitemap
 ## Flight build (what `src/build.py` does)
 
 - `DIST` is the environment variable `TBBF_DIST` when set, else `dist/`. Tests and parallel agents build into their own folder.
-- Every `render_*` in `src/flight/` returns `(output_path, html)`; `build.py` writes them. Pages: Home, Works, one per work, Practice, About, Contact, `404.html`, the research and writing pages. `src/flight/base.py` owns the document shell (CSP meta, canonical, Open Graph and Twitter tags including `og:image:alt`, JSON-LD, `data-paper`), the header with the mobile menu dialog, the footer navigation, links, red marks, the display title and the generic `.screen`; `art.py` the nine decorative etchings.
+- Every `render_*` in `src/flight/` returns `(output_path, html)`; `build.py` writes them. Pages: Home, Works, one per work, Practice, About, Contact, `404.html`, the research and writing pages. `src/flight/base.py` owns the document shell (CSP meta, canonical, Open Graph and Twitter tags including `og:image:alt`, JSON-LD, `data-paper`), the header with the mobile menu dialog, the footer navigation, links, red marks, the display title and the generic `.screen`; `ink.field_html` draws the Home and Works field and `ink.drawing_html(slug)` each work and page drawing; `frog.py` the writing page's glass frog. `art.py` (the old etchings) is only the fallback for a work without a drawing.
+- The build rewrites `public/admin/drawings.json` for the editor preview.
+- Share images are made separately by `scripts/make_share_images.py` and committed in `public/assets/share/`.
 - Titles are `<Page> · The Black Bird Field`; Home is `The Black Bird Field · Mozare`. Descriptions come from the `flight` copy.
 - Redirects: `/writing/` and `/research/` are noindex refresh stubs pointing at their only title (GitHub Pages cannot send a 301); the legacy `.html` stubs stay. None is in `sitemap.xml`, which lists the 15 canonical paths.
 - `404.html` is served by GitHub Pages with status 404 for any unknown path, at any depth, so every link, stylesheet, script and font in it is root-absolute.

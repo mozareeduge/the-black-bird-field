@@ -29,7 +29,7 @@ WORKS = [
     dict(slug='grave-machine', title='Grave-Machine', num='04', form='BILINGUAL GENERATIVE E-POEM',
          intro='Burial and paperwork share a screen. A quieter record follows the poem as it takes shape in two languages.',
          live='https://theblackbirdfield.com/works/grave-machine/run/',
-         alt='A bilingual poem unfolds alongside a burial record.',
+         alt='The Grave-Machine screen: a small runtime record in the left column and four generated lines in English in the right, beginning “bodies remain.”',
          desc='Burial and paperwork share a screen. A quieter record follows the poem as it takes shape in two languages.'),
     dict(slug='taroko-remixer', title='Taroko Remixer', num='05', form='PROCEDURAL POETRY TOOL',
          intro='Change the word lists in a procedural poem. Watch a new landscape form inside the structure of Taroko Gorge.',
@@ -49,13 +49,15 @@ WORKS = [
     dict(slug='deadsearch', title='DeadSearch', num='08', form='RELATIONAL SCULPTURE',
          intro='A public grave search in Tehran gives this work its name. Follow the relations that gather around a burial record.',
          live='https://mozareeduge.github.io/deadsearch/',
-         alt='A grave-search result places a burial record among related entries.',
+         alt='The DeadSearch screen: a diagram of boxes labelled in English and Persian and joined by arrows, with BURIAL near the centre.',
          desc='A public grave search in Tehran gives this work its name. Follow the relations that gather around a burial record.'),
 ]
 for _i, _w in enumerate(WORKS):
     _w['route'] = f"/works/{_w['slug']}/"
     # footer: "← Works" on the left, the next work (or the field after the last one) on the right
     _w['next'] = (WORKS[_i + 1]['title'], f"/works/{WORKS[_i + 1]['slug']}/") if _i + 1 < len(WORKS) else ('Field', '/')
+
+    _w['enter'] = 'Open the remixer' if _w['slug'] == 'taroko-remixer' else 'Enter the work'
 
 WORK_SLUGS = [w['slug'] for w in WORKS]
 
@@ -121,16 +123,24 @@ CITATION = dict(kicker='01 / SCIENCE · DEC 2022',
                 doi='https://doi.org/10.1126/science.abl6620')
 
 PRACTICE = dict(kicker='PRACTICE / 01', h1='Research can return',
-                body='A source grows too charged for a footnote. In Ten Research Poems it sits beside a poem, separated by a red line. In The Black Bird, the reader can follow it out of the scene and back again.')
-ABOUT = dict(kicker='ABOUT / MOZARE', h1='Mohammad Zare',
-             body='Mohammad Zare is an Iranian poet and researcher. He writes as Mozare. His work brings dramatic literature into the browser, where a reader’s actions can change the course of a poem.')
+                body='A source grows too charged for a footnote.')
+# the rest of the former Practice body now sits with its worked example
+PRACTICE_EXAMPLES = {
+    'research': ['Source', 'Line', 'In Ten Research Poems it sits beside a poem, separated by a red line. In The Black Bird, the reader can follow it out of the scene and back again.'],
+    'generation': ['Rule', 'Output', '{pluralMass} {arrival:base}.', 'bodies remain.'],
+    'interface': ['Notice', 'Consequence', 'Reconnecting…', 'Upload failed', 'Sending the message failed', 'Connection attempt failed'],
+}
+ABOUT = dict(kicker='ABOUT', h1='Mozare', byline='Mohammad Zare · poet and researcher',
+             body='His work brings dramatic literature into the browser, where a reader’s actions can change the course of a poem.')
 CONTACT = dict(kicker='CONTACT', h1='Write to Mozare',
                body='For a reading, exhibition or publication, please include the title of the work, the venue and any dates you have in mind. Questions about the research are welcome.',
                email='mozare1997@gmail.com', github='https://github.com/mozareeduge', linkedin='https://www.linkedin.com/in/mozare/')
 
 HOME = dict(h1='The Black Bird Field', tagline='Writing, digital artworks, and research by Mozare.',
-            select='Select a red mark', all_works='All works')
-WORKS_PAGE = dict(h1='Works', index_label='Browse works by title')
+            select='Featured works, writing and research', all_works='Explore the field of works',
+            title_list='All 8 works by title')
+WORKS_PAGE = dict(h1='Works', index_label='All 8 works by title', index_control='Index')
+PAUSE, RESUME = 'Pause motion', 'Resume motion'
 
 RESEARCH_INTRO = dict(kicker='RESEARCH / V2.0.0',
                       body='In 2009 Nick Montfort published a short program that writes an endless nature poem. Other writers copied the page and changed its word lists. How does a procedure move into another language?')

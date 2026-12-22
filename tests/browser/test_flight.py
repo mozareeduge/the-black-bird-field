@@ -1,65 +1,18 @@
 """Flight browser acceptance (Playwright sync API, headless Chromium) against the built site in DIST.
 
-Hooks relied on: [data-field] with data-motion="running|paused|reduced", [data-motion-toggle], a.mark,
+Hooks relied on: [data-field] with data-motion="running|paused|reduced" (running = may answer the pointer; at rest no frame loop), [data-motion-toggle], a.mark,
 [data-menu-open] + dialog#site-menu, [data-source-open] + dialog#source-01, nav[aria-label="Primary"].
 """
-import http.server, io, os, re, socketserver, threading
-from pathlib import Path
+import re
 
 import pytest
-from playwright.sync_api import sync_playwright
 
 import flight_spec as S
-from support import DIST
 
 pytestmark = pytest.mark.browser
 
-WIDTHS = [(1440, 900), (390, 844), (320, 700)]
+WIDTHS = [(1440, 900), (1280, 720), (861, 800), (860, 800), (390, 844), (320, 700)]
 MENU = (390, 844)
-
-
-# ------------------------------------------------------------------ fixtures
-class Handler(http.server.SimpleHTTPRequestHandler):
-    """Static server that answers unknown paths with 404.html and a real 404 status, like GitHub Pages."""
-
-    def __init__(self, *a, **k):
-        super().__init__(*a, directory=str(DIST), **k)
-
-    def log_message(self, *a):
-        pass
-
-    def send_head(self):
-        path = self.translate_path(self.path)
-        if os.path.isfile(path) or (os.path.isdir(path) and os.path.isfile(os.path.join(path, 'index.html'))):
-            return super().send_head()
-        nf = DIST / '404.html'
-        body = nf.read_bytes() if nf.is_file() else b'Not found'
-        self.send_response(404)
-        self.send_header('Content-Type', 'text/html; charset=utf-8')
-        self.send_header('Content-Length', str(len(body)))
-        self.end_headers()
-        return io.BytesIO(body)
-
-
-class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
-    daemon_threads = True
-
-
-@pytest.fixture(scope='session')
-def server():
-    with Server(('127.0.0.1', 0), Handler) as httpd:
-        threading.Thread(target=httpd.serve_forever, daemon=True).start()
-        yield f'http://127.0.0.1:{httpd.server_address[1]}'
-        httpd.shutdown()
-
-
-@pytest.fixture(scope='session')
-def browser():
-    with sync_playwright() as pw:
-        system = Path('/usr/bin/chromium')
-        b = pw.chromium.launch(headless=True, executable_path=str(system), args=['--no-sandbox']) if system.exists() else pw.chromium.launch(headless=True)
-        yield b
-        b.close()
 
 
 class Opened:
@@ -120,6 +73,31 @@ def probe(page):
 def is_animating(page, ms=500):
     a = probe(page); page.wait_for_timeout(ms); b = probe(page)
     return a['sig'] != b['sig'] or b['css'] > 0 or b['raf'] > a['raf']
+
+
+_POINTS = [(0.9, 0.85), (0.1, 0.2)]
+
+
+def answers_pointer(page):
+    """Move the pointer across the window; True if the field changed or asked for a frame."""
+    vp = page.viewport_size
+    before = probe(page)
+    for fx, fy in _POINTS:
+        page.mouse.move(vp['width'] * fx, vp['height'] * fy)
+        page.wait_for_timeout(120)
+    after = probe(page)
+    _POINTS.reverse()
+    return before['sig'] != after['sig'] or after['raf'] > before['raf']
+
+
+def settles(page, timeout=6000):
+    """True once two looks 400 ms apart show no change, no running animation and no frame request."""
+    waited = 0
+    while waited < timeout:
+        if not is_animating(page, 400):
+            return True
+        waited += 400
+    return False
 
 
 def in_dialog(page, dialog_id):
@@ -248,9 +226,9 @@ def test_source_citation_opens_and_returns_focus_to_source_01(browser, server, s
         assert src.evaluate('el => document.activeElement === el'), 'After Escape, focus must return to "Source 01"'
         src.click()
         page.wait_for_function("() => document.getElementById('source-01').open")
-        dlg.get_by_text('Back to poem').first.click(); page.wait_for_timeout(150)
-        assert not is_open(page, 'source-01'), '"Back to poem" must close the citation'
-        assert src.evaluate('el => document.activeElement === el'), 'After "Back to poem", focus must return to "Source 01"'
+        dlg.get_by_text('Back to the line').first.click(); page.wait_for_timeout(150)
+        assert not is_open(page, 'source-01'), '"Back to the line" must close the citation'
+        assert src.evaluate('el => document.activeElement === el'), 'After "Back to the line", focus must return to "Source 01"'
     finally:
         o.ctx.close()
 
@@ -267,6 +245,7 @@ def test_reduced_motion_freezes_the_field_from_first_paint(browser, server, rout
         assert first['motion'] == 'reduced', f'{route}: [data-field] must say data-motion="reduced" when the visitor asks for reduced motion (found {first["motion"]!r})'
         p.wait_for_timeout(300)
         assert not is_animating(p, 600), f'{route}: something in the field still moves with reduced motion on (changed markup, running CSS animation or requestAnimationFrame loop)'
+        assert not answers_pointer(p), f'{route}: the field answers the pointer although the visitor asked for reduced motion'
         assert p.locator('[data-motion-toggle]').count() == 1, f'{route}: the pause control must still exist'
     finally:
         o.ctx.close()
@@ -283,22 +262,24 @@ def test_reduced_motion_holds_even_without_javascript(browser, server, route):
 
 
 @pytest.mark.parametrize('route', ['/', '/works/'])
-def test_pause_control_toggles_the_birds(browser, server, route):
+def test_pause_control_stops_and_restarts_the_field(browser, server, route):
     o = open_page(browser, server, route, (1440, 900), init_script=RAF_COUNTER)
     try:
         p = o.page
         tog = p.locator('[data-motion-toggle]').first
-        assert tog.inner_text().strip().startswith('Pause birds'), f'{route}: the control should read "Pause birds" while birds move, reads {tog.inner_text()!r}'
+        assert tog.inner_text().strip() == S.PAUSE, f'{route}: the control should read "{S.PAUSE}", reads {tog.inner_text()!r}'
         p.wait_for_timeout(400)
         assert probe(p)['motion'] == 'running', f'{route}: [data-field] should say data-motion="running" when motion is allowed'
-        assert is_animating(p), f'{route}: the birds do not move although motion is allowed'
+        assert settles(p), f'{route}: the field at rest must not move or run a frame loop'
+        assert answers_pointer(p), f'{route}: the field does not answer the pointer although motion is allowed'
+        assert settles(p), f'{route}: after the pointer stops, the field must settle and stop requesting frames'
         tog.click(); p.wait_for_timeout(200)
-        assert tog.inner_text().strip().startswith('Resume birds'), f'{route}: after pausing, the control must read "Resume birds"'
+        assert tog.inner_text().strip() == S.RESUME, f'{route}: after pausing, the control must read "{S.RESUME}"'
         assert probe(p)['motion'] == 'paused', f'{route}: after pausing, data-motion must be "paused"'
-        assert not is_animating(p), f'{route}: the birds keep moving after "Pause birds"'
+        assert not answers_pointer(p) and not is_animating(p), f'{route}: the field keeps moving after "{S.PAUSE}"'
         tog.click(); p.wait_for_timeout(200)
-        assert tog.inner_text().strip().startswith('Pause birds') and probe(p)['motion'] == 'running', f'{route}: "Resume birds" must start the birds again'
-        assert is_animating(p), f'{route}: the birds did not resume'
+        assert tog.inner_text().strip() == S.PAUSE and probe(p)['motion'] == 'running', f'{route}: "{S.RESUME}" must allow motion again'
+        assert answers_pointer(p), f'{route}: the field did not resume'
     finally:
         o.ctx.close()
 
@@ -317,13 +298,14 @@ def test_hidden_tab_stops_the_animation_loop(browser, server, route):
     try:
         p = o.page
         p.wait_for_timeout(400)
-        assert is_animating(p), f'{route}: the birds should be moving before the tab is hidden'
+        assert answers_pointer(p), f'{route}: the field should answer the pointer before the tab is hidden'
         p.evaluate(HIDE_JS); p.wait_for_timeout(300)
         assert probe(p)['motion'] == 'paused', f'{route}: when the tab is hidden, [data-field] must switch to data-motion="paused"'
-        assert not is_animating(p, 600), f'{route}: the field keeps animating (or requesting animation frames) while the tab is hidden'
+        assert not answers_pointer(p) and not is_animating(p, 600), f'{route}: the field keeps animating (or requesting animation frames) while the tab is hidden'
         p.evaluate(SHOW_JS); p.wait_for_timeout(300)
-        assert probe(p)['motion'] == 'running', f'{route}: when the tab is visible again the birds should resume (unless the visitor paused them)'
-        assert is_animating(p), f'{route}: the birds did not resume after the tab became visible'
+        assert probe(p)['motion'] == 'running', f'{route}: when the tab is visible again motion should be allowed (unless the visitor paused it)'
+        assert answers_pointer(p), f'{route}: the field did not resume after the tab became visible'
+        assert settles(p), f'{route}: the field must settle again'
     finally:
         o.ctx.close()
 

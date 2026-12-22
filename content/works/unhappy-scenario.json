@@ -112,6 +112,51 @@
     "description": "Software calls the route away from success an unhappy scenario. Here the reader waits for a connection to return.",
     "still": "view-reconnecting",
     "image_alt": "The poem pauses while the connection tries to return.",
-    "share_alt": "Unhappy Scenario: The poem pauses while the connection tries to return."
+    "share_alt": "The title Unhappy Scenario beside red ruled lines split by a jagged gap.",
+    "before_entry": "English. Allow one continuous interval and give it the whole browser."
+  },
+  "see_inside": {
+    "intro": "These are stills from the poem, not faults on this page: a message fails to upload, the connection tries to return, and the list of failures grows.",
+    "frames": [
+      {
+        "title": "Upload failed",
+        "caption": "The message reads “Here it is.” and the upload has failed. The notice is calm enough to belong anywhere.",
+        "alt": "A still from the poem: a dark conversation window with one message, “Here it is.”, and the words “Upload failed” beside it.",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "Phone rendering: the message “Here it is.” marked “Sending the message failed”, a Try again button, and “Upload failed” below the window.",
+        "full": "view-upload-desktop.webp",
+        "mobile_full": "view-upload-mobile.webp",
+        "width": "83",
+        "place": "left",
+        "ground": "night"
+      },
+      {
+        "title": "Reconnecting…",
+        "caption": "The ellipsis holds the promise open. Its duration becomes more legible than its assurance.",
+        "alt": "The same view later: a box reading “Reconnecting…” has opened in the window, the message is marked as failed, and the list beside it has four lines.",
+        "image": "see-2-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "Phone rendering: a box reading “Reconnecting…” has opened, the message is marked as failed, and the list below has four lines.",
+        "full": "view-reconnecting-desktop.webp",
+        "mobile_full": "view-reconnecting-mobile.webp",
+        "width": "83",
+        "place": "left",
+        "ground": "night"
+      },
+      {
+        "title": "Reporting failed",
+        "caption": "The language of accountability reaches a sentence that cannot reach its recipient.",
+        "alt": "The whole screen: stacked boxes end in “Reporting failed”, and the list at right runs to seven lines, from “Upload failed” to “Reporting the problem…”.",
+        "image": "view-reporting-desktop.webp",
+        "mobile_image": "see-3-mobile.webp",
+        "mobile_alt": "Phone rendering: stacked boxes end in “Reporting failed”; the list below has reached “Reporting the problem…”.",
+        "full": "view-reporting-desktop.webp",
+        "mobile_full": "view-reporting-mobile.webp",
+        "width": "100",
+        "place": "below-in",
+        "ground": "night"
+      }
+    ]
   }
 }

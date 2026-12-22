@@ -3,7 +3,7 @@ import argparse, hashlib, json, os, shutil
 from pathlib import Path
 from html import escape
 from content import load_site, load_works, load_research, load_writing, load_protected_artifacts
-from flight import field, pages, reading, work
+from flight import field, ink, pages, reading, work
 
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/'public'
@@ -30,6 +30,12 @@ def git_blob_sha1(path:Path) -> str:
 
 def write(rel,text):
     p=DIST/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(text,encoding='utf-8')
+
+def write_preview_drawings(works):
+    """public/admin/drawings.json: the ink drawings for the editor preview (preview-render.js cannot run Python)."""
+    text=json.dumps({w['slug']:ink.drawing_html(w['slug']) for w in works if ink.has_drawing(w['slug'])},ensure_ascii=False,indent=0)+'\n'
+    p=PUBLIC/'admin'/'drawings.json'
+    if not p.is_file() or p.read_text(encoding='utf-8')!=text: p.write_text(text,encoding='utf-8',newline='\n')
 
 def legacy_stub(old,target,origin):
     return pages.redirect_stub(old,target,origin)
@@ -95,6 +101,7 @@ def validate_sources(site,works,authority,strict_protected=True):
 def build(strict_protected=True):
     site=load_site(); works=load_works(); research=load_research(); writing=load_writing(); authority=load_protected_artifacts()
     validate_sources(site,works,authority,strict_protected)
+    write_preview_drawings(works)
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     # One stylesheet and one script, concatenated from public/css/NN-*.css and public/js/NN-*.js in filename order.

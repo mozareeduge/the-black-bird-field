@@ -1,12 +1,77 @@
-/* Practice, About, Contact and the Missing page. The Flight screen itself is the generic .screen in 10-base.css;
-   this file adds Contact's link rows and the quieter "record" section under Practice and About
-   (the pre-Flight page content: practice modules; about paragraphs, facts and CV download). */
+/* Practice, About, Contact and the Missing page. The three Ink screens (.ink-screen) lay copy in the left column and the
+   page's broken-ink drawing on the right (wide) or in the flow (narrow); Practice and About continue into the "record"
+   section (practice modules with their text examples; biography paragraphs and the professional record). */
 
-/* ---- Contact: email first, then GitHub and LinkedIn on one line ------------------------------------------- */
-.screen-contact>.actions{display:grid;gap:var(--sp-2)}
-.screen-contact .email{overflow-wrap:anywhere;user-select:text}
-.profiles{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(48px,7vw,100px)}
-.profiles .red-link{margin-top:var(--sp-1)}
+/* ---- the Ink first screen ---------------------------------------------------------------------------------- */
+.ink-screen{position:relative}
+.ink-screen .ink-drawing{width:100%;height:100%}
+.ink-screen>.display{overflow-wrap:normal}
+@media (min-width:861px){
+  .screen.ink-screen{
+    display:flex;flex-direction:column;align-items:flex-start;
+    --art-w:min(52.8vw,760px,calc((100svh - var(--header-h) - var(--foot-h)) * 1.0857 + 40px));
+    min-height:calc(var(--art-w) * .921);
+  }
+  .screen.ink-screen>*{max-width:min(600px,43vw)}
+  .screen.ink-screen>.screen-art{position:absolute;top:0;right:calc(var(--margin) - 10px);width:var(--art-w);max-width:none;margin:0;aspect-ratio:760/700}
+  .screen.ink-screen>.display{max-width:none;position:relative;z-index:1}
+}
+@media (max-width:860px){
+  .screen.ink-screen>.screen-art{justify-self:stretch;width:100%;max-width:520px;margin-top:var(--sp-2);aspect-ratio:346/180}
+  .screen.ink-screen>.lede{margin-top:var(--sp-3)}
+}
+
+/* ---- Practice: the three-part index ------------------------------------------------------------------------ */
+.screen-practice>.lede{font-size:clamp(22px,1.95vw,28px)}
+.screen-practice>.actions{margin-top:var(--sp-4);width:100%}
+.pindex li{display:grid;grid-template-columns:42px minmax(0,1fr);justify-items:start;margin:0 0 var(--sp-1)}
+.pindex-no{grid-row:1/4;align-self:start;padding-top:13px;font:400 14px/1.4 var(--f-mono);color:var(--soft)}
+.pindex a{display:inline-flex;align-items:center;gap:.5em;min-height:var(--touch);text-decoration:none}
+.pindex a:hover{text-decoration:underline}
+.pindex-title{font:400 clamp(17px,1.46vw,21px)/1.3 var(--f-sans)}
+.pindex li:first-child .pindex-title{color:var(--red)}
+.pindex p{grid-column:2;margin:-6px 0 0;font:400 15px/1.4 var(--f-sans);color:var(--soft)}
+.pindex-work{grid-column:2;font:400 17px/1.3 var(--f-sans)}
+
+/* ---- About -------------------------------------------------------------------------------------------------- */
+.byline{margin:var(--sp-2) 0 0;font:400 clamp(17px,1.46vw,21px)/1.4 var(--f-sans)}
+.screen-about>.lede{font-size:clamp(22px,2.1vw,30px);max-width:min(540px,43vw)}
+.screen-about>.actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:clamp(28px,2.8vw,40px);margin-top:var(--sp-4)}
+@media (max-width:860px){
+  .screen-about>.lede{max-width:none}
+  .screen-about>.actions{display:grid;grid-template-columns:auto auto;justify-content:space-between;justify-items:start}
+  .screen-about>.actions>.ink-link-main{grid-column:1/-1}
+}
+
+/* quiet ink actions; the main one of a group carries a short red underline */
+.ink-link{display:inline-flex;align-items:center;gap:.5em;min-height:var(--touch);color:var(--ink);font:400 clamp(17px,1.46vw,21px)/1.2 var(--f-sans);text-decoration:none}
+.ink-link:hover{text-decoration:underline}
+.ink-link-main{position:relative}
+.ink-link-main::after,.reading-actions .red-link::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--red)}
+.record-links a{display:inline-flex;align-items:center;gap:.4em;min-height:var(--touch)}
+
+/* ---- Contact: the address, Copy email, the prompt, then quieter profiles ----------------------------------- */
+.screen-contact .display .l2{font-style:normal}
+.screen.screen-contact{padding-bottom:var(--sp-1)}
+.screen-contact>.actions{margin-top:clamp(20px,4vh,40px);width:100%}
+.email-line{margin:0}
+.screen-contact .email{display:inline-flex;align-items:center;min-height:var(--touch);font:400 clamp(26px,2.5vw,36px)/1.25 var(--f-sans);text-decoration:none;overflow-wrap:anywhere;user-select:text}
+.screen-contact .email:hover{text-decoration:underline}
+.copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-3);margin-top:var(--sp-2)}
+.copy-btn{cursor:pointer}
+html:not(.js) .copy-row{display:none}
+.screen-contact .copy-status{margin:0;font:400 17px/1.4 var(--f-sans)}
+.copy-status.is-copied:not(:empty)::before{content:"";display:inline-block;width:24px;height:1px;margin-right:10px;vertical-align:middle;background:var(--red)}
+.screen-contact>.actions>.prompt{margin:var(--sp-3) 0 0;max-width:540px;font:500 clamp(20px,1.8vw,26px)/1.3 var(--f-serif);text-wrap:pretty}
+.profiles{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-4);margin-top:var(--sp-3)}
+.screen-contact>.actions>.profiles{margin-top:var(--sp-3)}
+.profiles a{display:inline-flex;align-items:center;gap:.4em;min-height:var(--touch);font:400 16px/1.2 var(--f-sans);color:var(--soft);text-decoration:none}
+.profiles a:hover{text-decoration:underline}
+@media (max-width:860px){
+  .screen-contact .email{font-size:clamp(20px,7.2vw,32px)}
+  .screen-contact>.screen-art{order:2}
+  .screen-contact>.actions{order:1;margin-top:var(--sp-4)}
+}
 
 /* ---- Missing page ------------------------------------------------------------------------------------------ */
 .screen-missing>.lede{max-width:min(100%,19em)}
@@ -22,26 +87,63 @@
 .record-links{margin:var(--sp-2) 0 0}
 .record a:not(.red-link){text-decoration:underline}
 
-.module{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2) var(--gap);padding-top:var(--sp-4);border-top:1px solid var(--rule)}
-.module header{display:flex;align-items:baseline;gap:var(--sp-2)}
+.module{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3) var(--gap);padding-top:var(--sp-4);border-top:1px solid var(--rule)}
+.module header{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
 .module-no{font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--red)}
 .module h3{margin:0;font:400 clamp(26px,2.4vw,36px)/1.1 var(--f-display)}
-.module-text p{margin:0;font:500 clamp(18px,1.4vw,20px)/1.6 var(--f-serif)}
+.module-text p{margin:0;font:500 clamp(19px,1.4vw,21px)/1.55 var(--f-serif)}
 .module figure{margin:0}
 .module img{width:100%;background:#000}
-.module figcaption{margin-top:var(--sp-1);font:400 13px/1.5 var(--f-mono);color:var(--soft)}
+.module figcaption{margin-top:var(--sp-2);font:400 14px/1.5 var(--f-sans);color:var(--soft)}
+
+/* the practice line at this module's position, as a marginal drawing */
+.position-mark{flex:0 0 100%;width:100%;max-width:260px;height:150px;margin-top:var(--sp-2);fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round}
+.position-mark path{vector-effect:non-scaling-stroke;stroke-width:1}
+.position-margin{opacity:.34}
+.position-line{opacity:.85}
+html[data-motion="on"] .position-mark .position-line{transition:transform .5s ease,opacity .5s ease}
+.position-mark .position-line{opacity:.6}
+.position-mark.is-current .position-line{opacity:1;transform:translateX(-6px)}
+html:not(.js) .position-mark .position-line{opacity:.95}
+
+/* text examples: what goes in beside what comes of it, a red line between */
+.ex-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ex-a,.ex-b{padding:var(--sp-2) 0 var(--sp-3);min-width:0}
+.ex-b{border-top:2px solid var(--red)}
+.ex-pair p,.ex-pair ul,.ex-pair dl{margin:0}
+.ex-pair .ex-label{margin-bottom:var(--sp-2);font:400 14px/1.4 var(--f-sans);color:var(--red)}
+.example-source .ex-pair [lang="fa"]{font-size:18px;line-height:1.9}
+.example-source .ex-b [lang="fa"]{font-size:21px}
+.example-source .ex-b span{display:block}
+.example-rule dl div{margin:0 0 var(--sp-1)}
+.example-rule dt{font:400 14px/1.4 var(--f-mono);color:var(--soft)}
+.example-rule dd{margin:0;font:400 15px/1.6 var(--f-mono);overflow-wrap:anywhere}
+.example-rule .ex-b p:not(.ex-label){font:400 clamp(22px,2vw,28px)/1.3 var(--f-mono)}
+.example-notice .ex-a p:not(.ex-label){font:400 clamp(24px,2.2vw,32px)/1.3 var(--f-sans)}
+.example-notice li{font:400 17px/1.9 var(--f-sans)}
+.ex-note{margin:0 0 var(--sp-1);font:500 clamp(18px,1.3vw,20px)/1.45 var(--f-serif);color:var(--ink)}
+.ex-more{margin:0}
+.ex-more a{display:inline-flex;align-items:center;gap:.4em;min-height:var(--touch);font-size:16px;color:var(--ink)}
+@media (min-width:861px){
+  .ex-b{border-top:0;border-left:2px solid var(--red);padding-left:var(--sp-3)}
+  .ex-a{padding-right:var(--sp-3)}
+  .example-source .ex-pair{direction:rtl}
+  .example-source .ex-label{direction:ltr;text-align:right}
+  .example-source .ex-b{border-left:0;border-right:2px solid var(--red);padding:var(--sp-2) var(--sp-3) var(--sp-3) 0}
+  .example-source .ex-a{padding:var(--sp-2) 0 var(--sp-3) var(--sp-3)}
+}
 
 .facts{margin:0;display:grid;align-content:start}
 .fact{padding:14px 0;border-top:1px solid var(--rule)}
 .fact:last-child{border-bottom:1px solid var(--rule)}
-.fact dt{font:400 12px/1.4 var(--f-mono);letter-spacing:.02em;color:var(--soft)}
+.fact dt{font:400 14px/1.4 var(--f-sans);color:var(--soft)}
 .fact dd{margin:4px 0 0;overflow-wrap:anywhere}
 
 @media (min-width:861px){
   .record{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
   .record-title{grid-column:1/-1}
-  .module{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
-  .module header{grid-column:1;align-self:start}
-  .module-text{grid-column:2}
+  .module{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;align-items:start}
+  .module header{grid-column:1;grid-row:1/3;align-self:start}
   .module figure{grid-column:2}
+  .module-text{grid-column:2;max-width:38em}
 }

@@ -121,6 +121,50 @@
       "label": "Research",
       "url": "/research/taroko-gorge-ecosystem/"
     },
-    "share_alt": "Taroko Remixer: An editor for the word lists and rules of a generative poem."
+    "share_alt": "The title Taroko Remixer beside a fan of red curves that pinches at one point, with one line rising out of it.",
+    "before_entry": "No-code workbench. Interface in English; baselines in English and Polish.",
+    "enter_label": "Open the remixer"
+  },
+  "see_inside": {
+    "intro": "Follow “the crag” from its word bank, through a route in the PATH instrument, into the line “The crags exercise the vein.”",
+    "frames": [
+      {
+        "title": "Materials",
+        "caption": "Banks hold Materials with weights and roles. “the crag” is one of the Materials in the ABOVE Bank.",
+        "alt": "The Materials screen: a list of seven Banks and the eight words of ABOVE, among them “the crag”, each with a weight and a role.",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "The phone screen of Materials: the ABOVE Bank with its words, among them “the crag”, each with a weight.",
+        "full": "view-first_change-desktop.webp",
+        "mobile_full": "view-first_change-mobile.webp",
+        "width": "69",
+        "place": "right",
+        "ground": "moss"
+      },
+      {
+        "title": "Instruments",
+        "caption": "Inputs receive Materials, and weighted Routes turn them into lines through templates such as {above} {trans} {below}.",
+        "alt": "The PATH instrument: inputs above, trans and below, each tied to a Bank, then the route “plural subject · below singular” and its template.",
+        "image": "see-2-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "A close view of the PATH instrument: the inputs above, trans and below, then a route and its template.",
+        "full": "view-midpoint-desktop.webp",
+        "width": "57",
+        "place": "left",
+        "ground": "moss"
+      },
+      {
+        "title": "Unmix",
+        "caption": "A line taken from the Surface opens the Flow, Stanza, Instrument and Route that produced it.",
+        "alt": "The line “The crags exercise the vein.” is selected on the Surface, and the Unmix panel beside it lists its flow, stanza, the PATH instrument and the route template.",
+        "image": "see-3-desktop.webp",
+        "mobile_image": "see-3-mobile.webp",
+        "mobile_alt": "The Unmix panel for “The crags exercise the vein.”, listing its flow, stanza, the PATH instrument and the route.",
+        "full": "view-last_change-desktop.webp",
+        "width": "100",
+        "place": "below",
+        "ground": "moss"
+      }
+    ]
   }
 }

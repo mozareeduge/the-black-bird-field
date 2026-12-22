@@ -63,16 +63,13 @@ design: Figma file `j6VYtsPmCLp640laZtPtO9`, frames "Flight / Desktop / …" (14
 
 ## Owner follow-ups (not blocking launch)
 
-- Grave-Machine still is almost entirely black; replace with a frame showing the poem and the record.
-- Winter Road and The Black Bird stills cut text at the left edge; recapture with a margin.
-- Power Outage still has a small white mark at its left edge on mobile.
-- Editor preview: work pages preview in the Flight design (checked byte-for-byte against the build). Home, Works
-  list, Practice, About and Contact previews still draw the former design; the published pages are Flight.
-- Writing at 390 px: the Persian title "قورباغه‌ی شیشه‌ای" sits over the frog etching's legs; check against the
-  Figma touch frame.
+- Grave-Machine: a Persian capture is still needed. "See inside" shows English only.
+- Editor preview: work pages preview in the current design. Home, Works, Practice, About and Contact previews still draw the pre-Flight layouts.
+- Settled by Ink: the almost black Grave-Machine still, the stills cut at the left edge (Winter Road, The Black Bird) and the white mark on the Power Outage phone still no longer lead their pages. "See inside" shows readable frames.
+- Settled: at 390 px the Persian title "قورباغه‌ی شیشه‌ای" sits below the frog, not over its legs (checked 22 December 2026).
 - Archive counts — checked 22 Dec 2026 against Taroko-Gorge-Ecosystem v2.0.0: `inventory.csv` has 55
   downloaded pages, 47 of them on nickm.com; the README states 48 reconciled work entities. All three match
-  the Flight copy. Recheck if the dataset version changes.
+  the site copy. Recheck if the dataset version changes.
 
 ## Archive of the former version and rollback
 
@@ -98,3 +95,46 @@ git push origin main
 ```
 
 Note: step 2 also reverts editor (CMS) saves made after the Flight launch; re-apply them from history if any.
+
+## Broken ink, 22 December 2026
+
+A revision of Flight. It keeps the papers, the asymmetry, the large Bodoni titles, the small red destinations, the URLs and all content rules. It changes the drawings, the first screen of work pages, the title lists and the reading order. The designs are the frames named "Ink …" in the same Figma file.
+
+### What changed, and why
+
+| Change | Why |
+|---|---|
+| The flock became broken ink: thin pen strokes in three depths, no birds | Once the eye reads a flock it stops looking at the marks. |
+| Etchings became one red drawing per work and page, from `src/flight/ink/` | The old shapes read as decoration. Each drawing now belongs to its subject. |
+| Work pages open with the drawing alone; stills moved to "See inside", large | The page showed the work before the visitor could feel it, and the image arrived late over the etching. |
+| "All 8 works by title" and "Index", with a list that closes properly | Finding a title should not depend on reading the field. |
+| Clearer labels: "Explore the field of works", "Pause motion", "Open the remixer", "(PDF)" | Each label says what it does. |
+| Larger text, nothing under 13px; IBM Plex Mono only for numbers and keys | Easier reading. |
+| About says "Mozare" with "Mohammad Zare · poet and researcher"; Contact puts the email under the title, then "Copy email" | One voice for the name; the address is easy to take. |
+| Motion only in the near strokes, with one remembered pause | Motion answers the reader and never loops. |
+| New share images with the drawings | The old ones showed the flock and etchings. |
+
+New files: `public/css/15-ink.css`, `public/js/05-motion.js`, `15-ink.js`, `25-titles.js`, `30-viewer.js`, `50-pages.js`, `src/flight/ink/`, `public/admin/drawings.json`, the `see-*` images and the `see_inside` blocks.
+
+### Rollback to Flight
+
+| What | Name | Commit |
+|---|---|---|
+| Source before Ink | tag `pre-ink-main` | d27a51d |
+| Live site before Ink | tag `pre-ink-live` | c62596c (gh-pages) |
+
+The tags are created at publishing. From the repo root (no history rewriting, no force push):
+
+```powershell
+# 1. Put the old live site back immediately (gh-pages worktree)
+git -C ../the-black-bird-field-live read-tree -u --reset pre-ink-live
+git -C ../the-black-bird-field-live commit -m "Roll back live site to pre-ink"
+git -C ../the-black-bird-field-live push origin gh-pages
+
+# 2. Put the old source back on main so the next publish does not re-deploy Ink
+git read-tree -u --reset pre-ink-main
+git commit -m "Roll back source to pre-ink"
+git push origin main
+```
+
+Note: step 2 also reverts editor (CMS) saves made after the Ink launch; re-apply them from history if any.

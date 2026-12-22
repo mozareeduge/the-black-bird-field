@@ -113,6 +113,51 @@
     "still": "poster",
     "image_alt": "Branches of a handwritten Persian poem spread across the dark sheet.",
     "persian_line": "برق رفته",
-    "share_alt": "Power Outage: Branches of a handwritten Persian poem spread across the dark sheet."
+    "share_alt": "The title Power Outage in light ink on a dark ground beside a broken red stem with curving branches.",
+    "before_entry": "Persian and English on one sheet. The sheet draws itself; touch sends it along a branch."
+  },
+  "see_inside": {
+    "intro": "One area of the sheet is shown three times: at the clock, with the address written out, and after the lamp has gone out.",
+    "frames": [
+      {
+        "title": "The sheet begins",
+        "caption": "A date written twice on paired Persian and Gregorian calendars, a live clock near five, and a smiling home under its location pin.",
+        "alt": "A light sheet with two calendars, a clock beside them and a circle holding a home under a location pin. A band of light runs down the page.",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "A light sheet with two calendars, a clock and a circle holding a home under a location pin.",
+        "full": "view-begins-desktop.webp",
+        "mobile_full": "view-begins-mobile.webp",
+        "width": "83",
+        "place": "right",
+        "ground": "sheet"
+      },
+      {
+        "title": "The address",
+        "caption": "Touching the pin runs the address out to a point, and a second profile silhouette links the home to mozare.",
+        "alt": "The same area: a Persian address now runs leftward from the home, with arrows ending in a dot, and a silhouette labelled mozare is linked to the circle.",
+        "image": "see-2-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "The same area with a Persian address running leftward from the home and a silhouette labelled mozare linked to the circle.",
+        "full": "view-address-desktop.webp",
+        "mobile_full": "view-address-mobile.webp",
+        "width": "83",
+        "place": "right",
+        "ground": "sheet"
+      },
+      {
+        "title": "The outage",
+        "caption": "The lamp goes out: the paper falls to dusk while the daylight band stays. The outage interval is written below, with its own two clocks.",
+        "alt": "The same area on dark paper, the band of light still there. Below the address are the Persian and English title, two clocks with their times and a circled phrase.",
+        "image": "see-3-desktop.webp",
+        "mobile_image": "see-3-mobile.webp",
+        "mobile_alt": "The same area on dark paper, with the Persian and English title, two clocks and a circled phrase below the address.",
+        "full": "view-outage-desktop.webp",
+        "mobile_full": "view-outage-mobile.webp",
+        "width": "83",
+        "place": "right",
+        "ground": "dusk"
+      }
+    ]
   }
 }

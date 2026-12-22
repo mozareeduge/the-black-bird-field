@@ -10,6 +10,9 @@ Flight title here is an <h2>.
 
 Copy: the `flight` block of content/writing/<slug>.json and content/research/<slug>.json (new key only; `text` is never touched).
 
+In-page destinations carry ↓ and never ↗. A sticky "Contents ↑" link follows the edition (outside the frozen markup) and is
+shown by the script only while the reader is inside the edition.
+
 Writing page, top to bottom (each view is a <section class="view" lang="en" dir="ltr">; Persian parts carry lang="fa" dir="rtl"):
     #introduction  Glass Frog title screen (red dotted drawing, "Source 01", "Read in Persian")
     #reading       the Persian excerpt (source lines, red rule, poem lines) and "Source 01"
@@ -18,16 +21,16 @@ Writing page, top to bottom (each view is a <section class="view" lang="en" dir=
                    the control is a link to #source-01 and CSS shows the dialog through :target (see 40-reading.css).
     The edition follows, frozen (<article id="edition">); "Full edition" links to it.
 Research page:
-    #introduction  question and "Read a finding" ->  #hosting (Archive note)  ->  #method  ->  <div id="study"> + frozen study.
+    #introduction  question, reading key, one finding, study/repository/citation ->  #hosting (Archive note)  ->  #method  ->  <div id="study"> + frozen study.
 
-JavaScript (40-reading.js) only adds: the Source dialog, a 320 ms dissolve between views, and a re-scroll to a deep link once
+JavaScript (40-reading.js) only adds: the Source dialog, the thinning dots, the Contents control, a 320 ms dissolve, and a re-scroll to a deep link once
 fonts and images have settled. Every view and link works without it.
 """
 from __future__ import annotations
 
-from renderers import esc, render_research, render_writing
+from renderers import esc, inline_md, render_research, render_writing
 
-from . import art
+from . import ink
 from .base import display_title, document, footer_nav, is_external, kicker, link, page_title, share, site_href
 from .frog import frog_svg
 
@@ -81,12 +84,12 @@ def _intro_view(f: dict, prefix: str) -> str:
         + _titles(i["title_lines"], cls="view-title")
         + f'<div class="frog-stage">{frog_svg("frog-art")}{_mark(i["source"], "frog-mark", source=True)}</div>'
         + _fa(i["title_fa"], "p", "fa-title")
-        + f'<div class="actions"><a class="red-link" href="#poem-1" data-view="reading">{esc(i["read"])}'
+        + f'<div class="actions"><a class="red-link" href="#reading">{esc(i["read"])}'
           f' <span class="arr" aria-hidden="true">→</span></a></div>'
         + _foot(prefix, (i["prev"], "/"), (i["next"], "#contents"))), "view-intro")
 
 
-def _reading_view(f: dict, prefix: str) -> str:
+def _reading_view(f: dict, prefix: str, nav_title: str) -> str:
     r = f["reading"]
     poem = "".join(f"<span>{esc(line)}</span>" for line in r["poem"])
     return _view("reading", "Persian excerpt", (
@@ -99,7 +102,11 @@ def _reading_view(f: dict, prefix: str) -> str:
         + f'<p class="fa-poem" lang="fa" dir="rtl">{poem}</p>'
         + '</div>'
         + _mark(r["source"], "reading-mark", source=True)
-        + _foot(prefix, (r["prev"], "#introduction"), (r["next"], "/works/the-black-bird/"))), "view-reading")
+        + '<div class="actions reading-actions">'
+        + link("#poem-1", r.get("continue", "Continue in the edition"), cls="red-link", arrow="↓")
+        + link("#contents", f["intro"]["next"], cls="ink-link", arrow="→")
+        + '</div>'
+        + _foot(prefix, (nav_title, "#introduction"), (r["next"], "/works/the-black-bird/"))), "view-reading")
 
 
 def _source_dialog(f: dict) -> str:
@@ -118,10 +125,10 @@ def _source_dialog(f: dict) -> str:
         '</div></div></dialog>')
 
 
-def _contents_view(f: dict, prefix: str) -> str:
+def _contents_view(f: dict, prefix: str, nav_title: str) -> str:
     c = f["contents"]
     rows = "".join(
-        f'<li><a href="#poem-{n}"><span class="no"><span>{n:02d}</span> <span class="arr" aria-hidden="true">↗</span></span>'
+        f'<li><a href="#poem-{n}"><span class="no"><span>{n:02d}</span> <span class="arr" aria-hidden="true">↓</span></span>'
         f'{_fa(t, "span", "fa-item")}</a></li>'
         for n, t in enumerate(c["items"], start=1))
     return _view("contents", "Contents", (
@@ -130,16 +137,20 @@ def _contents_view(f: dict, prefix: str) -> str:
         + f'<div class="lede"><p>{esc(c["lede"])}</p></div>'
         + f'<ol class="poem-list">{rows}</ol>'
         + '<div class="actions">'
-        + link("#english", c["english"], cls="red-link", arrow="↗") + link("#sources", c["sources"], cls="red-link", arrow="↗")
+        + link("#english", c["english"], cls="red-link", arrow="↓") + link("#sources", c["sources"], cls="red-link", arrow="↓")
         + '</div>'
-        + _foot(prefix, (c["prev"], "#introduction"), (c["next"], "#edition", "↗"))), "view-contents")
+        + _foot(prefix, (nav_title, "#introduction"), (c["next"], "#edition", "↓"))), "view-contents")
 
 
 def render_writing_page(site: dict, works: list[dict], wp: dict):
     prefix = "../../"
     f = wp["flight"]
     output, _old_title, _old_desc, edition, book_ld = render_writing(site, works, wp)
-    views = _intro_view(f, prefix) + _reading_view(f, prefix) + _source_dialog(f) + _contents_view(f, prefix)
+    titles = (wp.get("note_en") or {}).get("titles") or []
+    nav_title = titles[0] if titles else f["reading"]["prev"]     # the edition's own English title, for navigation
+    views = _intro_view(f, prefix) + _reading_view(f, prefix, nav_title) + _source_dialog(f) + _contents_view(f, prefix, nav_title)
+    back = (f'<a class="to-contents" href="#contents" lang="en" dir="ltr" data-to-contents>'
+            f'{esc(f["contents"].get("control", "Contents"))} <span class="arr" aria-hidden="true">↑</span></a>')
     route = f"/writing/{wp['slug']}/"
     sh = share(site, "writing")
     if not sh and wp.get("og_image"):
@@ -149,45 +160,98 @@ def render_writing_page(site: dict, works: list[dict], wp: dict):
     return output, document(
         output=output, title=page_title(site, wp["title_en"]), description=_description(site, wp, "writing", wp["meta_description"]),
         canonical=site["site_origin"] + route, current="writing", body_class="page-writing writing-page", paper="reading",
-        lang="fa", direction="rtl", main=views + edition, site=site, jsonld=[book_ld],
+        lang="fa", direction="rtl", main=views + edition + back, site=site, jsonld=[book_ld],
         head_extra='<meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="en_US">',
         foot=footer_nav(prefix, (f["intro"]["prev"], "/"), (f["intro"]["next"], route + "#contents"), lang="fa"), **sh)
 
 
 # ------------------------------------------------------------------------------------------------ research
 
-def _research_intro(f: dict, prefix: str) -> str:
+def _kicker_version(parts: list[str]) -> str:
+    """RESEARCH + a quiet release number (the slash stays for screen readers)."""
+    name, version = parts[0], parts[1].lower()
+    return (f'<p class="kicker kicker-version"><span>{esc(name)}</span><span class="sr-only"> / </span>'
+            f'<span class="version">{esc(version)}</span></p>')
+
+
+def _drawing(cls: str = "") -> str:
+    return f'<div class="screen-art {cls}" aria-hidden="true">{ink.drawing_html("research")}</div>'
+
+
+def _research_intro(f: dict, extra: dict, prefix: str) -> str:
     i = f["intro"]
+    works = ' <span aria-hidden="true">·</span> '.join(f'<span lang="pl">{esc(w)}</span>' for w in extra.get("finding_works", []))
+    finding = ""
+    if extra.get("finding"):
+        finding = f'<div class="finding"><p>{esc(extra["finding"])}</p><p class="finding-works">{works}</p></div>'
+    key = ""
+    for k in extra.get("reading_key", []):
+        note = f'<span class="key-note">{esc(k["note"])}</span>' if k.get("note") else ""
+        key += f'<li><span class="key-n">{esc(k["n"])}</span><span class="key-label">{esc(k["label"])}</span>{note}</li>'
+    key = f'<ol class="reading-key" aria-label="Reading key">{key}</ol>' if key else ""
+    repo = f["method"]["repo_url"]
     return _view("introduction", "Introduction", (
-        kicker(*i["kicker"])
+        _kicker_version(i["kicker"])
         + _titles(i["title_lines"], cls="view-title")
-        + f'<div class="screen-art" aria-hidden="true">{art.etch_svg(art.ETCH_FOR["research"])}</div>'
+        + _drawing()
+        + finding
         + f'<div class="lede"><p>{esc(i["lede"])}</p></div>'
-        + f'<div class="actions">{link("#hosting", i["link"], cls="red-link", arrow="→")}</div>'
-        + _foot(prefix, (i["prev"], "/"), (i["next"], "/works/taroko-remixer/"))), "view-finding view-research-intro")
+        + f'<div class="actions">{link("#hosting", i["link"], cls="ink-link ink-link-main", arrow="→")}'
+        + '<p class="study-row">'
+        + link("#study", f["method"]["study"], cls="ink-link", arrow="↓")
+        + link(repo, f["method"]["repo"], cls="ink-link", arrow="↗")
+        + link("#cite", extra.get("cite", "Cite"), cls="ink-link", arrow="↓")
+        + '</p></div>'
+        + key
+        + _foot(prefix, (i["prev"], "/"), (i["next"], "/works/taroko-remixer/"))), "view-research-intro")
 
 
-def _research_archive(f: dict, prefix: str) -> str:
+def _research_archive(f: dict, extra: dict, prefix: str) -> str:
     a = f["archive"]
+    measured = "".join(f'<div><dt>{esc(m["n"])}</dt><dd>{esc(m["label"])}</dd></div>' for m in extra.get("measured", []))
+    blocks = ""
+    if measured:
+        blocks += (f'<div class="measured"><h3>{esc(extra.get("measured_title", "Measured"))}</h3>'
+                   f'<dl>{measured}</dl></div>')
+    if extra.get("provisional"):
+        blocks += (f'<div class="provisional"><h3>{esc(extra.get("provisional_title", "Provisional classification"))}</h3>'
+                   f'<p>{esc(extra["provisional"])}</p></div>')
+    caveat = f'<h3 class="caveat-title">{esc(extra["caveat_title"])}</h3>' if extra.get("caveat_title") else ""
     return _view("hosting", "Archive note", (
         kicker(*a["kicker"])
         + _titles(a["title_lines"], cls="view-title")
-        + f'<div class="screen-art" aria-hidden="true">{art.etch_svg(art.ETCH_FOR["archive"])}</div>'
-        + f'<div class="lede"><p>{esc(a["lede"])}</p></div>'
-        + f'<div class="actions">{link("#method", a["link"], cls="red-link", arrow="→")}</div>'
-        + _foot(prefix, (a["prev"], "#introduction"), (a["next"], "/works/taroko-remixer/"))), "view-finding")
+        + _drawing()
+        + f'<div class="lede">{caveat}<p>{esc(a["lede"])}</p></div>'
+        + f'<div class="actions">{link("#method", a["link"], cls="ink-link ink-link-main", arrow="→")}</div>'
+        + f'<div class="evidence">{blocks}</div>'
+        + _foot(prefix, (a["prev"], "#introduction"), (a["next"], "/works/taroko-remixer/"))), "view-archive")
 
 
-def _research_method(f: dict, prefix: str) -> str:
+def _research_method(f: dict, extra: dict, record: list[dict], prefix: str) -> str:
     m = f["method"]
     c1, c2 = m["counts"]
+    caveat = provisional = cite = ""
+    if extra.get("caveat"):
+        caveat = f'<div class="m-caveat"><h3>{esc(extra.get("caveat_title", "Hosting caveat"))}</h3><p>{esc(extra["caveat"])}</p></div>'
+    if extra.get("provisional"):
+        provisional = (f'<div class="m-provisional"><h3>{esc(extra.get("provisional_title", "Provisional classification"))}</h3>'
+                       f'<p>{esc(extra["provisional"])}</p></div>')
+    entry = next((x for x in record if x.get("term") == "Cite as"), None)
+    if entry:   # the study's own citation, within reach before the study
+        cite = f'<div class="m-cite" id="cite"><h3>{esc(entry["term"])}</h3><p>{inline_md(entry["text"], prefix)}</p></div>'
     return _view("method", "Method", (
-        '<div class="m-head">' + kicker(*m["kicker"]) + _titles(m["title_lines"], cls="view-title") + '</div>'
-        + f'<p class="counts"><span>{esc(c1)}</span><span class="sep" aria-hidden="true">/</span><span>{esc(c2)}</span></p>'
+        '<div class="m-head">' + _kicker_version(m["kicker"]) + _titles(m["title_lines"], cls="view-title") + '</div>'
+        + '<div class="m-left">'
+        + f'<div class="m-counts"><h3>{esc(extra.get("counts_title", "Measured counts"))}</h3>'
+        + f'<p class="counts"><span>{esc(c1)}</span><span class="sep" aria-hidden="true">/</span><span>{esc(c2)}</span></p></div>'
+        + caveat + '</div>'
+        + '<div class="m-right">'
         + f'<div class="m-lede lede"><p>{esc(m["paragraphs"][0])}</p></div>'
         + f'<p class="m-note">{esc(m["paragraphs"][1])}</p>'
+        + provisional + '</div>'
+        + cite
         + f'<div class="m-repo">{link(m["repo_url"], m["repo"], cls="red-link", arrow="↗")}</div>'
-        + f'<div class="m-study">{link("#study", m["study"], cls="red-link", arrow="↗")}</div>'
+        + f'<div class="m-study">{link("#study", m["study"], cls="red-link", arrow="↓")}</div>'
         + _foot(prefix, (m["prev"], "#hosting"), (m["next"], "/works/grave-machine/"))), "view-method")
 
 
@@ -195,7 +259,9 @@ def render_research_page(site: dict, works: list[dict], r: dict):
     prefix = "../../"
     f = r["flight"]
     output, _old_title, _old_desc, study = render_research(site, works, r)
-    views = _research_intro(f, prefix) + _research_archive(f, prefix) + _research_method(f, prefix)
+    extra = site["flight"]["pages"]["research"]     # optional Ink keys: reading key, finding, caveat, classification
+    views = (_research_intro(f, extra, prefix) + _research_archive(f, extra, prefix)
+             + _research_method(f, extra, r.get("record", []), prefix))
     sh = share(site, "research")
     if sh:
         sh["og_alt"] = f["share_alt"]

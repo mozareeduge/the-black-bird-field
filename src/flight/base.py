@@ -7,7 +7,7 @@ Every Flight page is built from these. Public API (stable; other lanes call it):
     page_title(site, name=None)              'Name · The Black Bird Field'; None -> 'The Black Bird Field · Mozare' (Home)
     link(url, label, *, prefix, arrow=None, cls='')
                                              internal link, or external (new tab, rel, hidden "(Opens in a new tab)") for https URLs.
-                                             arrow None -> '↗' for external, '→' for internal; arrow='' -> no arrow.
+                                             arrow None -> '↗' external, '↓' for '#anchor', '→' otherwise; arrow='' -> none.
     red_mark(label, url, *, prefix, cls='')  ringed-square mark + mono label (a link)
     kicker(*parts, cls='')                   '<p class="kicker">PRACTICE / 01</p>' (separators are decorative)
     display_title(line1, line2=None, *, tag='h1', cls='')
@@ -98,7 +98,7 @@ def link(url: str, label: str, *, prefix: str = "", arrow: str | None = None, cl
     """Internal ('/route/' or relative) or external (https) link with an optional decorative arrow."""
     ext = is_external(url) or url.startswith("mailto:")
     if arrow is None:
-        arrow = "↗" if ext else "→"
+        arrow = "↗" if ext else ("↓" if url.startswith("#") else "→")
     klass = f' class="{esc(cls)}"' if cls else ""
     arr = f' <span class="arr" aria-hidden="true">{arrow}</span>' if arrow else ""
     if is_external(url):
@@ -226,7 +226,8 @@ def document(*, output: str, title: str, description: str, main: str, site: dict
              canonical: str | None = None, current: str | None = None, body_class: str = "", paper: str = "cream",
              lang: str = "en", direction: str | None = None, robots: str | None = None,
              og_image: str | None = None, og_alt: str | None = None, jsonld: list | None = None,
-             head_extra: str = "", foot: str = "", prefix: str | None = None, main_class: str = "") -> str:
+             head_extra: str = "", foot: str = "", prefix: str | None = None, main_class: str = "",
+             preload_italic: bool | None = None) -> str:
     """Complete HTML document.
 
     output      path under dist (e.g. 'works/winter-road/index.html'); decides the relative prefix. 404.html passes prefix='/'.
@@ -237,6 +238,8 @@ def document(*, output: str, title: str, description: str, main: str, site: dict
     og_image    site-relative path (e.g. 'assets/share/the-black-bird.jpg'), made absolute with site_origin; og_alt its description.
     jsonld      list of dicts (or ready '<script type="application/ld+json">' strings).
     head_extra  raw extra <head> markup (e.g. og:locale). lang/direction set <html lang dir>; chrome stays lang=en dir=ltr.
+    preload_italic  preload Bodoni italic. None (default): only when main has an italic title (display_title line 2, or
+                the Works heading), so pages without one do not fetch it early.
     """
     if paper not in PAPERS:
         raise ValueError(f"unknown paper {paper!r}")
@@ -253,6 +256,10 @@ def document(*, output: str, title: str, description: str, main: str, site: dict
     if robots:
         meta += f'<meta name="robots" content="{esc(robots)}">'
     ld = "".join(jsonld_script(x) for x in (jsonld or []))
+    if preload_italic is None:
+        preload_italic = 'class="l2"' in main or "works-title" in main
+    italic = (f'<link rel="preload" href="{prefix}fonts/flight/BodoniModa-Italic.woff2" as="font" type="font/woff2" crossorigin>'
+              if preload_italic else "")
     dir_attr = f' dir="{esc(direction)}"' if direction else ""
     body_attr = f' class="{esc(body_class)}"' if body_class else ""
     main_attr = f' class="{esc(main_class)}"' if main_class else ""
@@ -261,7 +268,7 @@ def document(*, output: str, title: str, description: str, main: str, site: dict
         f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>'
         f'<meta name="description" content="{esc(description)}">'
         f'<link rel="preload" href="{prefix}fonts/flight/BodoniModa-Regular.woff2" as="font" type="font/woff2" crossorigin>'
-        f'<link rel="stylesheet" href="{prefix}site.css">'
+        f'{italic}<link rel="stylesheet" href="{prefix}site.css">'
         f'<link id="dynamic-favicon" rel="icon" href="{prefix}favicon/favicon-32.png" sizes="32x32" type="image/png">'
         f'<link rel="icon" href="{prefix}favicon/favicon-16.png" sizes="16x16" type="image/png">'
         f'<link rel="icon" href="{prefix}favicon/favicon-48.png" sizes="48x48" type="image/png">'

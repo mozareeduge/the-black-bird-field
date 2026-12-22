@@ -94,6 +94,52 @@
     "description": "Father is dead before the first question appears. Each choice changes when the next window opens.",
     "still": "view-encounter",
     "image_alt": "A question from Hamlet appears in a browser window.",
-    "share_alt": "Hamlet Pop-Upper: A question from Hamlet appears in a browser window."
+    "share_alt": "The title Hamlet Pop-Upper beside overlapping window corners drawn in repeated red lines.",
+    "before_entry": "English. About ninety seconds. Sound is optional and begins only after your input."
+  },
+  "see_inside": {
+    "intro": "The same window is seen twice, first asking and then crossed by a death; the ending is kept closed until you ask for it.",
+    "frames": [
+      {
+        "title": "The question",
+        "caption": "The popup carries “To be” and “Not to be” as two selectable states.",
+        "alt": "A pale dialog titled Hamlet on black: “Hey! Please help me to find out:” with buttons To be and Not to be, a remember checkbox and Ask me later.",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "The pale Hamlet dialog on a phone: the question, the buttons To be and Not to be, a remember checkbox and Ask me later.",
+        "full": "view-question-desktop.webp",
+        "mobile_full": "view-question-mobile.webp",
+        "width": "83",
+        "place": "left",
+        "ground": "stage"
+      },
+      {
+        "title": "The encounter",
+        "caption": "A scored death crosses the current state of the asking apparatus and marks its surface.",
+        "alt": "The same dialog: the question and buttons have faded and “Polonius is dead.” is written over them in red.",
+        "image": "see-2-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "The same phone dialog, faded, with “Polonius is dead.” written over the question in red.",
+        "full": "view-encounter-desktop.webp",
+        "mobile_full": "view-encounter-mobile.webp",
+        "width": "83",
+        "place": "left",
+        "ground": "stage"
+      },
+      {
+        "title": "The afterimage",
+        "caption": "After the final dialog closes, its skull-like afterimage sits above the accumulated list of deaths.",
+        "alt": "A faint blocky face where the dialog was, and at lower left a list of deaths that ends “So am I.”",
+        "image": "view-afterimage-desktop.webp",
+        "mobile_image": "see-3-mobile.webp",
+        "mobile_alt": "A faint blocky face above a list of deaths that ends “So am I.”",
+        "full": "view-afterimage-desktop.webp",
+        "mobile_full": "view-afterimage-mobile.webp",
+        "width": "83",
+        "place": "left",
+        "ground": "stage",
+        "reveal": true
+      }
+    ]
   }
 }

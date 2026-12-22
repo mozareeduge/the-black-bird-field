@@ -326,6 +326,11 @@
         "enter_label": {
           "type": "string",
           "minLength": 1
+        },
+        "before_entry": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One line above the Enter link: what to know before entering."
         }
       }
     },
@@ -377,6 +382,95 @@
         },
         "provenance": {
           "type": "string"
+        }
+      }
+    },
+    "see_inside": {
+      "type": "object",
+      "description": "Optional 'See inside' section. When it has frames, the three views are not shown on the page.",
+      "properties": {
+        "intro": {
+          "type": "string"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "caption",
+              "alt",
+              "image"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "mobile_image": {
+                "type": "string"
+              },
+              "mobile_alt": {
+                "type": "string"
+              },
+              "mobile_caption": {
+                "type": "string"
+              },
+              "full": {
+                "type": "string"
+              },
+              "mobile_full": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "width": {
+                "enum": [
+                  "100",
+                  "83",
+                  "69",
+                  "65",
+                  "62",
+                  "57",
+                  "54",
+                  "48"
+                ]
+              },
+              "place": {
+                "enum": [
+                  "below",
+                  "below-in",
+                  "below-mid",
+                  "below-end",
+                  "right",
+                  "left"
+                ]
+              },
+              "ground": {
+                "enum": [
+                  "",
+                  "night",
+                  "stage",
+                  "moss",
+                  "dusk",
+                  "sheet",
+                  "mist"
+                ]
+              },
+              "reveal": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       }
     }

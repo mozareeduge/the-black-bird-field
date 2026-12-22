@@ -152,9 +152,10 @@
       "menu_close": "Close",
       "menu_back": "Field",
       "new_tab": "Opens in a new tab",
-      "browse_by_title": "Browse works by title",
-      "pause_birds": "Pause birds",
-      "resume_birds": "Resume birds",
+      "browse_by_title": "All {n} works by title",
+      "index": "Index",
+      "pause_birds": "Pause motion",
+      "resume_birds": "Resume motion",
       "work_loading": "Opening the work…",
       "work_unavailable": "The work didn’t open. Try the direct link or return to Works.",
       "citation_error": "The source couldn’t load. Read the paper directly or return to the poem.",
@@ -165,11 +166,11 @@
     "pages": {
       "home": {
         "description": "Explore writing, digital artworks and research by Mohammad Zare, who writes as Mozare.",
-        "share_alt": "A flock of black birds drifting across the field beside the title The Black Bird Field.",
+        "share_alt": "The title The Black Bird Field beside a rising current of short, broken ink strokes.",
         "title_lines": ["The Black", "Bird Field"],
         "lede": "Writing, digital artworks, and research by Mozare.",
-        "select_hint": "Select a red mark",
-        "all_works": "All works",
+        "select_hint": "Featured works, writing and research",
+        "all_works": "Explore the field of works",
         "marks": [
           { "label": "The Black Bird", "url": "/works/the-black-bird/" },
           { "label": "Power Outage", "url": "/works/power-outage/" },
@@ -179,36 +180,40 @@
       },
       "works": {
         "description": "Choose a work by Mozare, from a handwritten poem that draws itself to a grave search in Tehran.",
-        "share_alt": "A flock of black birds above the list of eight works.",
+        "share_alt": "The title Works beside a rising current of short, broken ink strokes.",
         "title_lines": ["Works"],
         "prev": { "label": "Field", "url": "/" },
         "next": { "label": "Practice", "url": "/practice/" }
       },
       "practice": {
         "description": "How a source becomes part of a poem in Ten Research Poems and The Black Bird.",
-        "share_alt": "Thin red lines radiating from a centre beside the title Research can return.",
+        "share_alt": "The title Research can return beside long red lines that loop away from a margin and back to it.",
         "kicker": ["PRACTICE", "01"],
         "title_lines": ["Research", "can return"],
-        "text": "A source grows too charged for a footnote. In Ten Research Poems it sits beside a poem, separated by a red line. In The Black Bird, the reader can follow it out of the scene and back again.",
+        "text": "A source grows too charged for a footnote.",
         "link": { "label": "Ten Research Poems", "url": "/writing/ten-research-poems/" },
         "prev": { "label": "Field", "url": "/" },
         "next": { "label": "The Black Bird", "url": "/works/the-black-bird/" },
-        "record_title": "The practice in full"
+        "record_title": "The practice in full",
+        "work_links": {"research": {"label": "The Black Bird", "url": "/works/the-black-bird/"}, "generation": {"label": "Grave-Machine", "url": "/works/grave-machine/"}, "interface": {"label": "Winter Road", "url": "/works/winter-road/"}},
+        "examples": {"research": {"kind": "source", "writing": "ten-research-poems", "labels": ["Source", "Line"], "note": "In Ten Research Poems it sits beside a poem, separated by a red line. In The Black Bird, the reader can follow it out of the scene and back again."}, "generation": {"kind": "rule", "labels": ["Rule", "Output"], "rule": [["model", "{pluralMass} {arrival:base}."], ["pick", "pluralMass=bodies | arrival=remain"]], "output": "bodies remain.", "link": {"label": "Grave-Machine", "url": "/works/grave-machine/"}}, "interface": {"kind": "notice", "labels": ["Notice", "Consequence"], "notice": "Reconnecting…", "consequence": ["Upload failed", "Sending the message failed", "Connection attempt failed", "Reconnecting…"], "link": {"label": "Unhappy Scenario", "url": "/works/unhappy-scenario/"}}}
       },
       "about": {
         "description": "Meet Mohammad Zare, the Iranian poet and researcher who writes as Mozare.",
-        "share_alt": "A thin red etching of a leaf-shaped form beside the name Mohammad Zare.",
-        "kicker": ["ABOUT", "MOZARE"],
-        "title_lines": ["Mohammad", "Zare"],
-        "text": "Mohammad Zare is an Iranian poet and researcher. He writes as Mozare. His work brings dramatic literature into the browser, where a reader’s actions can change the course of a poem.",
+        "share_alt": "The name Mozare, with Mohammad Zare, poet and researcher, beneath it, beside a winding band of close red lines.",
+        "kicker": ["ABOUT"],
+        "title_lines": ["Mozare"],
+        "text": "His work brings dramatic literature into the browser, where a reader’s actions can change the course of a poem.",
         "link": { "label": "Practice", "url": "/practice/" },
         "prev": { "label": "Field", "url": "/" },
         "next": { "label": "Contact", "url": "/contact/" },
-        "record_title": "Biography and records"
+        "record_title": "Biography and records",
+        "byline": "Mohammad Zare · poet and researcher",
+        "record_paragraphs": [2, 3]
       },
       "contact": {
         "description": "Contact Mozare about readings, exhibitions, publications, collaborations or research.",
-        "share_alt": "A ring of thin red rectangles beside the title Write to Mozare.",
+        "share_alt": "The words Write to Mozare beside a single red rule that ends early.",
         "kicker": ["CONTACT"],
         "title_lines": ["Write to", "Mozare"],
         "text": "For a reading, exhibition or publication, please include the title of the work, the venue and any dates you have in mind. Questions about the research are welcome.",
@@ -217,6 +222,7 @@
       },
       "missing": {
         "description": "This address may have changed. Look for the title in Works or return to the field.",
+        "share_alt": "The words The page is missing on plain paper.",
         "kicker": ["404", "THE BLACK BIRD FIELD"],
         "title_lines": ["The page", "is missing."],
         "text": "This address may have changed. Look for the title in Works or return to the field.",
@@ -225,11 +231,20 @@
       },
       "writing": {
         "description": "Read ten research poems by Mohammad Zare in Persian, with sources and an introductory note in English.",
-        "share_alt": "A red drawing of a glass frog beside the title of the poem."
+        "share_alt": "The titles The Glass Frog and قورباغه‌ی شیشه‌ای, from Ten Research Poems, beside a red dotted drawing of a glass frog."
       },
       "research": {
         "description": "How writers remade Nick Montfort’s Taroko Gorge, and what the surviving archive can tell us about their choices.",
-        "share_alt": "A lattice of thin red lines beside the title Taroko Gorge Ecosystem."
+        "share_alt": "The title Taroko Gorge Ecosystem beside a bundle of red lines that splits into branches.",
+        "reading_key": [{"n": "61", "label": "candidate addresses"}, {"n": "55", "label": "downloaded pages", "note": "47 hosted by Montfort"}, {"n": "48", "label": "entries", "note": "two collections"}],
+        "finding": "Two Polish remixes split the above and below lists into three each.",
+        "finding_works": ["Garaż w Tokio", "Oko na Donbas"],
+        "caveat_title": "Hosting caveat",
+        "caveat": "47 of the 55 downloaded pages sit on Montfort’s site, so any pattern here is first a pattern in what he chose to host and link.",
+        "measured_title": "Measured",
+        "measured": [{"n": "55", "label": "downloaded pages"}, {"n": "47", "label": "on Montfort’s site"}],
+        "provisional_title": "Provisional classification",
+        "provisional": "An early reading sorted the pages into eight kinds of transformation. Word lists could be extracted for only four works, so this is a working classification, not a measured result."
       }
     }
   }

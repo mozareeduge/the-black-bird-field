@@ -108,12 +108,12 @@ def _validate_optional_flight(data: dict, name: str) -> None:
 
 def _validate_work_flight(work: dict, name: str) -> None:
     """Optional work `flight` block: form, title_lines (1-2), intro, description, still (an existing image role),
-    image_alt, share_alt, related {label,url} and persian_line. Everything is optional; what is present must be well formed."""
+    image_alt, share_alt, before_entry, related {label,url} and persian_line. Everything is optional; what is present must be well formed."""
     flight = work.get("flight")
     if not flight:
         return
     where = f"{name}.flight"
-    for key in ("form", "intro", "description", "image_alt", "share_alt", "persian_line", "enter_label"):
+    for key in ("form", "intro", "description", "image_alt", "share_alt", "persian_line", "enter_label", "before_entry"):
         if key in flight:
             _nonempty(flight[key], f"{where}.{key}")
     if "title_lines" in flight:
@@ -129,6 +129,34 @@ def _validate_work_flight(work: dict, name: str) -> None:
     if flight.get("related"):
         _nonempty(flight["related"].get("label"), f"{where}.related.label")
         _check_flight_url(flight["related"].get("url", ""), f"{where}.related.url")
+
+
+SEE_WIDTHS = ("100", "83", "69", "65", "62", "57", "54", "48")
+SEE_PLACES = ("below", "below-in", "below-mid", "below-end", "right", "left")
+SEE_GROUNDS = ("night", "stage", "moss", "dusk", "sheet", "mist")
+
+
+def _validate_see_inside(work: dict, name: str) -> None:
+    """Optional `see_inside` block: intro plus frames. Image names are files in public/assets/<asset_slug>/."""
+    si = work.get("see_inside")
+    if not si:
+        return
+    where = f"{name}.see_inside"
+    frames = si.get("frames") or []
+    if not isinstance(frames, list):
+        raise ValueError(f"{where}.frames: expected a list")
+    folder = ROOT / "public" / "assets" / work["asset_slug"]
+    for i, frame in enumerate(frames):
+        loc = f"{where}.frames[{i}]"
+        for key in ("title", "caption", "alt", "image"):
+            _nonempty(frame.get(key), f"{loc}.{key}")
+        for key in ("image", "mobile_image", "full", "mobile_full"):
+            file = frame.get(key)
+            if file and (not re.fullmatch(r"[a-z0-9_-]+\.webp", file) or not (folder / file).is_file()):
+                raise ValueError(f"{loc}.{key}: no such image public/assets/{work['asset_slug']}/{file}")
+        for key, allowed in (("width", SEE_WIDTHS), ("place", SEE_PLACES), ("ground", SEE_GROUNDS)):
+            if frame.get(key) and frame[key] not in allowed:
+                raise ValueError(f"{loc}.{key}: one of {', '.join(allowed)}")
 
 
 def _nonempty(value, where: str) -> None:
@@ -213,6 +241,7 @@ def _validate_work(work: dict, path: Path) -> None:
         _nonempty(citation.get(key), f"{name}.citation.{key}")
     _validate_optional_flight(work, name)
     _validate_work_flight(work, name)
+    _validate_see_inside(work, name)
 
 
 def load_works() -> list[dict]:

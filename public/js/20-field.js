@@ -1,97 +1,80 @@
-/* Flight field: draws the flock (plate(0) of the design prototype) into [data-field] .flock and moves only the birds.
-   - Text and red marks never move. The flock is decorative (aria-hidden); every title is a plain link in the HTML.
-   - data-motion on [data-field]: "running" | "paused" | "reduced". CSS has no animation at all, so with JS off or
-     prefers-reduced-motion nothing ever moves; with reduced motion a still flock is drawn and no frame loop starts.
-   - Birds ease toward the pointer over 240 ms (exponential approach, so a new pointer position simply re-aims the
-     running transition: a new action interrupts the previous one) plus a slow idle drift.
-   - Hidden tab: the requestAnimationFrame loop is cancelled and data-motion becomes "paused"; it resumes when the tab is
-     visible again unless the visitor pressed "Pause birds". */
+/* Flight field: the ink drawing is already in the HTML. This only moves it.
+   - The nearest group follows the pointer by 3-6 px; the two behind it less and later. Text and marks never move.
+   - The requestAnimationFrame loop runs only while something is still travelling, and stops when settled.
+   - Off-screen, hidden tab, paused or reduced motion: still.
+   - On touch, a mark answers on press (no delay to navigation) and the near ink leans towards it.
+   data-motion on [data-field] mirrors the site state: "running" | "paused" | "reduced". */
 (function () {
   var field = document.querySelector('[data-field]');
-  if (!field) return;
-  var holder = field.querySelector('.flock');
-  var toggle = field.querySelector('[data-motion-toggle]');
-  if (!holder) return;
+  if (!field || !window.tbbfMotion) return;
+  var svgs = field.querySelectorAll('.ink-field svg');
+  // near, middle, far: how far it goes (screen px) and how late it arrives (ms)
+  var DEPTH = [['near', 6, 140], ['middle', 2.6, 300], ['far', 1.2, 460]];
+  var layers = [];
+  Array.prototype.forEach.call(svgs, function (svg) {
+    DEPTH.forEach(function (d) {
+      var g = svg.querySelector('[data-depth="' + d[0] + '"]');
+      if (g) layers.push({ g: g, svg: svg, reach: d[1], tau: d[2], x: 0, y: 0 });
+    });
+  });
+  var tx = 0, ty = 0, raf = 0, prev = 0, visible = true, state = 'on';
 
-  // ---- plate(0): 3,550 bird shapes on a 1440 x 940 frame, two tones (same seed and formulas as the prototype) ----------
-  function plate() {
-    var seed = 837;
-    function rnd() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
-    function gauss() { return rnd() + rnd() + rnd() + rnd() - 2; }
-    var sin = Math.sin, cos = Math.cos, p = '', q = '';
-    for (var i = 0; i < 3550; i++) {
-      var u = rnd(), t = u * 1.35 - 0.26, z = gauss(), x = 235 + t * 1310 + gauss() * 36,
-          y = 633 - 385 * t + 133 * sin(t * 5.7 + 0.3) + 47 * sin(t * 11.5 + 0.2),
-          b = 31 + 106 * Math.pow(sin(5 * t - 0.3), 2);
-      y += z * b + 20 * sin(t * 17 + 2 * z);
-      x += z * 36;
-      if (x < 570 && y < 560 || y > 866 || y < 90) continue;
-      var a = rnd() * 1.7 - 1.1, s = (0.7 + Math.pow(rnd(), 4) * 5.8) * (1 + 0.5 * z), h = 0.3 + rnd() * 0.8;
-      if (i % 181 === 0) s = 13;
-      var ca = cos(a), sa = sin(a);
-      var v = function (l, k) { return Math.round(x + s * (l * ca - k * sa)) + ' ' + Math.round(y + s * (l * sa + k * ca)) + ' '; };
-      var d = 'M' + v(-1, -h) + 'Q' + v(-0.32, -h * 0.8) + v(0, 0) + 'Q' + v(0.44, -h) + v(1, -h * 0.96) +
-              'Q' + v(0.34, -h * 0.41) + v(0, 0.41) + 'Q' + v(-0.44, -h * 0.75) + v(-1, -h) + 'Z';
-      if (i % 3) p += d; else q += d;
-    }
-    return [[q, '#716E63'], [p, '#161714']];
-  }
-
-  var layers = plate();
-  holder.innerHTML = layers.map(function (l) {
-    return '<svg viewBox="0 0 1440 940" focusable="false"><path fill="' + l[1] + '" d="' + l[0] + '"/></svg>';
-  }).join('');
-  var svgs = holder.querySelectorAll('svg');
-
-  // ---- motion state -------------------------------------------------------------------------------------------------
-  var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var reduced = !!(reduceMq && reduceMq.matches);
-  var userPaused = false, raf = 0, prev = 0, time = 0, tx = 0, ty = 0, X = 0, Y = 0;
-
-  function label() {
-    if (!toggle) return;
-    toggle.textContent = userPaused ? toggle.getAttribute('data-label-resume') : toggle.getAttribute('data-label-pause');
-    toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-  }
+  function able() { return state === 'on' && visible && !document.hidden; }
 
   function still() {
-    for (var i = 0; i < svgs.length; i++) svgs[i].style.transform = 'none';
+    if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+    layers.forEach(function (l) { l.x = l.y = 0; l.g.style.transform = ''; });
+    tx = ty = 0;
   }
 
   function frame(now) {
-    raf = requestAnimationFrame(frame);
-    var dt = prev ? Math.min(50, now - prev) : 16;
+    var dt = prev ? Math.min(50, now - prev) : 16, moving = false;
     prev = now;
-    time += dt * 0.00045;
-    var f = 1 - Math.exp(-dt / 240);
-    X += (tx - X) * f;
-    Y += (ty - Y) * f;
-    for (var i = 0; i < svgs.length; i++) {
-      var a = time * (1 + i * 0.36) + i;
-      svgs[i].style.transform = 'translate3d(' + (X * (20 + i * 19) + Math.sin(a) * 16).toFixed(2) + 'px,' +
-        (Y * 23 + Math.cos(a * 1.6) * 11).toFixed(2) + 'px,0) rotate(' + (Math.sin(a) * 1.3).toFixed(3) + 'deg)';
-    }
+    layers.forEach(function (l) {
+      var box = l.svg.getBoundingClientRect();
+      if (!box.width) return; // the other breakpoint's drawing
+      var f = 1 - Math.exp(-dt / l.tau), unit = l.svg.viewBox.baseVal.width / box.width;
+      var gx = tx * l.reach, gy = ty * l.reach * 0.7;
+      l.x += (gx - l.x) * f;
+      l.y += (gy - l.y) * f;
+      if (Math.abs(gx - l.x) > 0.05 || Math.abs(gy - l.y) > 0.05) moving = true;
+      else { l.x = gx; l.y = gy; }
+      l.g.style.transform = 'translate(' + (l.x * unit).toFixed(2) + 'px,' + (l.y * unit).toFixed(2) + 'px)';
+    });
+    raf = moving ? window.requestAnimationFrame(frame) : 0;
+  }
+
+  function aim(clientX, clientY) {
+    if (!able()) return;
+    tx = Math.max(-1, Math.min(1, clientX / window.innerWidth * 2 - 1));
+    ty = Math.max(-1, Math.min(1, clientY / window.innerHeight * 2 - 1));
+    if (!raf) { prev = 0; raf = window.requestAnimationFrame(frame); }
   }
 
   function sync() {
-    var run = !reduced && !userPaused && !document.hidden;
-    field.setAttribute('data-motion', reduced ? 'reduced' : (run ? 'running' : 'paused'));
-    if (run && !raf) { prev = 0; raf = requestAnimationFrame(frame); }
-    else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
-    if (reduced) still();
+    field.setAttribute('data-motion', state === 'reduced' ? 'reduced' : (able() ? 'running' : 'paused'));
+    if (!able()) still();
   }
 
-  window.addEventListener('pointermove', function (e) {
-    tx = e.clientX / window.innerWidth - 0.5;
-    ty = e.clientY / window.innerHeight - 0.5;
+  window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') aim(e.clientX, e.clientY); }, { passive: true });
+  field.addEventListener('focusin', function (e) {
+    var a = e.target.closest('a.mark');
+    if (a && a.matches(':focus-visible')) { var r = a.getBoundingClientRect(); aim(r.left + r.width / 2, r.top + r.height / 2); }
+  });
+  field.addEventListener('pointerdown', function (e) {
+    var a = e.target.closest('a.mark');
+    if (!a) return;
+    a.setAttribute('data-pressed', '');
+    if (e.pointerType === 'touch') aim(e.clientX, e.clientY);
   }, { passive: true });
-  document.addEventListener('visibilitychange', sync);
-  if (toggle) toggle.addEventListener('click', function () { userPaused = !userPaused; label(); sync(); });
-  if (reduceMq) {
-    var onReduce = function (e) { reduced = e.matches; sync(); };
-    if (reduceMq.addEventListener) reduceMq.addEventListener('change', onReduce); else if (reduceMq.addListener) reduceMq.addListener(onReduce);
+  function release() {
+    field.querySelectorAll('a[data-pressed]').forEach(function (a) { a.removeAttribute('data-pressed'); });
   }
-
-  label();
-  sync();
+  ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, release, { passive: true }); });
+  window.addEventListener('pageshow', function () { release(); });
+  document.addEventListener('visibilitychange', sync);
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) { visible = entries[entries.length - 1].isIntersecting; sync(); }).observe(field);
+  }
+  window.tbbfMotion.subscribe(function (s) { state = s; sync(); });
 })();

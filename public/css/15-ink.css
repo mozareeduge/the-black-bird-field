@@ -1,0 +1,40 @@
+/* Broken ink, shared by every page. Containers (.ink-field, .ink-drawing) are placed and sized by the page's own CSS.
+   Everything has its final geometry at 0 ms and is complete without JavaScript. Only [data-depth] groups (field) and
+   [data-role="near"] paths (drawings) ever move or fade; letterforms never move; nothing loops. */
+
+.ink-field,.ink-drawing{display:block;pointer-events:none}
+.ink-field svg,.ink-drawing svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.ink-field svg.ink-touch,.ink-drawing svg.ink-touch{display:none}
+@media (max-width:860px){
+  .ink-field svg.ink-wide,.ink-drawing svg.ink-wide{display:none}
+  .ink-field svg.ink-touch,.ink-drawing svg.ink-touch{display:block}
+}
+.ink-drawing path{fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round}
+
+/* arrival (100-420 ms): the near family comes from a pale resting state to full density. 15-ink.js sets
+   <html data-arrived> afterwards, and at once on history restore, so it never plays twice. */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-arrived]):not([data-motion="paused"]) .ink-drawing path[data-role="near"],
+  html:not([data-arrived]):not([data-motion="paused"]) .ink-field [data-depth="near"]{animation:ink-arrive 320ms cubic-bezier(.2,.6,.3,1) 100ms backwards}
+  html:not([data-arrived]):not([data-motion="paused"]) :is(.lede){animation:ink-settle 320ms ease-out 100ms backwards}
+
+  /* one response to pointer, focus or touch: 15-ink.js sets data-near and --near-x / --near-y */
+  html[data-motion="on"] .ink-drawing path[data-role="near"]{transition:transform .26s cubic-bezier(.2,.6,.3,1),opacity .26s ease-out}
+  html[data-motion="on"] .ink-drawing[data-near] path[data-role="near"]{transform:translate(var(--near-x,3px),var(--near-y,-2px));opacity:1}
+}
+@keyframes ink-arrive{from{opacity:.24;transform:translate(-3px,2px)}}
+@keyframes ink-settle{from{opacity:.8}}
+
+/* the pause control needs JavaScript, and has nothing to do when the visitor asks for reduced motion */
+html:not([data-motion]) [data-motion-toggle],html[data-motion="reduced"] [data-motion-toggle]{display:none}
+
+/* cross-document view transitions: a progressive enhancement. The ground crossfades, the masthead stays in register.
+   Off under reduced motion here, and under "Pause motion" in 05-motion.js (skipTransition). */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:masthead}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+  ::view-transition-group(masthead){animation:none}
+  ::view-transition-old(masthead){display:none}
+  ::view-transition-new(masthead){animation:none}
+}

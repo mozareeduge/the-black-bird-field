@@ -109,7 +109,52 @@
     "intro": "A public grave search in Tehran gives this work its name. Follow the relations that gather around a burial record.",
     "description": "A public grave search in Tehran gives this work its name. Follow the relations that gather around a burial record.",
     "still": "poster",
-    "image_alt": "A grave-search result places a burial record among related entries.",
-    "share_alt": "DeadSearch: A grave-search result places a burial record among related entries."
+    "image_alt": "The DeadSearch screen: a diagram of boxes labelled in English and Persian and joined by arrows, with BURIAL near the centre.",
+    "share_alt": "The title DeadSearch beside an open ring of red hatched panels with two lines pointing inward.",
+    "before_entry": "English and Persian; identifiers in monospace."
+  },
+  "see_inside": {
+    "intro": "Read the BURIAL volume, see one procedure unfold into lines, then take BURIAL away and see what stands in its place.",
+    "frames": [
+      {
+        "title": "Inside a volume",
+        "caption": "Clicking a volume approaches it: identifier and Persian name, two lines of arithmetic and four computed numbers.",
+        "alt": "The BURIAL panel with its Persian name, two formulas ending in 23/36, and Degree 3, Betweenness 0.639, PageRank 0.069, Harmonic 0.574.",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "The BURIAL panel with its Persian name, two formulas and four numbers, among neighbouring boxes.",
+        "full": "view-burial-desktop.webp",
+        "mobile_full": "view-burial-mobile.webp",
+        "width": "54",
+        "place": "right",
+        "ground": "mist"
+      },
+      {
+        "title": "routing unfolded",
+        "caption": "From SECTION or ROUTE_TARGET, the found procedure routing(part) unfolds into exactly 176 parallel lines, one carrying a coordinate on to window.open, with default: below and empty space.",
+        "alt": "A block of fine parallel lines with one darker line across the middle, labelled routing(part) on the left, a coordinate and window.open on the right, default: below.",
+        "image": "view-routing-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "routing(part) and a coordinate with window.open above a block of fine parallel lines, with default: below.",
+        "full": "view-routing-desktop.webp",
+        "mobile_full": "view-routing-mobile.webp",
+        "width": "100",
+        "place": "below",
+        "ground": "mist"
+      },
+      {
+        "title": "BURIAL removed",
+        "caption": "An opened structure: the volume disappears and only 23/36 stands where it was, the model falling into three parts of five, three and one entities.",
+        "alt": "The whole model with the BURIAL volume gone. 23/36 stands in the gap and arrows from the neighbours still point toward it.",
+        "image": "view-removed-desktop.webp",
+        "mobile_image": "see-3-mobile.webp",
+        "mobile_alt": "The model stacked vertically with BURIAL gone: 23/36 stands between groups of five, three and one boxes.",
+        "full": "view-removed-desktop.webp",
+        "mobile_full": "view-removed-mobile.webp",
+        "width": "100",
+        "place": "below-mid",
+        "ground": "mist"
+      }
+    ]
   }
 }

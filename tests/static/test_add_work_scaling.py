@@ -46,9 +46,11 @@ def _build(clone):
 
 def _check(dist, new_slugs, total):
     works = BeautifulSoup((dist / 'works/index.html').read_text(encoding='utf8'), 'html.parser')
-    idx = works.select_one('nav[aria-label="Browse works by title"]')
+    idx = works.select_one(f'details.title-index nav[aria-label="All {total} works by title"]')
     assert idx, 'Works lost its static index'
     hrefs = [a['href'] for a in idx.find_all('a')]
+    names = [a.get_text().strip() for a in idx.find_all('a')]
+    assert names == sorted(names, key=str.casefold), f'The title list must stay alphabetical: {names}'
     assert len(hrefs) == total, f'The works index should list {total} works after adding some, found {len(hrefs)}'
     home = BeautifulSoup((dist / 'index.html').read_text(encoding='utf8'), 'html.parser')
     assert len(home.select('a.mark')) == 4, 'Home keeps exactly four fixed red marks however many works exist'

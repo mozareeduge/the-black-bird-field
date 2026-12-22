@@ -4,25 +4,32 @@ Stable signature (build.py calls it once per work, in order; returns (output_pat
 
     render_work(site, works, w) -> ('works/<slug>/index.html', html)     '/works/<slug>/'   current='works'
 
-Page = the Flight screen, then a quieter record.
+Page = the first screen, "See inside", then a quieter record.
 
-Flight screen (section.screen.screen-work)
-    kicker "NN / FORM · 2026", ONE h1 (line 1 roman, line 2 italic), the still (a link to the work, accessible name
-    "Enter <title>") with the work's etching behind it, the introduction, "Enter the work ↗" (+ an optional related
-    link, + an optional Persian line), then footer "← Works" and the next work ("Field →" after the last one).
+First screen (section.screen.screen-work)
+    kicker "NN / FORM · 2026", ONE h1 (+ an optional Persian line on the title's baseline), the work's red ink drawing
+    (flight.ink; a work without one gets the old etching), the introduction, the "before entry" line, one marked action
+    ("Enter the work ↗"), then "See inside ↓", "Record ↓" and an optional related link. No screenshot.
+See inside (section.see, only when the manifest has see_inside.frames)
+    Real figures. Each frame: image (+ mobile_image below 861px), title, caption, "Full image" (a plain link to the file;
+    public/js/30-viewer.js opens it in a dialog). A frame with reveal is inside a closed <details>.
 Record (section.work-record)
-    Everything else in the manifest, in the same typography: context, reading conditions, the three views (lazy),
-    optional annex, edition and identity, citation, repository link.
+    Context, reading conditions, optional annex, edition and identity, citation, repository link. A work without
+    see_inside still shows its three views here.
 
-Copy: w['flight'] (optional) holds the Flight copy; without it the page falls back to title / form / summary /
-feature_image, so a freshly scaffolded work still builds. Keys (all optional):
+Copy: w['flight'] (optional) holds the first-screen copy; without it the page falls back to title / form / summary,
+so a freshly scaffolded work still builds. Keys (all optional):
     form            kicker form, sentence case ("Hypergraph research poem"); shown uppercase, used as JSON-LD genre
     title_lines     1-2 strings, the two display lines ("The Black", "Bird")
     intro           the introduction under the title          description   <meta description> (default meta_description)
-    still           image role shown on the screen            image_alt     description of the still
+    before_entry    one line above the action: what to know before entering
+    still           image role used for sharing and JSON-LD   image_alt     description of that still
     related         {label, url}  one extra red link          persian_line  a Persian line shown rtl with lang=fa
     share_alt       description of the share image (must contain the title)        enter_label  default "Enter the work"
-Paper: document(paper=work_paper(order)). The editor preview (public/admin/preview-render.js) mirrors this module.
+w['see_inside'] (optional): {intro, frames:[{title, caption, alt, image, mobile_image, mobile_alt, mobile_caption, full,
+    mobile_full, note, width, place, ground, reveal}]}. File names are inside public/assets/<asset_slug>/.
+Paper: document(paper=work_paper(order)). The editor preview (public/admin/preview-render.js) mirrors this module; it
+reads the drawings from public/admin/drawings.json, which src/build.py rewrites from flight.ink.
 """
 from __future__ import annotations
 
@@ -33,11 +40,12 @@ from pathlib import Path
 
 from renderers import esc, fa_runs
 
+from . import ink
 from .art import etch_svg
-from .base import NEW_TAB, document, footer_nav, kern_w, link, page_title, share, work_paper
+from .base import document, footer_nav, kern_w, link, page_title, share, work_paper
 
 PUBLIC = Path(__file__).resolve().parents[2] / "public"
-LONG_LINE = 9  # a title line this long is set a little smaller so it never reaches the etching beside it
+LONG_LINE = 9  # a title line this long is set a little smaller so it stays inside the copy column
 
 
 @lru_cache(maxsize=None)
@@ -82,6 +90,7 @@ def flight_copy(w: dict) -> dict:
         "related": fl.get("related"),
         "persian": fl.get("persian_line"),
         "enter": fl.get("enter_label") or "Enter the work",
+        "before": fl.get("before_entry"),
         "share_alt": fl.get("share_alt"),
     }
 
@@ -103,12 +112,55 @@ def _kicker(w: dict, form: str) -> str:
             f'<span class="ky">{sep.format("·")}<span>{esc(w["year"])}</span></span></p>')
 
 
-def _still(w: dict, c: dict, prefix: str) -> str:
-    src = f"{prefix}assets/{w['asset_slug']}/{c['still']}-desktop.webp"
-    img = (f'<img src="{esc(src)}" alt="{esc(c["image_alt"])}"{_size_attrs(w["asset_slug"], c["still"])} '
+def _dims(asset: str, name: str) -> str:
+    size = image_size(str(PUBLIC / "assets" / asset / name))
+    return f' width="{size[0]}" height="{size[1]}"' if size else ""
+
+
+def _frame(w: dict, f: dict, prefix: str) -> str:
+    asset = w["asset_slug"]
+    base = f"{prefix}assets/{asset}/"
+    image, mobile = f["image"], f.get("mobile_image") or f["image"]
+    source = ""
+    if mobile != image:
+        source = f'<source media="(max-width:860px)" srcset="{esc(base + mobile)}"{_dims(asset, mobile)}>'
+    narrow_alt = f' data-alt-narrow="{esc(f["mobile_alt"])}"' if f.get("mobile_alt") else ""
+    img = (f'<img src="{esc(base + image)}" alt="{esc(f["alt"])}"{narrow_alt}{_dims(asset, image)} '
            f'loading="lazy" decoding="async">')
-    return (f'<a class="work-still" href="{esc(w["live_url"])}" target="_blank" rel="noopener noreferrer">'
-            f'<span class="sr-only">Enter {esc(w["title"])} ({NEW_TAB}) </span>{img}</a>')
+    note = f'<p class="see-note">{esc(f["note"])}</p>' if f.get("note") else ""
+    if f.get("mobile_caption"):
+        caption = (f'<p class="cap-wide">{fa_runs(esc(f["caption"]))}</p>'
+                   f'<p class="cap-narrow">{fa_runs(esc(f["mobile_caption"]))}</p>')
+    else:
+        caption = f'<p>{fa_runs(esc(f["caption"]))}</p>'
+    full = f.get("full") or image
+    mobile_full = f.get("mobile_full") or full
+    narrow_full = f' data-zoom-narrow="{esc(base + mobile_full)}"' if mobile_full != full else ""
+    zoom = (f'<a class="see-full" href="{esc(base + full)}" data-zoom{narrow_full} data-zoom-title="{esc(f["title"])}">'
+            f'Full image<span class="sr-only">: {esc(f["title"])}</span></a>')
+    return (f'<figure><picture>{source}{img}</picture><figcaption><h3>{esc(f["title"])}</h3>{note}{caption}{zoom}'
+            f'</figcaption></figure>')
+
+
+def _see_inside(w: dict, prefix: str) -> str:
+    si = w.get("see_inside") or {}
+    frames = si.get("frames") or []
+    if not frames:
+        return ""
+    rows = []
+    for f in frames:
+        ground = f" g-{f['ground']}" if f.get("ground") else ""
+        layout = f"see-item w{f.get('width') or '100'} p-{f.get('place') or 'below'}"
+        figure = _frame(w, f, prefix)
+        if f.get("reveal"):
+            item = (f'<details class="{esc(layout)}"><summary><span class="see-show">Show the ending</span> '
+                    f'<span class="see-reveal-title">{esc(f["title"])}</span></summary>{figure}</details>')
+        else:
+            item = f'<div class="{esc(layout)}">{figure}</div>'
+        rows.append(f'<div class="see-row{esc(ground)}">{item}</div>')
+    intro = f'<p class="see-intro">{esc(si["intro"])}</p>' if si.get("intro") else ""
+    return (f'<section class="see" id="see-inside" aria-labelledby="see-title"><div class="see-head">'
+            f'<h2 class="kicker" id="see-title">See inside</h2>{intro}</div>{"".join(rows)}</section>')
 
 
 def _view(w: dict, v: dict, prefix: str) -> str:
@@ -116,6 +168,15 @@ def _view(w: dict, v: dict, prefix: str) -> str:
     img = (f'<img src="{esc(base)}" alt="{esc(v["alt"])}"{_size_attrs(w["asset_slug"], v["role"])} loading="lazy" decoding="async">')
     return (f'<li class="record-view"><figure>{img}<figcaption><span class="view-no">{esc(v["number"])}</span>'
             f'<h3>{esc(v["title"])}</h3><p>{fa_runs(esc(v["text"]))}</p></figcaption></figure></li>')
+
+
+def _views(w: dict, prefix: str) -> str:
+    """The three selected views: only for a work that has no "See inside" frames yet."""
+    if (w.get("see_inside") or {}).get("frames"):
+        return ""
+    views = "".join(_view(w, v, prefix) for v in w["views"]["items"])
+    return (f'<div class="record-block record-views"><div class="rb-head"><p class="kicker"><span>Selected views</span></p><h2>{esc(w["views"]["title"])}</h2></div>'
+            f'<div class="rb-body"><p class="views-intro">{esc(w["views"]["intro"])}</p><ol class="views">{views}</ol></div></div>')
 
 
 def _links(items, prefix: str) -> str:
@@ -131,7 +192,6 @@ def _record(site: dict, w: dict, prefix: str) -> str:
         note = f'<p class="note">{esc(c["note"])}</p>' if c["note"] else ""
         return f'<li><span class="step">{esc(c["label"])}</span><p>{esc(c["title"])}</p>{note}</li>'
     conds = "".join(cond(c) for c in w["prelude"]["items"])
-    views = "".join(_view(w, v, prefix) for v in w["views"]["items"])
     def block(cls: str, kick: str, h2: str, body: str) -> str:
         return f'<div class="record-block {cls}"><div class="rb-head">{kick}{h2}</div><div class="rb-body">{body}</div></div>'
     annex = ""
@@ -156,8 +216,7 @@ def _record(site: dict, w: dict, prefix: str) -> str:
         block("record-context", f'<p class="kicker"><span>Record</span>{slash}<span>Context</span></p>',
               f'<h2 id="record-title">{esc(ctx["title"])}</h2>', f'<div class="prose">{paras}</div>{coda}{_links(ctx.get("links", []), prefix)}'),
         block("record-conditions", f'<p class="kicker"><span>{esc(w["prelude"]["label"])}</span></p>', "", f"<ol>{conds}</ol>"),
-        (f'<div class="record-block record-views"><div class="rb-head"><p class="kicker"><span>Selected views</span></p><h2>{esc(w["views"]["title"])}</h2></div>'
-         f'<div class="rb-body"><p class="views-intro">{esc(w["views"]["intro"])}</p><ol class="views">{views}</ol></div></div>'),
+        _views(w, prefix),
         annex,
         block("record-id", '<p class="kicker"><span>Edition and access</span></p>', "<h2>Work identity</h2>", f"<dl>{dl}</dl>"),
     ]
@@ -170,16 +229,22 @@ def render_work(site: dict, works: list[dict], w: dict):
     nxt = works[w["order"]] if w["order"] < len(works) else None
     foot = footer_nav(prefix, ("Works", "/works/"), (nxt["title"], f"/works/{nxt['slug']}/") if nxt else ("Field", "/"))
 
-    actions = link(w["live_url"], c["enter"], prefix=prefix, cls="red-link")
+    actions = link(w["live_url"], c["enter"], prefix=prefix, cls="red-link work-enter")
+    see = _see_inside(w, prefix)
+    more = link("#see-inside", "See inside", prefix=prefix, arrow="↓", cls="work-jump") if see else ""
+    more += link("#record-title", "Record", prefix=prefix, arrow="↓", cls="work-jump")
     if c["related"]:
-        actions += link(c["related"]["url"], c["related"]["label"], prefix=prefix, cls="red-link")
+        more += link(c["related"]["url"], c["related"]["label"], prefix=prefix, cls="red-link")
     persian = f'<p class="work-fa" lang="fa" dir="rtl">{esc(c["persian"])}</p>' if c["persian"] else ""
-    art = f'<div class="work-art" aria-hidden="true">{etch_svg((w["order"] - 1) % 9)}</div>'
+    before = f'<p class="work-before">{esc(c["before"])}</p>' if c["before"] else ""
+    art = ink.drawing_html(w["slug"]) or etch_svg((w["order"] - 1) % 9)
     screen = (
         f'<section class="screen screen-work">{_kicker(w, c["form"])}'
-        f'<div class="work-top">{_title_html(w, c["lines"])}<div class="work-media">{art}{_still(w, c, prefix)}</div></div>'
-        f'<div class="lede"><p>{esc(c["intro"])}</p></div><div class="actions">{actions}</div>{persian}</section>')
-    main = screen + _record(site, w, prefix)
+        f'<div class="work-head">{_title_html(w, c["lines"])}{persian}</div>'
+        f'<div class="work-media" aria-hidden="true">{art}</div>'
+        f'<div class="lede"><p>{esc(c["intro"])}</p></div>{before}'
+        f'<div class="actions">{actions}</div><div class="work-more">{more}</div></section>')
+    main = screen + see + _record(site, w, prefix)
 
     out = f"works/{w['slug']}/index.html"
     still_url = f"{site['site_origin']}/assets/{w['asset_slug']}/{c['still']}-desktop.webp"

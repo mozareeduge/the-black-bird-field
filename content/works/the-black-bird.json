@@ -132,6 +132,35 @@
       "label": "Poems",
       "url": "/writing/ten-research-poems/"
     },
-    "share_alt": "The Black Bird: A network of names and objects beside a reading pane on a black screen."
+    "share_alt": "The title The Black Bird in light ink on black beside red looped knots joined by curving lines.",
+    "before_entry": "English, with source-language Name Objects."
+  },
+  "see_inside": {
+    "intro": "A short mapping note sits in the reading pane, then the same moment pulls back to show the note's object lit among the others.",
+    "frames": [
+      {
+        "title": "Mapping note",
+        "caption": "A local poetic surface remains linked to the wider relation field.",
+        "alt": "The reading pane shows the note A Black Ring Around the Corpse in four italic lines, with ring, corpse and forensic pathology underlined.",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "The note A Black Ring Around the Corpse in four italic lines, with ring, corpse and forensic pathology underlined.",
+        "full": "view-midpoint-desktop.webp",
+        "width": "65",
+        "place": "right"
+      },
+      {
+        "title": "Among the objects",
+        "caption": "The same note beside the field. Black Ring and its neighbours stay lit while the other objects dim.",
+        "alt": "The full screen: on the left a dim network with Black Ring, Black Bird, Corpse and Forensic lit and a small label open; on the right the same note.",
+        "image": "view-midpoint-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "Part of the field: Black Ring, Black Bird, Corpse and Forensic are lit, with a small label open beside Black Ring.",
+        "mobile_caption": "The field around the same note. Black Ring and its neighbours stay lit while the other objects dim.",
+        "full": "view-midpoint-desktop.webp",
+        "width": "100",
+        "place": "below-end"
+      }
+    ]
   }
 }

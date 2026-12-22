@@ -13,9 +13,9 @@
   color-scheme:light;
 
   /* type families (web fonts are self-hosted, see 05-fonts.css; the fallbacks are metric-reasonable system faces) */
-  --f-display:"Bodoni Moda","Bodoni 72",Didot,"Bodoni MT","Playfair Display",Georgia,serif;
-  --f-serif:"Cormorant Garamond",Garamond,"EB Garamond","Iowan Old Style",Georgia,serif;
-  --f-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-display:"Bodoni Moda","Bodoni Fallback","Bodoni 72",Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --f-serif:"Cormorant Garamond","Cormorant Fallback",Garamond,"EB Garamond","Iowan Old Style",Georgia,serif;
+  --f-sans:"DM Sans","DM Sans Fallback",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --f-fa:"Vazirmatn",Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif;
 
@@ -29,7 +29,7 @@
   --t-nav:clamp(16px,1.18vw,17px);
   --t-wordmark:19px;
   --t-foot:clamp(16px,1.25vw,18px);
-  --t-kicker:clamp(12px,.97vw,14px);
+  --t-kicker:clamp(13px,.97vw,14px);
 
   /* space and grid */
   --margin:58px;
@@ -61,7 +61,7 @@
     --t-nav:16px;
     --t-wordmark:15px;
     --t-foot:15px;
-    --t-kicker:12px;
+    --t-kicker:13px;
     --sp-5:48px;
     --sp-6:64px;
   }

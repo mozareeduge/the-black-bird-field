@@ -1,21 +1,18 @@
-# Motion and static-fallback contract — v08.1
+# Motion and static-fallback contract
 
-Motion exists to exhibit temporal behavior that a still cannot carry. It is evidence of the work's duration, not ambient portfolio animation.
+## What moves now (Ink)
 
-## Surface boundary
+The only motion is in the ink, drawn as inline SVG and moved by CSS and small scripts:
 
-Allowed moving surfaces:
+- **Arrival.** The near strokes come to full density once, about 100–420 ms. It does not replay on Back.
+- **Pointer, focus, touch.** Only near strokes respond, by a few pixels. In the field the two groups behind move less and later.
+- **Page change.** A short crossfade where the browser supports it.
 
-- selected Home work preview;
-- project-page hero.
+Letterforms never move. Nothing loops. Scripts read one state, `<html data-motion="on|paused|reduced">`. "Pause motion" is remembered in `localStorage` (`tbbf-motion`). Reduced motion applies from first paint. Nothing moves in a hidden tab. Without JavaScript the drawings are complete.
 
-Still-only surfaces:
+## Video loops (kept, not shown)
 
-- Home feature sequence;
-- Works thumbnails;
-- project Selected Views;
-- Practice figures;
-- About and Contact.
+No page plays video. The loop files and the `motion` blocks in the work records remain, and the build still checks them: an enabled block must have its files. Motion exists to show temporal behaviour a still cannot carry; if a loop returns to a page, the contract below applies.
 
 ## Delivery contract
 
@@ -24,7 +21,7 @@ Still-only surfaces:
 - Current loop target: approximately 10 seconds.
 - Maximum file budget encoded in source validator: 1.5 MB per file.
 - Poster is visible before video and remains the semantic fallback.
-- Home loads only the selected work's video source.
+- A page loads only the video source it shows.
 - Reduced Motion / Save Data / no-JS / media failure never removes access or meaning.
 
 ## Per-work temporal grammar

@@ -115,7 +115,35 @@
     "intro": "Burial and paperwork share a screen. A quieter record follows the poem as it takes shape in two languages.",
     "description": "Burial and paperwork share a screen. A quieter record follows the poem as it takes shape in two languages.",
     "still": "view-midpoint",
-    "image_alt": "A bilingual poem unfolds alongside a burial record.",
-    "share_alt": "Grave-Machine: A bilingual poem unfolds alongside a burial record."
+    "image_alt": "The Grave-Machine screen: a small runtime record in the left column and four generated lines in English in the right, beginning “bodies remain.”",
+    "share_alt": "The title Grave-Machine in light ink on a dark ground beside red bands of lines on both sides of a narrow divide.",
+    "before_entry": "English / Persian."
+  },
+  "see_inside": {
+    "intro": "One generated line is shown with the record of how it was picked, then the record and the growing poem side by side.",
+    "frames": [
+      {
+        "title": "An event and its trace",
+        "caption": "The runtime field names the flow, the model and the words picked for event 0004. The same line stands first on the generated surface.",
+        "alt": "Phone rendering: a trace list for event 0004 ending in “papers return.”, above four lines of the poem that begin with “papers return.”",
+        "image": "see-1-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "full": "view-midpoint-mobile.webp",
+        "note": "Phone rendering",
+        "width": "48",
+        "place": "right"
+      },
+      {
+        "title": "Accumulation",
+        "caption": "Recurrence becomes visible across a temporary field of lines.",
+        "alt": "Desktop screen, cropped to its two columns: a small runtime record in the left column and four generated lines in the right, beginning “bodies remain.”",
+        "image": "see-2-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "Four lines on the generated surface, beginning “bodies remain.”",
+        "full": "view-midpoint-desktop.webp",
+        "width": "83",
+        "place": "below"
+      }
+    ]
   }
 }

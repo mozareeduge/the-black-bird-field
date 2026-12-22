@@ -1,7 +1,7 @@
 """Flight acceptance contract. Reads the BUILT site (DIST) and content JSON, never internal Python functions.
 
 Hooks these tests rely on (also listed in the lane report):
-  [data-field] (+ data-motion), [data-motion-toggle], nav[aria-label="Browse works by title"], a.mark,
+  [data-field] (+ data-motion), [data-motion-toggle], details.title-index nav[aria-label="All 8 works by title"], a.mark,
   [data-source-open], dialog#source-01, [data-menu-open], dialog#site-menu, nav[aria-label="Primary"], main#main-ish.
 """
 import hashlib, json, re, subprocess
@@ -14,7 +14,7 @@ from PIL import Image
 
 import flight_spec as S
 from support import (DIST, ROOT, FIXTURES, ORIGIN, html_of, soup_of, squash, text_of, norm_href, links, find_link,
-                     primary_nav, is_persian, effective_attr, jsonld_nodes, types_of, as_list, page_path)
+                     main_of, primary_nav, is_persian, effective_attr, jsonld_nodes, types_of, as_list, page_path)
 
 WORK_BY_ROUTE = {w['route']: w for w in S.WORKS}
 NOT_FOUND = DIST / '404.html'
@@ -163,29 +163,52 @@ def test_home_copy_and_red_marks():
     s = soup_of('/'); main = s.find('main'); t = squash(main.get_text(' '))
     assert squash(text_of(s.h1)) == squash(S.HOME['h1']), f'Home h1 should read "The Black Bird Field", found {text_of(s.h1)!r}'
     assert squash(S.HOME['tagline']) in t, 'Home tagline is missing'
-    assert squash(S.HOME['select']) in t, 'Home must say "Select a red mark"'
+    assert squash(S.HOME['select']) in t, f'Home must carry the caption "{S.HOME["select"]}"'
+    lst = main.select_one('details.title-index')
+    assert lst and squash(lst.summary.get_text()) == squash(S.HOME['title_list']), f'Home needs the title list "{S.HOME["title_list"]}"'
+    assert_title_list(lst, '/')
+    foot = main.find('footer')
+    assert find_link(foot, '/', 'Writing', S.WRITING, exact=True) and find_link(foot, '/', 'Research', S.RESEARCH, exact=True), 'Home needs its own Writing and Research links'
     marks = main.select('a.mark')
     assert [(squash(a.get_text()), norm_href('/', a['href'])) for a in marks] == [(squash(n), h) for n, h in S.HOME_MARKS], \
         f'Home must have exactly four red marks (a.mark) in this order with these targets: {S.HOME_MARKS}. Found: {[(text_of(a), a["href"]) for a in marks]}'
-    assert find_link(main, '/', S.HOME['all_works'], '/works/'), 'Home needs the link "All works →" going to /works/'
+    assert find_link(main, '/', S.HOME['all_works'], '/works/'), 'Home needs the link "Explore the field of works →" going to /works/'
     assert s.select_one('[data-field]'), 'Home needs the field element [data-field]'
     tog = s.select_one('[data-motion-toggle]')
-    assert tog and squash(tog.get_text()).startswith(squash('Pause birds')), 'Home needs the motion control [data-motion-toggle] reading "Pause birds"'
+    assert_motion_control(tog)
+
+
+def assert_motion_control(tog):
+    assert tog and squash(tog.get_text()) == squash(S.PAUSE), f'The motion control [data-motion-toggle] must read "{S.PAUSE}"'
+    assert tog.get('data-label-pause') == S.PAUSE and tog.get('data-label-resume') == S.RESUME, f'The control must carry the labels "{S.PAUSE}" / "{S.RESUME}"'
+
+
+def assert_title_list(details, route):
+    """The native list: named, alphabetical, every work once, catalogue numbers retained."""
+    nav = details.select_one(f'nav[aria-label="{S.WORKS_PAGE["index_label"]}"]')
+    assert nav, f'{route}: the title list needs <nav aria-label="{S.WORKS_PAGE["index_label"]}"> that works without JavaScript'
+    want = sorted(S.WORKS, key=lambda w: w['title'].casefold())
+    rows = nav.select('ol > li')
+    got = [(squash(li.select_one('.no').get_text()), squash(li.a.get_text()), norm_href(route, li.a['href'])) for li in rows]
+    assert got == [(w['num'], squash(w['title']), w['route']) for w in want], f'{route}: the list must be alphabetical with catalogue numbers. Found {got}'
+    assert len(nav.find_all('a')) == len(want), f'{route}: the list holds links other than the eight works'
 
 
 def test_works_index_copy_and_static_index():
     s = soup_of('/works/'); main = s.find('main')
     assert squash(text_of(s.h1)) == 'Works', f'/works/ h1 should be "Works", found {text_of(s.h1)!r}'
-    idx = main.select_one('nav[aria-label="Browse works by title"]')
-    assert idx, 'Works needs a static index <nav aria-label="Browse works by title"> that works without JavaScript'
-    got = [(squash(a.get_text()), norm_href('/works/', a['href'])) for a in idx.find_all('a')]
-    assert got == [(squash(w['title']), w['route']) for w in S.WORKS], f'The static index should list the eight works in order. Found {got}'
+    lst = main.select_one('details.title-index')
+    assert lst and squash(lst.summary.get_text()) == squash(S.WORKS_PAGE['index_control']), 'Works needs the "Index" control beside the heading'
+    assert_title_list(lst, '/works/')
+    marks = [(squash(a.get_text()), norm_href('/works/', a['href'])) for a in main.select('a.mark')]
+    assert marks == [(squash(w['title']), w['route']) for w in S.WORKS], f'The field marks should name the eight works in catalogue order. Found {marks}'
     for w in S.WORKS:
         assert squash(w['title']) in squash(main.get_text(' ')), f'{w["title"]} is not visible on Works'
     footer = s.find('footer')
     assert find_link(footer, '/works/', '← Field', '/'), 'Works footer needs "← Field" -> /'
     assert find_link(footer, '/works/', 'Practice →', '/practice/'), 'Works footer needs "Practice →" -> /practice/'
-    assert s.select_one('[data-field]') and s.select_one('[data-motion-toggle]'), 'Works shares the field and its pause control'
+    assert s.select_one('[data-field]'), 'Works shares the field'
+    assert_motion_control(s.select_one('[data-motion-toggle]'))
 
 
 @pytest.mark.parametrize('w', S.WORKS, ids=S.WORK_SLUGS)
@@ -195,9 +218,10 @@ def test_work_page_copy_links_and_footer(w):
     kicker = squash(f"{w['num']} / {w['form']} · 2026").lower()
     assert kicker in t, f'{r}: kicker "{w["num"]} / {w["form"]} · 2026" is missing (case does not matter)'
     assert squash(w['intro']) in squash(main.get_text(' ')), f'{r}: introduction text is missing or changed'
-    enter = find_link(s, r, 'Enter the work', w['live'])
-    assert enter, f'{r}: "Enter the work ↗" must link to the live URL {w["live"]}'
-    assert enter.get('target') == '_blank' and 'noopener' in (enter.get('rel') or []), f'{r}: "Enter the work" must open in a new tab with rel="noopener"'
+    enter = find_link(main.select_one('.screen-work'), r, w['enter'], w['live'])
+    assert enter, f'{r}: "{w["enter"]} ↗" on the first screen must link to the live URL {w["live"]}'
+    assert '↗' in enter.get_text(), f'{r}: "{w["enter"]}" leaves the site, so it carries ↗'
+    assert enter.get('target') == '_blank' and 'noopener' in (enter.get('rel') or []), f'{r}: "{w["enter"]}" must open in a new tab with rel="noopener"'
     footer = s.find('footer')
     assert find_link(footer, r, '← Works', '/works/'), f'{r}: footer needs "← Works" -> /works/'
     nxt_title, nxt_href = w['next']
@@ -214,7 +238,7 @@ def test_work_page_copy_links_and_footer(w):
 
 
 def test_practice_about_contact_copy_and_footers():
-    for route, spec, extras in [('/practice/', S.PRACTICE, [('Ten Research Poems →', S.WRITING)]),
+    for route, spec, extras in [('/practice/', S.PRACTICE, [('Read: Ten Research Poems (Persian) →', S.WRITING)]),
                                 ('/about/', S.ABOUT, [('Practice →', '/practice/')]),
                                 ('/contact/', S.CONTACT, [])]:
         s = soup_of(route); t = squash(s.find('main').get_text(' '))
@@ -223,6 +247,17 @@ def test_practice_about_contact_copy_and_footers():
         assert squash(spec['kicker']).lower() in t.lower(), f'{route}: kicker {spec["kicker"]!r} is missing'
         for text, href in extras:
             assert find_link(s.find('main'), route, text, href), f'{route}: needs the link "{text}" -> {href}'
+    practice = main_of('/practice/')
+    for module, wanted in S.PRACTICE_EXAMPLES.items():
+        example = practice.select_one(f'article#{module} figure.example')
+        assert example, f'/practice/: module #{module} needs its worked example'
+        for text in wanted:
+            assert squash(text) in squash(example.get_text(' ')), f'/practice/ #{module}: the worked example is missing {text!r}'
+    about = soup_of('/about/')
+    assert squash(about.select_one('main .kicker').get_text()) == S.ABOUT['kicker'], '/about/: the kicker should be exactly "ABOUT"'
+    byline = about.select_one('main h1 + .byline')
+    assert byline and text_of(byline) == S.ABOUT['byline'], f'/about/: "{S.ABOUT["byline"]}" must sit directly under the heading'
+    assert about.h1.get('aria-describedby') == byline.get('id'), '/about/: the formal name must stay in the accessible context of the heading'
     for route, prev, nxt in [('/practice/', ('← Field', '/'), ('The Black Bird →', '/works/the-black-bird/')),
                              ('/about/', ('← Field', '/'), ('Contact →', '/contact/')),
                              ('/contact/', ('← Field', '/'), ('Works →', '/works/'))]:
@@ -246,6 +281,9 @@ def test_contact_email_first_then_profiles():
         assert h in hrefs, f'Contact is missing the link {h}'
     assert hrefs.index(mail) < hrefs.index(gh) < hrefs.index(li), 'On Contact the email must come first, then GitHub, then LinkedIn (document order)'
     assert S.CONTACT['email'] in main.get_text(), 'The email address must be visible text so it can be selected'
+    copy = main.select_one('button[data-copy-email]')
+    assert copy and text_of(copy) == 'Copy email' and copy.get('type') == 'button', 'Contact needs the "Copy email" button'
+    assert main.select_one('[data-copy-status][role="status"]'), 'Copying must be announced in a role="status" element'
     for name, href in (('GitHub', gh), ('LinkedIn', li)):
         a = find_link(main, '/contact/', name, href)
         assert a and a.get('target') == '_blank' and 'noopener' in (a.get('rel') or []), f'{name} must open in a new tab with rel="noopener"'
@@ -266,7 +304,10 @@ def test_writing_intro_persian_title_and_source_control():
         assert line in main.get_text(), f'Reading excerpt line is missing or altered: {line[:30]}…'
     src = main.select_one('[data-source-open]')
     assert src and squash(src.get_text()).startswith('Source01'), 'Writing needs a "Source 01" control ([data-source-open])'
-    assert find_link(main, WR, 'Read in Persian', WR + '#poem-1'), '"Read in Persian →" should go to #poem-1'
+    assert find_link(main, WR, 'Read in Persian', WR + '#reading'), '"Read in Persian →" should open the short reading (#reading) first'
+    reading = main.find(id='reading')
+    assert reading and find_link(reading, WR, 'Continue in the edition', WR + '#poem-1'), 'The short reading must offer "Continue in the edition ↓" -> #poem-1'
+    assert find_link(reading, WR, 'All ten poems', WR + '#contents'), 'The short reading keeps "All ten poems" beside it'
     footer = s.find('footer')
     assert find_link(footer, WR, '← Field', '/') and find_link(footer, WR, 'All ten poems →', WR + '#contents'), 'Writing footer needs "← Field" -> / and "All ten poems →" -> #contents'
 
@@ -275,13 +316,13 @@ def test_writing_citation_dialog():
     s = soup_of(WR); dlg = s.select_one('dialog#source-01')
     assert dlg, 'The citation must be a <dialog id="source-01">'
     t = squash(dlg.get_text(' '))
-    for want in (S.CITATION['kicker'], S.CITATION['title'], S.CITATION['authors'], S.CITATION['volume'], 'Back to poem', 'Read paper'):
+    for want in (S.CITATION['kicker'], S.CITATION['title'], S.CITATION['authors'], S.CITATION['volume'], 'Back to the line', 'Read paper'):
         assert squash(want).lower() in t.lower(), f'The citation panel is missing "{want}"'
     doi = dlg.find('a', href=S.CITATION['doi'])
     assert doi and doi.get('target') == '_blank' and 'noopener' in (doi.get('rel') or []), f'The citation needs the DOI link {S.CITATION["doi"]} opening in a new tab with rel="noopener"'
     assert dlg.get('lang', 'en') != 'fa' and (dlg.get('dir') in (None, 'ltr')), 'The citation is English and must be left-to-right'
-    back = next((b for b in dlg.find_all(['button', 'a']) if squash(b.get_text()).startswith('Backtopoem')), None)
-    assert back, 'The citation needs a "Back to poem" control'
+    back = next((b for b in dlg.find_all(['button', 'a']) if squash(b.get_text()).startswith('Backtotheline')), None)
+    assert back, 'The citation needs a "Back to the line" control'
     ctl = s.select_one('[data-source-open]')
     assert ctl and ctl.get('aria-controls') in (None, 'source-01'), 'The "Source 01" control must point at dialog#source-01'
 
@@ -476,12 +517,72 @@ def test_images_have_alt_and_decorative_svg_is_hidden():
     assert not bad, f'Images need alt text and decorative SVG needs aria-hidden="true": {bad[:8]}'
 
 
+def content_of(slug):
+    return json.loads((ROOT / f'content/works/{slug}.json').read_text(encoding='utf8'))
+
+
 def test_work_pages_use_the_spec_image_description():
+    """No screenshot on the first screen; every still below carries exactly the authored description."""
     for w in S.WORKS:
-        s = soup_of(w['route'])
-        alts = [i.get('alt') for i in s.find_all('img')]
-        links_ = [a for a in s.find_all('a') if squash(a.get_text() + ' '.join(i.get('alt', '') for i in a.find_all('img'))).startswith(squash('Enter ' + w['title']))]
-        assert w['alt'] in alts or links_, f'{w["route"]}: a separate still must use the description "{w["alt"]}", or be linked with the action "Enter {w["title"]}"'
+        main = main_of(w['route'])
+        first = main.select_one('.screen-work')
+        assert first and not first.find(['img', 'picture', 'video']), f'{w["route"]}: the first screen must not show a screenshot'
+        frames = content_of(w['slug'])['see_inside']['frames']
+        figures = main.select('section.see figure')
+        got = [(f.img.get('alt'), f.img.get('src', '').rsplit('/', 1)[-1]) for f in figures]
+        assert got == [(f['alt'], f['image']) for f in frames], f'{w["route"]}: "See inside" images and descriptions differ from the content record: {got}'
+
+
+@pytest.mark.parametrize('w', S.WORKS, ids=S.WORK_SLUGS)
+def test_every_work_has_a_drawing_and_see_inside_with_alt_and_caption(w):
+    r = w['route']; main = main_of(r)
+    drawing = main.select_one(f'.screen-work .work-media .ink-drawing[data-ink-drawing="{w["slug"]}"]')
+    assert drawing and drawing.select('svg path[d]'), f'{r}: the first screen needs this work\'s own ink drawing, built into the HTML'
+    see = main.select_one('section.see#see-inside')
+    assert see and text_of(see.h2) == 'See inside', f'{r}: needs the "See inside" section'
+    jump = find_link(main.select_one('.screen-work'), r, 'See inside', r + '#see-inside')
+    assert jump and '\u2193' in jump.get_text(), f'{r}: the first screen needs "See inside \u2193"'
+    figures = see.select('figure')
+    assert figures, f'{r}: "See inside" needs at least one image'
+    for fig in figures:
+        img = fig.find('img')
+        assert img and img.get('alt', '').strip(), f'{r}: a "See inside" image has no description'
+        caption = fig.select('figcaption > p:not(.see-note)')
+        assert caption and all(text_of(c) for c in caption), f'{r}: a "See inside" image has no caption'
+        for ref in [img['src'], *[x['srcset'] for x in fig.find_all('source')], fig.select_one('a[data-zoom]')['href']]:
+            assert (DIST / norm_href(r, ref).lstrip('/')).is_file(), f'{r}: {ref} is not in the build'
+
+
+@pytest.mark.parametrize('slug', ['grave-machine', 'deadsearch'])
+def test_corrected_share_descriptions(slug):
+    # share_alt describes the share card itself; the two earlier sentences described nothing that was there
+    wrong = {'grave-machine': 'A bilingual poem unfolds alongside a burial record.',
+             'deadsearch': 'A grave-search result places a burial record among related entries.'}[slug]
+    w = WORK_BY_ROUTE[f'/works/{slug}/']
+    alt = content_of(slug)['flight']['share_alt']
+    assert w['title'] in alt and wrong not in alt, f'{slug}: share description is still the wrong one: {alt!r}'
+    assert soup_of(w['route']).find('meta', property='og:image:alt')['content'] == alt
+
+
+def outside_frozen(route):
+    """The page without the frozen edition / study markup, which may not be edited."""
+    from bs4 import BeautifulSoup
+    html = page_path(route).read_bytes()
+    for f in FIXTURES.glob('pre_flight_*.main.html'):
+        frozen = f.read_bytes().rstrip(b'\r\n')
+        if frozen:
+            html = html.replace(frozen, b'')
+    return BeautifulSoup(html.decode('utf8'), 'html.parser')
+
+
+@pytest.mark.parametrize('route', canon_ids())
+def test_arrows_say_where_a_link_goes(route):
+    for a in outside_frozen(route).find_all('a', href=True):
+        text = a.get_text()
+        if '\u2197' in text:
+            assert a.get('target') == '_blank', f'{route}: "{text.strip()}" carries \u2197 but stays on the site ({a["href"]})'
+        if '\u2193' in text:
+            assert a['href'].startswith('#'), f'{route}: "{text.strip()}" carries \u2193 but leaves the page ({a["href"]})'
 
 
 def test_external_links_open_safely():

@@ -1,76 +1,135 @@
 /* Field (Home) and Works index.
-   Wide (>=1000px): the field is a 1440x771 stage (design frame minus header and footer). Title and lede sit top-left, the four
-   (Home) or eight (Works) red marks are placed over the flock at the design's positions (percentages of the stage), the flock
-   fills the stage and reaches up behind the header like the design.
-   Narrow (<1000px, 200% zoom): the marks leave the stage and become a staggered vertical list in document flow, so nothing can
-   collide with the title or each other; the flock sits behind the list. The page only grows taller, never clips.
-   Only the birds ever move (20-field.js); with JS off or reduced motion nothing animates. */
+   Wide (>=861px): the field is a stage (the 1440x771 design frame between header and footer) with the title top-left and the
+   red marks placed over the ink at the design's positions (percentages of the stage). On short screens the stage, and so the
+   drawing, yields height first; the footer stays in view.
+   Narrow (<=860px, 200% zoom): the marks move into document flow (Home staggered like the 390x844 frame, Works one left
+   column with the form under each title); the drawing sits behind, the page only grows taller.
+   Only the near ink (15-ink.js, 20-field.js) ever moves. */
 
 .page-field main{display:flex;flex-direction:column}
-.page-field .site-foot{margin-top:auto}
-.page-works .site-foot{margin-top:0}
-
-.field{position:relative;flex:1 0 auto;overflow-x:clip}
+.page-field .site-foot{margin-top:0}
+.field{position:relative;flex:1 0 auto}
+.field .ink-field{position:absolute;z-index:0}
 .field-copy{position:relative;z-index:1;padding:0 var(--margin)}
-.field-copy .display{margin-top:clamp(18px,4vh,36px);width:max-content;max-width:100%}
-.field-copy .lede{margin-top:var(--sp-4);max-width:15.5em;font:500 var(--t-lede)/var(--t-lede-lh) var(--f-serif)}
+.field-copy .display{width:max-content;max-width:100%}
+.field-copy .lede{max-width:15.5em;font:500 var(--t-lede)/1.17 var(--f-serif)}
 .field-copy .lede p{margin:0}
 .works-title .l1{font-style:italic}
-.works-title{font-size:calc(var(--t-display) * .83)}
-
-/* ---- the flock (drawn by 20-field.js into two stacked SVGs; empty until then, so the stage never shifts) ---- */
-.flock{position:absolute;z-index:0;pointer-events:none;aspect-ratio:1440 / 940}
-.flock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
 
 /* ---- red marks ---- */
 .marks{position:relative;z-index:2}
-.marks .red-mark{background:color-mix(in srgb,var(--paper) 96%,transparent);border-radius:22px}
+.marks li{position:relative}
+.marks .red-mark{background:color-mix(in srgb,var(--paper) 90%,transparent);font:400 16px/1.2 var(--f-sans);letter-spacing:0;border-radius:22px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.marks .red-mark .ring{transition:transform .2s ease,background-color .2s ease}
+.marks .red-mark:active .ring,.marks .red-mark[data-pressed] .ring{transform:scale(.88);background:color-mix(in srgb,var(--red) 16%,transparent)}
 .marks .mark-label{overflow-wrap:anywhere}
+.mark-form{display:none}
 
-/* ---- tools: static title index + pause control ---- */
-.field-tools{position:relative;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-2);padding:0 var(--margin)}
-.title-index summary,.motion-toggle{
-  display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--soft);
-  font:400 var(--t-kicker)/1.2 var(--f-mono);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;
+/* ---- controls: caption, title list, pause ---- */
+.field-tools{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--sp-2);padding:0 var(--margin)}
+.field-caption,.field-tools summary,.field-tools .motion-toggle{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 10px var(--paper)}
+.field-caption{flex:1 0 100%;margin:0 0 5px;color:var(--soft);font:400 14px/1.3 var(--f-sans)}
+.title-index summary,.motion-toggle,.ti-close{
+  display:inline-flex;align-items:center;gap:.5em;min-height:var(--touch);padding:0 8px;cursor:pointer;color:var(--ink);
+  font:400 17px/1.3 var(--f-sans);white-space:nowrap;
 }
-.title-index summary{list-style:none}
+.title-index summary{margin-inline-start:-8px;list-style:none}
 .title-index summary::-webkit-details-marker{display:none}
-.motion-toggle{margin-inline-start:auto;padding:0 2px}
-.title-index summary:hover,.motion-toggle:hover{color:var(--ink)}
-.title-index nav{padding:var(--sp-1) 0 var(--sp-2)}
-.title-index li{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--sp-2);min-height:var(--touch)}
-.title-index a{display:inline-flex;align-items:center;min-height:var(--touch);font:500 var(--t-lede)/1.2 var(--f-serif)}
-.title-index .no,.title-index .form{font:400 var(--t-kicker)/1.4 var(--f-mono);color:var(--soft)}
-html:not(.js) .motion-toggle,[data-motion="reduced"] .motion-toggle{display:none}
+.title-index summary:hover,.motion-toggle:hover,.ti-close:hover{text-decoration:underline;text-underline-offset:.25em}
+.ti-sign{min-width:.7em;text-align:center}
+.ti-sign::before{content:"+"}
+.title-index[open] .ti-sign::before{content:"−"}
+.title-index.is-closing .ti-sign::before{content:"+"}
+.motion-toggle{margin-inline-start:auto;margin-inline-end:-8px}
+
+/* ---- the title list ---- */
+.ti-head{display:none;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.ti-name{color:var(--soft);font:400 16px/1.3 var(--f-sans)}
+.title-index li{position:relative}
+.title-index .no{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft);font:400 14px/1 var(--f-mono);pointer-events:none}
+.title-index li a{display:flex;align-items:center;min-height:var(--touch);padding:4px 12px 4px 52px;font:400 17px/1.3 var(--f-sans);text-decoration:none}
+.title-index li a{-webkit-tap-highlight-color:transparent}
+.title-index li a:hover,.title-index li a:active{text-decoration:underline}
+.title-index li a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* fallback without JavaScript: a plain disclosure in the flow */
+.title-index:not([data-enhanced]) nav{padding:var(--sp-1) 0;background:var(--paper)}
+
+/* enhanced (25-titles.js): a popover anchored to its control, or a sheet on small screens */
+.title-index[data-enhanced] nav{position:fixed;z-index:60;transition:opacity .14s ease}
+.title-index[data-enhanced].is-closing nav{opacity:0;pointer-events:none}
+.title-index[data-enhanced] .ti-panel{display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}
+.title-index[data-enhanced] ol{min-height:0;overflow:auto;overscroll-behavior:contain}
+.title-index[data-enhanced] nav:not(.is-sheet){width:min(320px,calc(100vw - 16px))}
+.title-index[data-enhanced] nav:not(.is-sheet) .ti-panel{border:1px solid var(--rule);padding:7px}
+.title-index[data-enhanced] nav.is-sheet{inset:0}
+.ti-scrim{position:absolute;inset:0;background:rgba(27,28,23,.38)}
+.title-index[data-enhanced] nav.is-sheet .ti-panel{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 56px);border-radius:14px 14px 0 0;
+  padding-bottom:max(16px,env(safe-area-inset-bottom))}
+nav.is-sheet .ti-head{display:flex;flex:none;padding:8px 22px 12px}
+nav.is-sheet .ti-close{margin-inline-end:-8px}
+.title-index[data-enhanced] nav.is-sheet ol{padding:0 16px}
+.ti-open{z-index:60!important}
+
+/* ---- Home footer: Writing and Research, then the field of works ---- */
+.foot-sides{display:inline-flex;gap:33px}
+.foot-sides a{min-width:var(--touch)}
 
 /* ---- narrow: flow layout ---------------------------------------------------------------------------------- */
-@media (max-width:999.98px){
-  .field{display:flex;flex-direction:column;min-height:calc(100svh - var(--header-h) - var(--foot-h))}
-  .field-copy .display{margin-top:clamp(14px,3.4vh,28px)}
-  .field-copy .lede{margin-top:var(--sp-3)}
-  .works-title{font-size:calc(var(--t-display) * 1.19)}
-  .marks{padding:var(--sp-4) var(--margin) var(--sp-3)}
-  .marks li{margin-bottom:clamp(14px,3.4vh,30px)}
-  .marks-home li{margin-bottom:clamp(22px,4.4vh,40px)}
-  .marks li{margin-left:clamp(0px,calc(var(--ix,0) * 1%),calc(100% - 216px))}
-  .marks-home li:nth-child(1){--ix:1.4}.marks-home li:nth-child(2){--ix:47}.marks-home li:nth-child(3){--ix:37}.marks-home li:nth-child(4){--ix:3.5}
-  .marks-works li:nth-child(1){--ix:0}.marks-works li:nth-child(2){--ix:51}.marks-works li:nth-child(3){--ix:39}.marks-works li:nth-child(4){--ix:0}
-  .marks-works li:nth-child(5){--ix:46}.marks-works li:nth-child(6){--ix:3}.marks-works li:nth-child(7){--ix:50}.marks-works li:nth-child(8){--ix:3.5}
-  .field-tools{margin-top:auto;padding-bottom:var(--sp-2)}
-  .flock{width:261.5%;left:-101.5%;bottom:-62px}
+@media (max-width:860px){
+  .field{display:flex;flex-direction:column;overflow:clip;min-height:calc(100svh - var(--header-h) - 90px)}
+  .field .ink-field{top:calc(-1 * var(--header-h));left:max(0px,calc(100% - 430px));aspect-ratio:390 / 844}
+  /* Home scales with the screen so the ink stays clear of the foot controls; Works keeps its size in the right margin */
+  .field-home .ink-field{width:min(100%,430px);top:auto;bottom:-90px} /* the art's foot is the page's foot */
+  .field-works .ink-field{width:clamp(390px,100%,430px)}
+  .field-home .display{margin-top:24px;font-size:clamp(46px,16.6vw,72px)}
+  .field-home .lede{margin-top:33px;font-size:clamp(20px,5.9vw,26px);line-height:1.15}
+  .field-tools{margin-top:auto;padding-top:var(--sp-3);padding-bottom:2px;column-gap:4px}
+  .field-caption{margin-bottom:4px}
+  .title-index summary,.motion-toggle{font-size:16px}
+
+  .marks-home{--u:min(100vw,430px);margin-top:14px}
+  .marks-home li{width:max-content;max-width:100%;margin-bottom:18px;margin-left:min(calc(var(--u) * var(--x) / 390),calc(100% - var(--w)))}
+  .marks-home li:nth-child(1){--x:27;--w:160px}.marks-home li:nth-child(2){--x:185;--w:160px}
+  .marks-home li:nth-child(3){--x:151;--w:210px}.marks-home li:nth-child(4){--x:34;--w:240px}
+  .marks-home li:last-child{margin-bottom:0}
+
+  .home-foot .foot-nav{flex-wrap:wrap;gap:0 var(--sp-2);min-height:90px;align-content:center}
+  .home-foot .foot-sides{flex:1 0 100%;gap:18px}
+  .home-foot .foot-nav a{font-size:16px}
+
+  /* Works: one column, the form under the title, the whole row is the target */
+  .field-works{min-height:calc(100svh - var(--header-h) - var(--foot-h))}
+  .field-works .title-list{display:none}
+  .field-works .display{margin-top:10px;font-size:clamp(56px,17.4vw,72px)}
+  .marks-works{margin-top:24px;padding:0 var(--margin)}
+  .marks-works li{width:min(100%,272px);margin-bottom:17px}
+  .marks-works li:last-child{margin-bottom:0}
+  .marks-works .red-mark{background:none;display:flex;align-items:flex-start;gap:12px;padding:0;min-height:48px;font-size:17px;border-radius:4px}
+  .marks-works .red-mark .ring{margin-top:7px}
+  .marks-works .red-mark::after{content:"";position:absolute;inset:0}
+  .marks-works .mark-label{padding-top:1px}
+  /* pulled up under the title; in the flow, so a long form wraps without touching the next row */
+  .marks-works .mark-form{display:block;margin:-25px 0 0 42px;min-height:25px;color:var(--soft);font:400 14px/1.3 var(--f-sans)}
+  .field-works .field-tools{justify-content:flex-start;padding-bottom:14px}
+  .field-works .motion-toggle{margin-inline:-8px 0}
 }
-@media (min-width:600px) and (max-width:999.98px){
-  .flock{width:150%;left:-12%;bottom:-20px}
+@media (max-width:359.98px){
+  .field-home .ink-field{opacity:.3} /* the labels cannot shrink with the art: let the ink recede behind them */
 }
 
 /* ---- wide: the design's stage ------------------------------------------------------------------------------ */
-@media (min-width:1000px){
-  .field{flex:0 0 auto;width:100%;aspect-ratio:1440 / 771}
-  .field-home .field-copy{padding-top:2.4vw}
-  .field-works .field-copy{padding-top:.8vw}
-  .field-copy .display{margin-top:0}
-  .field-copy .lede{margin-top:clamp(40px,5.7vw,82px)}
-  .flock{left:0;top:-11.673%;width:100%;height:121.918%}
+@media (min-width:861px){
+  /* the drawing yields height first: never taller than the design's ratio, never so tall that the footer leaves the screen */
+  .field{flex:0 0 auto;width:100%;overflow-x:clip;
+    height:max(520px,min(max(calc(100vw * 771 / 1440),580px),calc(100svh - var(--header-h) - var(--foot-h))))}
+  .field .ink-field{left:0;top:-11.673%;width:100%;height:121.918%}
+  .field-home .display{margin-top:min(2.2vw,4svh);font-size:clamp(56px,min(8.6vw,17svh),124px)}
+  .field-home .lede{margin-top:clamp(16px,4.6svh,42px);font-size:clamp(21px,2.15vw,31px);line-height:1.17}
+  .field-works .field-copy{display:flex;align-items:flex-start;gap:clamp(16px,1.4vw,22px)}
+  .field-works .display{margin-top:.7vw;font-size:clamp(56px,6.8vw,98px)}
+  .field-works .title-list{margin-top:calc(.7vw + clamp(56px,6.8vw,98px) / 2 - 11px);position:relative}
+  .field-works .title-index summary{padding:0 12px;margin:0}
+  .field-works .title-index:not([data-enhanced]) nav{position:absolute;left:0;top:100%;width:320px;max-height:60svh;overflow:auto;border:1px solid var(--rule)}
   .marks{position:absolute;inset:0;pointer-events:none}
   .marks li{position:absolute}
   .marks a{pointer-events:auto;white-space:nowrap}
@@ -86,9 +145,11 @@ html:not(.js) .motion-toggle,[data-motion="reduced"] .motion-toggle{display:none
   .marks-works li:nth-child(6){left:50.28%;top:73.28%}
   .marks-works li:nth-child(7){left:27.01%;top:80.80%}
   .marks-works li:nth-child(8){left:7.01%;top:67.83%}
-  .field-tools{position:absolute;left:0;right:0;bottom:6px;align-items:flex-end;pointer-events:none}
+  .field-tools{position:absolute;left:0;right:0;bottom:7px;align-items:flex-end;pointer-events:none}
   .field-tools>*{pointer-events:auto}
-  .title-index{position:relative}
-  .title-index[open] nav{position:absolute;left:0;bottom:100%;min-width:min(30rem,70vw);padding:var(--sp-2) var(--sp-3);
-    background:var(--paper);border:1px solid var(--rule)}
+  /* its own line, on paper: on short screens the ink reaches it */
+  .field-caption{padding:2px 0;background:linear-gradient(var(--paper),var(--paper)) 0 0/17em 100% no-repeat;pointer-events:none}
+  /* without JavaScript the Home list opens upward over the stage instead of pushing into the title */
+  .field-home .title-index:not([data-enhanced]){position:relative}
+  .field-home .title-index:not([data-enhanced]) nav{position:absolute;left:-8px;bottom:100%;width:320px;max-height:60svh;overflow:auto;border:1px solid var(--rule)}
 }

@@ -110,6 +110,44 @@
     "description": "Nine English haiku inhabit a dark field. Move toward one poem and another begins to surface.",
     "still": "view-midpoint",
     "image_alt": "Scattered lines of haiku emerge against a dark background.",
-    "share_alt": "Winter Road: Scattered lines of haiku emerge against a dark background."
+    "share_alt": "The title Winter Road in light ink on a dark ground beside scattered clusters of short red strokes.",
+    "before_entry": "English. Search by proximity; keep by click or tap."
+  },
+  "see_inside": {
+    "intro": "One haiku is readable in a dark field while another shows faintly elsewhere, and in the next still the second place comes clear.",
+    "frames": [
+      {
+        "title": "Two places",
+        "caption": "One poem remains while another begins to appear elsewhere.",
+        "alt": "A black field. “absolute winter silence / only the wind” is bright at upper left, “winter road / only the wind” is very faint at upper centre, and a grey “winter road” sits lower left.",
+        "image": "view-midpoint-desktop.webp",
+        "mobile_image": "see-1-mobile.webp",
+        "mobile_alt": "A black field. “absolute winter silence / only the wind” is bright at left and “winter road / only the wind” is very faint to the right.",
+        "full": "view-midpoint-desktop.webp",
+        "width": "100",
+        "place": "below"
+      },
+      {
+        "title": "The second place",
+        "caption": "The first poem has gone dark. The second can now be read in full.",
+        "alt": "The same black field. The upper left is empty and “winter road / only the wind” is now bright at upper centre.",
+        "image": "view-last_change-desktop.webp",
+        "mobile_image": "see-2-mobile.webp",
+        "mobile_alt": "The same part of the field. The left is empty and “winter road / only the wind” is now bright to the right.",
+        "full": "view-last_change-desktop.webp",
+        "width": "100",
+        "place": "below"
+      },
+      {
+        "title": "Up close",
+        "caption": "The same still, cropped to the two lines.",
+        "alt": "A close view of the two bright lines, “winter road” and “only the wind”, on black.",
+        "image": "see-3-desktop.webp",
+        "mobile_image": "see-3-mobile.webp",
+        "full": "view-last_change-desktop.webp",
+        "width": "62",
+        "place": "left"
+      }
+    ]
   }
 }

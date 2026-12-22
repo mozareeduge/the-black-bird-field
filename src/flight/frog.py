@@ -5,6 +5,9 @@
                        -> aria-hidden <svg> with viewBox "380 90 880 830". define=True also carries the <defs>;
                           define=False draws it with <use href="#glass-frog"> (the page must contain a define=True one).
 
+The body dots around PATCH (beside the "Source 01" mark) are a separate path, class "frog-patch", whose opacity follows the
+CSS variable --patch, so they can thin once when the mark is focused.
+
 The prototype scatters ~25k diamond dots at a 3.8 px pitch. Here the pitch is STEP px and the dot size grows with it, so the
 coverage stays the same while the markup stays small (every dot is a relative sub-path, about 25 bytes). The generator is a
 copy of the prototype's linear congruential random numbers, so the drawing is the same on every build.
@@ -17,6 +20,7 @@ from functools import lru_cache
 VIEWBOX = "380 90 880 830"
 STEP = 7.4                      # dot pitch in plate pixels (prototype: 3.8)
 _SCALE = STEP / 3.8 * 0.82      # dot size grows with the pitch, a little less than the area would suggest (airier)
+PATCH = (925, 452, 74)          # x, y, radius in plate pixels
 _COLORS = ("#DB371F", "#732718", "#FFF1C9")   # body, ribs/eyes shadow, highlights
 
 
@@ -103,7 +107,7 @@ def _layer_path(dots: list[tuple[int, int, float]]) -> str:
 
 
 @lru_cache(maxsize=1)
-def _paths() -> tuple[str, str, str]:
+def _paths() -> tuple[str, str, str, str]:
     p = _Plate()
     p.limb(745, 534, 537, 456, 63, 38, 1); p.limb(537, 456, 649, 710, 38, 14, 1); p.limb(649, 710, 530, 796, 12, 8, 1)
     p.toes(530, 796, [[416, 769], [404, 814], [449, 864], [534, 880]])
@@ -120,12 +124,20 @@ def _paths() -> tuple[str, str, str]:
     for i in range(10):
         x, y = 738 + 14 * i, 550 - 16 * i
         p.limb(x, y, x + 12, y - 11, 6, 4, 2); p.limb(x, y, x - 48, y - 41, 3, 1, 2); p.limb(x, y, x + 51, y + 44, 4, 1, 2)
+    px, py, pr = PATCH
+    near = [(x - px) ** 2 + (y - py) ** 2 <= pr * pr for x, y, _ in p.layers[0]]
+    patch = [d for d, inside in zip(p.layers[0], near) if inside]
+    p.layers[0] = [d for d, inside in zip(p.layers[0], near) if not inside]
     a, b, c = (_layer_path(layer) for layer in p.layers)
-    return a, b, c
+    return a, b, c, _layer_path(patch)
 
 
 def frog_defs() -> str:
-    paths = "".join(f'<path fill="{col}" d="{d}"/>' for d, col in zip(_paths(), _COLORS) if d)
+    *layers, patch = _paths()
+    paths = "".join(f'<path fill="{col}" d="{d}"/>' for d, col in zip(layers, _COLORS) if d)
+    if patch:   # drawn right after the body layer it was cut from
+        first = paths.index("/>") + 2
+        paths = paths[:first] + f'<path class="frog-patch" fill="{_COLORS[0]}" d="{patch}"/>' + paths[first:]
     return f'<defs><g id="glass-frog">{paths}</g></defs>'
 
 

@@ -16,6 +16,7 @@
 
   function open() {
     if (dialog.open) return;
+    document.dispatchEvent(new CustomEvent('tbbf:menu')); // any open title list closes first (25-titles.js)
     dialog.showModal();
     opener.setAttribute('aria-expanded', 'true');
     var first = dialog.querySelector('[data-menu-close]');
