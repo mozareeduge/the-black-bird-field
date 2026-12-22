@@ -1,11 +1,11 @@
 (function(){
   "use strict";
   const doc=document;
-  const CFG={frameSize:192,frames:108,cols:12,baseFrameMs:75};
+  const CFG={frameSize:64,frames:108,cols:12,baseFrameMs:75};
   const st={playing:true,speed:1.5,frame:0,tick:0,timer:null,loaded:false};
   const script=doc.currentScript;
   const base=new URL(".",script.src);
-  const spriteUrl=new URL("favicon-sprite.png",base).href;
+  const spriteUrl=new URL("favicon-sprite-64.webp",base).href;
   const sprite=new Image();
   const canvas=doc.createElement("canvas"); canvas.width=canvas.height=64;
   const ctx=canvas.getContext("2d");

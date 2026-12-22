@@ -37,6 +37,18 @@ def test_sitemap_lists_exactly_the_15_pages_in_order():
     assert locs == [ORIGIN + r for r in S.CANONICAL], f'The sitemap should list exactly the 15 canonical pages (and nothing else). Found: {locs}'
 
 
+def test_tab_icon_animation_is_small_and_matches_its_script():
+    """Every first visit downloads this file; it was once 5.9 MB."""
+    import re
+    from PIL import Image
+    js = (DIST / 'favicon/favicon.js').read_text(encoding='utf-8')
+    sprite = DIST / 'favicon' / re.search(r'new URL\("(favicon-sprite[^"]+)"', js).group(1)
+    cfg = {k: int(v) for k, v in re.findall(r'(frameSize|frames|cols):(\d+)', js)}
+    assert sprite.stat().st_size < 150_000, f'{sprite.name} is {sprite.stat().st_size} bytes'
+    rows = -(-cfg['frames'] // cfg['cols'])
+    assert Image.open(sprite).size == (cfg['cols'] * cfg['frameSize'], rows * cfg['frameSize'])
+
+
 def test_robots_cname_nojekyll_and_favicons():
     robots = (DIST / 'robots.txt').read_text(encoding='utf8')
     assert 'Sitemap: ' + ORIGIN + '/sitemap.xml' in robots, 'robots.txt must point at the sitemap'

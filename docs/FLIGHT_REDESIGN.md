@@ -71,6 +71,8 @@ design: Figma file `j6VYtsPmCLp640laZtPtO9`, frames "Flight / Desktop / …" (14
   downloaded pages, 47 of them on nickm.com; the README states 48 reconciled work entities. All three match
   the site copy. Recheck if the dataset version changes.
 
+**Tab icon, 22 December 2026.** The animated icon is drawn at 64 px, so its frames are now 64 px WebP (93 KB) instead of 192 px PNG (5.9 MB). The original `public/favicon/favicon-sprite.png` is in the tag `pre-ink-main`.
+
 ## Archive of the former version and rollback
 
 The former version is kept, not deleted:
