@@ -102,7 +102,7 @@
 
   /* ---- Flight work page: twin of src/flight/work.py (+ the base.py pieces it uses) --------------------------- */
   const NEW_TAB = 'Opens in a new tab';
-  const NAV = [['works', 'Works', 'works'], ['writing', 'Writing', 'writing/ten-research-poems'], ['research', 'Research', 'research/taroko-gorge-ecosystem'], ['practice', 'Practice', 'practice'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']];
+  const NAV = [['works', 'Field', ''], ['writing', 'Writing', 'writing/ten-research-poems'], ['research', 'Research', 'research/taroko-gorge-ecosystem'], ['practice', 'Practice', 'practice'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']];
   const isExternal = u => /^https?:\/\//.test(str(u));
   const fHref = (prefix, route) => { route = route.replace(/^\/+|\/+$/g, ''); return prefix + (route ? route + '/index.html' : 'index.html'); };
   const kernW = t => (t.startsWith('W') && t.length > 1) ? '<span class="kw">W</span>' + esc(t.slice(1)) : esc(t);

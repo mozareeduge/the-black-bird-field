@@ -362,9 +362,10 @@ nav.is-sheet .ti-close{margin-inline-end:-8px}
 .title-index[data-enhanced] nav.is-sheet ol{padding:0 16px}
 .ti-open{z-index:60!important}
 
-/* ---- Home footer: Writing and Research, then the field of works ---- */
+/* ---- Home footer: Writing and Research, right-aligned against the rule ---- */
 .foot-sides{display:inline-flex;gap:33px}
 .foot-sides a{min-width:var(--touch)}
+.foot-right{margin-inline-start:auto}
 
 /* ---- narrow: flow layout ---------------------------------------------------------------------------------- */
 @media (max-width:860px){
@@ -387,6 +388,7 @@ nav.is-sheet .ti-close{margin-inline-end:-8px}
 
   .home-foot .foot-nav{flex-wrap:wrap;gap:0 var(--sp-2);min-height:90px;align-content:center}
   .home-foot .foot-sides{flex:1 0 100%;gap:18px}
+  .home-foot .foot-right{justify-content:flex-end}
   .home-foot .foot-nav a{font-size:16px}
 
   /* Works: one column, the form under the title, the whole row is the target */
