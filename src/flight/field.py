@@ -6,7 +6,7 @@ Stable signatures (build.py calls exactly these; both return (output_path, html)
     render_works(site, works)  -> ('works/index.html', html)   '/works/'    current='works'
 
 Copy: site['flight']['pages']['home'|'works'] (title_lines, lede, select_hint = the caption over the Home controls,
-all_works = the Home foot link, marks, description, share_alt) and site['flight']['ui'] (browse_by_title with {n},
+all_works = was the old Home foot link (retired; the field is the Home page), marks, description, share_alt) and site['flight']['ui'] (browse_by_title with {n},
 index, pause_birds, resume_birds, menu_close). The *_birds key names are kept so the CMS keeps working.
 
 Structure (hooks used by public/css/20-field.css, public/js/20-field.js, 25-titles.js and the tests):
@@ -21,14 +21,14 @@ Structure (hooks used by public/css/20-field.css, public/js/20-field.js, 25-titl
 The title list is one native <details class="title-index"> (the no-JS fallback; 25-titles.js makes it a popover, or a
 sheet on small screens), alphabetical, with the catalogue numbers retained. Titles use root-absolute hrefs ("/works/x/"):
 the browser and scaling tests look for exactly those. With JS off every title is a plain link.
-Home keeps its footer (Writing, Research / "Explore the field of works") INSIDE <main>; Works keeps its footer outside.
+Home keeps its footer (Writing, Research, right-aligned) INSIDE <main>; Works keeps its footer outside.
 """
 from __future__ import annotations
 
 from renderers import esc
 
 from . import ink
-from .base import NAV, display_title, document, footer_nav, href, link, page_title, person_jsonld, red_mark, share, site_href
+from .base import NAV, display_title, document, footer_nav, href, link, page_title, person_jsonld, red_mark, share
 
 
 def _field_art(kind: str) -> str:
@@ -75,12 +75,12 @@ def _field(kind: str, *, copy: str, items: str, tools: str) -> str:
 
 
 def _home_foot(fp: dict, prefix: str) -> str:
+    # Writing and Research sit on the right of the rule, balancing the caption and controls above them.
+    # (The old "Explore the field of works" link is gone: the field is this page, and the menu names it "Field".)
     sides = "".join(f'<a href="{esc(href(prefix, route))}">{esc(label)}</a>'
                     for key, label, route in NAV if key in ("writing", "research"))
     return ('<footer class="site-foot home-foot"><nav class="foot-nav" aria-label="Page navigation">'
-            f'<span class="foot-sides">{sides}</span>'
-            f'<a class="foot-next" href="{esc(site_href("/works/", prefix))}">{esc(fp["all_works"])} '
-            '<span class="arr" aria-hidden="true">→</span></a></nav></footer>')
+            f'<span class="foot-sides foot-right">{sides}</span></nav></footer>')
 
 
 def render_home(site: dict, works: list[dict]):
@@ -94,7 +94,7 @@ def render_home(site: dict, works: list[dict]):
     main = _field("home", copy=copy, items=items, tools=tools) + _home_foot(fp, prefix)
     out = "index.html"
     return out, document(output=out, title=page_title(site), description=fp["description"], canonical=site["site_origin"] + "/",
-                         current=None, body_class="page-home page-field", paper="cream", main=main, site=site,
+                         current="works", body_class="page-home page-field", paper="cream", main=main, site=site,
                          jsonld=[person_jsonld(site)], **share(site, "home"))
 
 
@@ -108,6 +108,6 @@ def render_works(site: dict, works: list[dict]):
     main = _field("works", copy=copy, items=items, tools=_pause(site))
     out = "works/index.html"
     return out, document(output=out, title=page_title(site, "Works"), description=fp["description"],
-                         canonical=site["site_origin"] + "/works/", current="works", body_class="page-works page-field",
+                         canonical=site["site_origin"] + "/works/", current=None, body_class="page-works page-field",
                          paper="cream", main=main, site=site, **share(site, "works"),
                          foot=footer_nav(prefix, (fp["prev"]["label"], fp["prev"]["url"]), (fp["next"]["label"], fp["next"]["url"])))

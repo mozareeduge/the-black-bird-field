@@ -170,7 +170,6 @@
         "title_lines": ["The Black", "Bird Field"],
         "lede": "Writing, digital artworks, and research by Mozare.",
         "select_hint": "Featured works, writing and research",
-        "all_works": "Explore the field of works",
         "marks": [
           { "label": "The Black Bird", "url": "/works/the-black-bird/" },
           { "label": "Power Outage", "url": "/works/power-outage/" },

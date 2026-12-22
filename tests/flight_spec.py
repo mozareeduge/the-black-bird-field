@@ -68,12 +68,12 @@ RESEARCH = '/research/taroko-gorge-ecosystem/'
 CANONICAL = ['/', '/works/', *[w['route'] for w in WORKS], '/practice/', '/about/', '/contact/', RESEARCH, WRITING]
 
 # Pages whose "current section" is something other than themselves
-CURRENT = {'/': None, '/works/': 'Works', '/practice/': 'Practice', '/about/': 'About', '/contact/': 'Contact',
+CURRENT = {'/': 'Field', '/works/': None, '/practice/': 'Practice', '/about/': 'About', '/contact/': 'Contact',
            WRITING: 'Writing', RESEARCH: 'Research'}
 for _w in WORKS:
-    CURRENT[_w['route']] = 'Works'
+    CURRENT[_w['route']] = 'Field'
 
-NAV = [('Works', '/works/'), ('Writing', WRITING), ('Research', RESEARCH), ('Practice', '/practice/'),
+NAV = [('Field', '/'), ('Writing', WRITING), ('Research', RESEARCH), ('Practice', '/practice/'),
        ('About', '/about/'), ('Contact', '/contact/')]
 
 # Browser title and meta description of every canonical route
@@ -137,7 +137,7 @@ CONTACT = dict(kicker='CONTACT', h1='Write to Mozare',
                email='mozare1997@gmail.com', github='https://github.com/mozareeduge', linkedin='https://www.linkedin.com/in/mozare/')
 
 HOME = dict(h1='The Black Bird Field', tagline='Writing, digital artworks, and research by Mozare.',
-            select='Featured works, writing and research', all_works='Explore the field of works',
+            select='Featured works, writing and research',
             title_list='All 8 works by title')
 WORKS_PAGE = dict(h1='Works', index_label='All 8 works by title', index_control='Index')
 PAUSE, RESUME = 'Pause motion', 'Resume motion'

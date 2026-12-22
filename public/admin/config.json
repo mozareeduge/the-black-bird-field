@@ -455,11 +455,6 @@
                           "widget": "string"
                         },
                         {
-                          "name": "all_works",
-                          "label": "Footer link",
-                          "widget": "string"
-                        },
-                        {
                           "name": "marks",
                           "label": "Red marks (the four titles)",
                           "widget": "list",

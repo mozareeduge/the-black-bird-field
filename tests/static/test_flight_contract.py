@@ -181,10 +181,14 @@ def test_home_copy_and_red_marks():
     assert_title_list(lst, '/')
     foot = main.find('footer')
     assert find_link(foot, '/', 'Writing', S.WRITING, exact=True) and find_link(foot, '/', 'Research', S.RESEARCH, exact=True), 'Home needs its own Writing and Research links'
+    right = foot.select_one('.foot-right')
+    assert right and [(squash(a.get_text()), norm_href('/', a['href'])) for a in right.find_all('a', href=True)] == \
+        [('Writing', S.WRITING), ('Research', S.RESEARCH)], 'Home footer: Writing and Research must sit together in the right-aligned .foot-right group'
+    assert not any(norm_href('/', a['href']) == '/works/' for a in main.find_all('a', href=True)), \
+        'Home must not link to /works/: "Explore the field of works" is retired (the menu item "Field" is this page)'
     marks = main.select('a.mark')
     assert [(squash(a.get_text()), norm_href('/', a['href'])) for a in marks] == [(squash(n), h) for n, h in S.HOME_MARKS], \
         f'Home must have exactly four red marks (a.mark) in this order with these targets: {S.HOME_MARKS}. Found: {[(text_of(a), a["href"]) for a in marks]}'
-    assert find_link(main, '/', S.HOME['all_works'], '/works/'), 'Home needs the link "Explore the field of works →" going to /works/'
     assert s.select_one('[data-field]'), 'Home needs the field element [data-field]'
     tog = s.select_one('[data-motion-toggle]')
     assert_motion_control(tog)

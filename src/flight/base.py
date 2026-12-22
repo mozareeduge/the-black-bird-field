@@ -43,9 +43,10 @@ def work_paper(order: int) -> str:
 
 PAPERS = ("cream", "practice", "about", "contact", "research", "reading", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8")
 
-# (key, label, route). Writing and Research link to the single title each has until a second one exists.
+# (key, label, route). The first item is "Field": the field is the main page itself, so it points at "/".
+# Writing and Research link to the single title each has until a second one exists.
 NAV = (
-    ("works", "Works", "works"),
+    ("works", "Field", ""),
     ("writing", "Writing", "writing/ten-research-poems"),
     ("research", "Research", "research/taroko-gorge-ecosystem"),
     ("practice", "Practice", "practice"),

@@ -60,7 +60,7 @@ Nothing is set under 13px. Scale (desktop value → narrow value, both `clamp()`
 - Narrow screens are one column. Drawings sit beside or below the title and never cross it. Each drawing has a second, narrow version.
 - No fixed heights around text. Screens use `min-height` only, so large text sizes and 200% zoom (which becomes the narrow layout) let the page grow. Labels move into document flow before they could collide. Works from 320px.
 - Touch targets are at least 44px. The header nav, footer links, red links and red marks all reserve that.
-- Header: wordmark "The Black Bird Field" (links to Home, on every page, Home included) left; nav Works · Writing · Research · Practice · About · Contact right. The current section is red with `aria-current="page"` (works pages mark Works; the writing page Writing; the research page Research; Home and 404 mark nothing).
+- Header: wordmark "The Black Bird Field" (links to Home, on every page, Home included) left; nav Field · Writing · Research · Practice · About · Contact right. "Field" is Home itself (the field of works); the Works index page is reached from the work pages' "← Works" footer. The current section is red with `aria-current="page"` (the field pages mark Field; the writing page Writing; the research page Research; Works and 404 mark nothing).
 - Narrow: with JS on, `html.js` hides the nav and shows "Menu +", which opens a full-screen `<dialog id="site-menu">` ("Close ×", the six links, "← Field"). With JS off the nav stays visible, wrapped under the wordmark.
 - Footer navigation: hairline rule, "← previous" in ink on the left, "next →" in red on the right.
 
@@ -74,7 +74,7 @@ Nothing is set under 13px. Scale (desktop value → narrow value, both `clamp()`
 - **First screen of a work.** The drawing stands alone. No screenshot.
 - **See inside.** Real stills, large, each with a title and caption, below the first screen.
 - **Title lists.** "All 8 works by title" on Home, "Index" on Works.
-- **Labels.** "Explore the field of works", "Pause motion" / "Resume motion", "See inside". Taroko Remixer says "Open the remixer"; the other works "Enter the work".
+- **Labels.** "Pause motion" / "Resume motion", "See inside". Taroko Remixer says "Open the remixer"; the other works "Enter the work". The Home footer carries Writing and Research on the right of the rule; the old "Explore the field of works" link is retired.
 - **Arrows.** ↗ leaves the site or opens a tab, → next page, ↓ same page. A download says "(PDF)".
 - **Names.** The artist name is upright. Italic is for the second line of the site title and of work titles.
 
